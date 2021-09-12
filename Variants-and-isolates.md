@@ -86,7 +86,7 @@ The isolate name is mostly used internally and is never showed to our website us
 
 ### Variant classification
 
-It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN program is not always reliable and it doesn't weight the important mutations. Here lists several steps which is considered as good practice:
+It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN program is not always reliable and it doesn't weight the important mutations. Here lists several steps which is considered as the good practice:
 
 1. If the sequence is available, use [Sierra Program](https://covdb.stanford.edu/sierra/sars2/by-sequences/) to tell the PANGO lineage and find out the mutation list. Go to 3.
 2. If the sequence is not available, find out if the PANGO lineage (or equivalent classification) and mutation list are provided by the author. Go to 4.
