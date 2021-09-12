@@ -37,7 +37,7 @@ This format is used when the text will be showed on website/program. It is more 
 
 1. A mutation should start with the `gene`, followed by a colon, the `refAA`, `position` and end with the `mutAA`. E.g. nsp2:P106L, RdRP:P323L. ORF3a:N257del, with following two exception:
    1. For mutations of Spike gene, the `gene` should be omitted: A222V, S501Y, D614G, etc.
-   2. For deletions, the `refAA` should be omitted and a greek letter "Δ" should be placed before the position: Δ144, ORF3a:Δ257.
+   2. For deletions, the `refAA` and `mutAA` should be omitted and a greek letter "Δ" should be placed before the position: Δ144, ORF3a:Δ257.
 2. Neighboring deletions should be represented as one, and use dash to connect the position begin and end: nsp6:Δ107-109, Δ69-70.
 3. For insertion mutations, "ins" should be used at the place of `refAA`.
 4. For stop codons, "*" should be used at the place of `refAA`.
