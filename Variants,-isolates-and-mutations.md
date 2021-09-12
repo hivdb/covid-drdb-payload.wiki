@@ -2,7 +2,7 @@ DRDB database stores information tables of [variants](../tree/master/tables/vari
 
 ## Definition
 
-A **variant** is a set of sequences, in which the Spike amino acid mutations matched a predefined list of amino acid mutations. For example, Variant "Alpha" is any sequences (roughly) contains the Spike mutations Δ69-70 + Δ144-145 + N501Y + A570D + D614G + P681H + T716I + S982A + D1118H.
+A **variant** is a set of sequences, in which the Spike amino acid mutations matched a predefined list of amino acid mutations. For example, Variant "Alpha" is any sequences contains the Spike mutations Δ69-70 + Δ144-145 + N501Y + A570D + D614G + P681H + T716I + S982A + D1118H [with several exceptions are acceptable](#variant-classification).
 
 An **isolate**, or a **precise mutation pattern** is a set of sequences which are identical at amino acid level. Isolate is the subclass unit of variant. The `variants` table and the `isolates` table have a one-to-many relationship.
 
