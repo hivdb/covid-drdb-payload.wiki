@@ -119,7 +119,7 @@ Noted nsp3 is PLpro, nsp5 is _3CLpro (an underscore is added before 3 due to pro
 
 The reference is Wuhan-Hu-1.
 
-| Genome NA position | Synonyms               | From AA position | Gene    | To AA position |
+| Genome NA position | Synonyms               | Alt AA position  | Gene    | AA position    |
 |--------------------|------------------------|------------------|---------|----------------|
 | 266-805            | ORF1a                  | 1-180            | nsp1    | 1-180          |
 | 806-2719           | ORF1a                  | 181-818          | nsp2    | 1-638          |
