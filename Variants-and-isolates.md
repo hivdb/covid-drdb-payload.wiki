@@ -90,7 +90,7 @@ It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN
 
 1. If the sequence is available, use [Sierra Program](https://covdb.stanford.edu/sierra/sars2/by-sequences/) to tell the PANGO lineage and find out the mutation list. Go to 4.
 2. If the sequence is not available, find out if the PANGO lineage (or equivalent classification) and mutation list are provided by the author. Go to 4.
-3. If no PANGO lineage (or equivalent classification) is not provided, go to 7.
+3. If no PANGO lineage (or equivalent classification) is found, go to 7.
 4. Use [Outbreak.info](https://outbreak.info/) to find out the consensus mutations of the PANGO lineage. A query URL can be constructed like this: [https://outbreak.info/situation-reports?pango=B.1.1.7](https://outbreak.info/situation-reports?pango=B.1.1.7).
 5. Comparing the Sierra mutations with Outbreak.info's consensus mutations, especially mutations of Spike gene. Find out how many Spike mutations in total (`numTotal`), how many added/removed (`numDiff`) and [if important mutations are added/removed](#variant-modifiers-the-rationale-and-when-to-use).
 6. If `numDiff` ≤ 3 or `numDiff` divided by `numTotal` < 50%:
