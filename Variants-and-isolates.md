@@ -88,10 +88,10 @@ The isolate name is mostly used internally and is never showed to our website us
 
 It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN program is not always reliable and it doesn't weight the important mutations. Here lists several steps which is considered as the good practice:
 
-1. If the sequence is available, use [Sierra Program](https://covdb.stanford.edu/sierra/sars2/by-sequences/) to tell the PANGO lineage and find out the mutation list. Go to 3.
+1. If the sequence is available, use [Sierra Program](https://covdb.stanford.edu/sierra/sars2/by-sequences/) to tell the PANGO lineage and find out the mutation list. Go to 4.
 2. If the sequence is not available, find out if the PANGO lineage (or equivalent classification) and mutation list are provided by the author. Go to 4.
 3. If no PANGO lineage (or equivalent classification) is not provided, go to 7.
-4. Use [Outbreak.info](https://outbreak.info/) to find out the consensus mutations of a PANGO lineage. A query URL can be constructed like this: [https://outbreak.info/situation-reports?pango=B.1.1.7](https://outbreak.info/situation-reports?pango=B.1.1.7).
+4. Use [Outbreak.info](https://outbreak.info/) to find out the consensus mutations of the PANGO lineage. A query URL can be constructed like this: [https://outbreak.info/situation-reports?pango=B.1.1.7](https://outbreak.info/situation-reports?pango=B.1.1.7).
 5. Comparing the Sierra mutations with Outbreak.info's consensus mutations, especially mutations of Spike gene. Find out how many Spike mutations in total (`numTotal`), how many added/removed (`numDiff`) and [if important mutations are added/removed](#variant-modifiers-the-rationale-and-when-to-use).
 6. If `numDiff` ≤ 3 or `numDiff` divided by `numTotal` < 50%:
    a. If no important mutations are added/removed, the isolate's variant should be the PANGO lineage.
