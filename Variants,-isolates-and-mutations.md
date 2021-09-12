@@ -112,7 +112,7 @@ Isolate mutations should be added to table [isolate mutations](../tree/master/ta
 
 The mutation's format are well constrained by the database. Following are the valid values (case sensitive):
 
-- Field **gene**: `nsp1`, `nsp2`, `PLpro`, `nsp4`, `_3CLpro`, `nsp6`, `nsp7`, `nsp8`, `nsp9`, `nsp10`, `RdRP`, `nsp13`, `nsp14`, nsp15`, `nsp16`, `S`, `ORF3a`, `E`, `M`, `ORF6`, `ORF7a`, `ORF7b`, `ORF8`, `N`, and `ORF10`.
+- Field **gene**: `nsp1`, `nsp2`, `PLpro`, `nsp4`, `_3CLpro`, `nsp6`, `nsp7`, `nsp8`, `nsp9`, `nsp10`, `RdRP`, `nsp13`, `nsp14`, `nsp15`, `nsp16`, `S`, `ORF3a`, `E`, `M`, `ORF6`, `ORF7a`, `ORF7b`, `ORF8`, `N`, and `ORF10`.
 - Field **amino_acid**: `A`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `K`, `L`, `M`, `N`, `P`, `Q`, `R`, `S`, `T`, `V`, `W`, `Y`, `X` (Out-frame deletion), `stop`, `del`, and `ins`.
 
 Noted nsp3 is PLpro, nsp5 is _3CLpro (an underscore is added before 3 due to program naming restricting), nsp11/nsp12/nsp12b is (partly) RdRP.
