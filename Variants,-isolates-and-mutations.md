@@ -83,7 +83,7 @@ A variant can have multiple [synonyms](../tree/master/tables/variant_synonyms.cs
 The isolate name is mostly used internally and is never showed to our website users. Following are several (non-enforce) good practices:
 
 1. Use GISAID virus name / GenBank isolate name when possible: if GISAID number and/or GenBank accession is provided, just use the full name from the source and save the GISAID number under `gisaid_id` and GenBank accession under `genbank_accn`. **AVOID** using GISAID number/GenBank accession as isolate name since its not readable.
-3. Use [non-display format](#non-display-format) mutation list when GISAID/GenBank names are not available. **AVOID** using "<Variant> Spike", "<Variant> full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
+3. Use [non-display format](#non-display-format) mutation list when GISAID/GenBank names are not available. **AVOID** using "&lt;Variant&gt; Spike", "&lt;Variant&gt; full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
 3. For extremely long mutation list, e.g. SARS-CoV or WIV1, using "SARS-CoV" or "WIV1" is acceptable.
 
 ### Variant classification
@@ -95,7 +95,7 @@ It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN
 3. If no PANGO lineage (or equivalent classification) is found, go to 7.
 4. Use [Outbreak.info](https://outbreak.info/) to find out the consensus mutations of the PANGO lineage. A query URL can be constructed like this: [https://outbreak.info/situation-reports?pango=B.1.1.7](https://outbreak.info/situation-reports?pango=B.1.1.7).
 5. Comparing the Sierra mutations with Outbreak.info's consensus mutations, especially mutations of Spike gene. Find out how many Spike mutations in total (`numTotal`), how many added/removed (`numDiff`) and [if important mutations are added/removed](#variant-modifiers-the-rationale-and-when-to-use).
-6. If `numDiff` ≤ 3 or `numDiff` divided by `numTotal` < 50%:
+6. If `numDiff` ≤ 3 or `numDiff` divided by `numTotal` ≤ 50%:
    1. If no important mutations are added/removed, the isolate's variant should be the PANGO lineage.
    2. If important mutations are added/removed, the isolate's variant should be the PANGO lineage concatenated with the [modifier](#variant-modifiers-the-rationale-and-when-to-use).
 7. Else, the isolate should not be linked to any variant.
