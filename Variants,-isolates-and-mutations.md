@@ -60,17 +60,19 @@ In general, the widest used name should be used as the primary name of a variant
 
 The variant is a key aggregation factor that used by our data summary program and has the potential to be used by others too. The modifiers can better distinguish neutralization results with important mutations from those without.
 
-Therefor, only important mutations should be added as modifiers. Here is an incomplete list of rules of calling important mutations:
+Therefore, only important mutations should be added as modifiers. Here is an incomplete list of rules of calling important mutations:
 
 1. The mutation must be a known resistance mutation;
 2. The mutation must located in the important region (e.g. RBD/RBM); or
 3. The mutation must be the major topic of a study that is relative to the variant.
 
+Variant modifier should use mutation [display format](#display-format).
+
 ### Synonyms
 
 A variant can have multiple [synonyms](../tree/master/tables/variant_synonyms.csv). In our program, the synonyms are displayed with variant primary name when space is allowed. Following can be added as a synonym:
 
-1. If a variant includes only one or two Spike mutations, the **display format** can be added as a synonym. For example, "D614G" can be added as the synonym of "B.1".
+1. If a variant includes only one or two Spike mutations, the [display format](#display-format) can be added as a synonym. For example, "D614G" can be added as the synonym of "B.1".
 2. If a variant uses WHO name, the PANGO lineage should be added as a synonym. For example, "Alpha" as the primary name and "B.1.1.7" as the synonym.
 3. Name suggested by author can be also added as a synonym. For example, "A.27/A227V" as the primary name and "A.27.RN" as the synonym.
 
@@ -81,7 +83,7 @@ A variant can have multiple [synonyms](../tree/master/tables/variant_synonyms.cs
 The isolate name is mostly used internally and is never showed to our website users. Following are several (non-enforce) good practices:
 
 1. Use GISAID virus name / GenBank isolate name when possible: if GISAID number and/or GenBank accession is provided, just use the full name from the source and save the GISAID number under `gisaid_id` and GenBank accession under `genbank_accn`. **AVOID** using GISAID number/GenBank accession as isolate name since its not readable.
-3. Use non-display format mutation list when GISAID/GenBank names are not available. **AVOID** using "<Variant> Spike", "<Variant> full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
+3. Use [non-display format](#non-display-format) mutation list when GISAID/GenBank names are not available. **AVOID** using "<Variant> Spike", "<Variant> full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
 3. For extremely long mutation list, e.g. SARS-CoV or WIV1, using "SARS-CoV" or "WIV1" is acceptable.
 
 ### Variant classification
