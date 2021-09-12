@@ -50,8 +50,8 @@ To represent a list of mutations,  the mutations must be sorted by their locatio
 
 In general, the widest used name should be used as the primary name of a variant/lineage. In addition, modifier can be added after the variant main name.
 
-1. If a variant is an WHO VOC or VOI, the WHO name (Alpha, Beta, etc) should be used. The PANGO lineage name should be listed as the first synonym in [variant_synonyms.csv](../tree/master/tables/variant_synonyms.csv).
-2. If a variant is not an WHO VOC and VOI, the PANGO lineage name should be used.
+1. If a variant is a WHO VOC or VOI, the WHO name (Alpha, Beta, etc) should be used. The PANGO lineage name should be listed as the first synonym in [variant_synonyms.csv](../tree/master/tables/variant_synonyms.csv).
+2. If a variant is not a WHO VOC and VOI, the PANGO lineage name should be used.
 3. Modifier can be added to variant in following formats:
    1. To indicate an additional mutation, use a slash followed by the mutation with its reference. E.g. Alpha/E484K.
    2. To indicate a missing mutation, use "w/o" followed by the mutation with its reference. E.g. Iota w/o E484K.
