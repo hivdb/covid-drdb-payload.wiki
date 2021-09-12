@@ -36,8 +36,8 @@ To represent a list of mutations, the mutations must be sorted by their location
 This format is used when the text will be showed on website/program. It is more friendly to human reader.
 
 1. A mutation should start with the `gene`, followed by a colon, the `refAA`, `position` and end with the `mutAA`. E.g. nsp2:P106L, RdRP:P323L. ORF3a:N257del, with following two exception:
-   a. For mutations of Spike gene, the `gene` should be omitted: A222V, S501Y, D614G, etc.
-   b. For deletions, the `refAA` should be omitted and `mutAA` should be placed before the position: Δ144, ORF3a:Δ257.
+   1. For mutations of Spike gene, the `gene` should be omitted: A222V, S501Y, D614G, etc.
+   2. For deletions, the `refAA` should be omitted and `mutAA` should be placed before the position: Δ144, ORF3a:Δ257.
 2. Neighboring deletions should be represented as one, and use dash to connect the position begin and end: nsp6:Δ107-109, Δ69-70.
 3. For insertion mutations, "ins" should be used at the place of `refAA`.
 4. For stop codons, "*" should be used at the place of `refAA`.
@@ -53,8 +53,8 @@ In general, the widest used name should be used as the primary name of a variant
 1. If a variant is an WHO VOC or VOI, the WHO name (Alpha, Beta, etc) should be used. The PANGO lineage name should be listed as the first synonym in [variant_synonyms.csv](../tree/master/tables/variant_synonyms.csv).
 2. If a variant is not an WHO VOC and VOI, the PANGO lineage name should be used.
 3. Modifier can be added to variant in following formats:
-   a. To indicate an additional mutation, use a slash followed by the mutation with its reference. E.g. Alpha/E484K.
-   b. To indicate a missing mutation, use "w/o" followed by the mutation with its reference. E.g. Iota w/o E484K.
+   1. To indicate an additional mutation, use a slash followed by the mutation with its reference. E.g. Alpha/E484K.
+   2. To indicate a missing mutation, use "w/o" followed by the mutation with its reference. E.g. Iota w/o E484K.
 
 ### Variant modifiers: the rationale and when to use
 
@@ -94,6 +94,6 @@ It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN
 4. Use [Outbreak.info](https://outbreak.info/) to find out the consensus mutations of the PANGO lineage. A query URL can be constructed like this: [https://outbreak.info/situation-reports?pango=B.1.1.7](https://outbreak.info/situation-reports?pango=B.1.1.7).
 5. Comparing the Sierra mutations with Outbreak.info's consensus mutations, especially mutations of Spike gene. Find out how many Spike mutations in total (`numTotal`), how many added/removed (`numDiff`) and [if important mutations are added/removed](#variant-modifiers-the-rationale-and-when-to-use).
 6. If `numDiff` ≤ 3 or `numDiff` divided by `numTotal` < 50%:
-   a. If no important mutations are added/removed, the isolate's variant should be the PANGO lineage.
-   b. If important mutations are added/removed, the isolate's variant should be the PANGO lineage concatenated with the [modifier](#variant-modifiers-the-rationale-and-when-to-use).
+   1. If no important mutations are added/removed, the isolate's variant should be the PANGO lineage.
+   2. If important mutations are added/removed, the isolate's variant should be the PANGO lineage concatenated with the [modifier](#variant-modifiers-the-rationale-and-when-to-use).
 7. Else, the isolate should not be linked to any variant.
