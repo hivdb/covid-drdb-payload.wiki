@@ -97,3 +97,36 @@ It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN
    1. If no important mutations are added/removed, the isolate's variant should be the PANGO lineage.
    2. If important mutations are added/removed, the isolate's variant should be the PANGO lineage concatenated with the [modifier](#variant-modifiers-the-rationale-and-when-to-use).
 7. Else, the isolate should not be linked to any variant.
+
+## Isolate mutations
+
+Isolate mutations should be added to table [isolate mutations](../tree/master/tables/isolate_mutations.csv) when a new isolate is added.
+
+1. If the sequence is available, you can find out the mutation list using [Sierra Program](https://covdb.stanford.edu/sierra/sars2/by-sequences/).
+2. If the sequence is not available, the author might provide the mutation list somewhere in the publication.
+3. If the author only provides the PANGO lineage or equivalent, use the consensus mutations from Outbreak.info.
+
+### Format
+
+The mutation's format are well constrained by the database. Following are the valid values (case sensitive):
+
+- Field **gene**: `nsp1`, `nsp2`, `PLpro`, `nsp4`, `_3CLpro`, `nsp6`, `nsp7`, `nsp8`, `nsp9`, `nsp10`, `RdRP`, `nsp13`, `nsp14`, nsp15`, `nsp16`, `S`, `ORF3a`, `E`, `M`, `ORF6`, `ORF7a`, `ORF7b`, `ORF8`, `N`, and `ORF10`.
+- Field **amino_acid**: `A`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `K`, `L`, `M`, `N`, `P`, `Q`, `R`, `S`, `T`, `V`, `W`, `Y`, `X` (Out-frame deletion), `stop`, `del`, and `ins`.
+
+Noted nsp3 is PLpro, nsp5 is _3CLpro (an underscore is added before 3 due to program naming restricting), nsp11/nsp12/nsp12b is (partly) RdRP.
+
+### SARS-CoV-2 genome / gene position conversion table
+
+| Genome NA position | From gene | From AA position | To gene | To AA position |
+|--------------------|-----------|------------------|---------|----------------|
+| 266-805            | ORF1a     | 1-180            | nsp1    | 1-180          |
+| 806-2719           | ORF1a     | 181-818          | nsp2    | 1-638          |
+| 2720-8554          | ORF1a     | 819-2763         | PLpro   | 1-1945         |
+| 8555-10054         | ORF1a     | 2764-3263        | nsp4    | 1-500          |
+| 10055-10972        | ORF1a     | 3264-3569        | _3CLpro | 1-306          |
+| 10973-11842        | ORF1a     | 3570-3859        | nsp6    | 1-290          |
+| 11843-12091        | ORF1a     | 3860-3942        | nsp7    | 1-83           |
+| 12092-12685        | ORF1a     | 3943-4140        | nsp8    | 1-198          |
+| 12686-13024        | ORF1a     | 4141-4253        | nsp9    | 1-113          |
+| 13025-13441        | ORF1a     | 4254-4392        | nsp10   | 1-139          |
+| 13442-13468        | ORF1a     | 4393-4401        | RdRP    | 1-9            |
