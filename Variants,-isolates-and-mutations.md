@@ -1,12 +1,14 @@
 DRDB database stores information tables of [variants](../tree/master/tables/variants.csv), [isolates](../tree/master/tables/isolates.csv), and [isolate mutations](../tree/master/tables/isolate_mutations.csv). This wiki page provides the general guidance and rules of how to maintain these tables.
 
-## Definition
+## Definitions
 
 A **variant** is a set of sequences, in which the Spike amino acid mutations matched a predefined list of amino acid mutations. For example, Variant "Alpha" is any sequences contains the Spike mutations Δ69-70 + Δ144-145 + N501Y + A570D + D614G + P681H + T716I + S982A + D1118H [with several exceptions are acceptable](#variant-classification).
 
 An **isolate**, or a **precise mutation pattern** is a set of sequences which are identical at amino acid level. Isolate is the subclass unit of variant. The `variants` table and the `isolates` table have a one-to-many relationship.
 
-An **isolate mutation** is a combination of isolate name, gene, position and amino acid which is differed from Wuhan-Hu-1 reference sequence. The `isolates` table and the `isolate_mutations` table have a one-to-many relationship.
+A **mutation** is defined as an amino acid difference from Wuhan-Hu-1 reference sequence, an insertion or a deletion.
+
+An **isolate mutation** is a combination of isolate name, gene, and mutation. The `isolates` table and the `isolate_mutations` table have a one-to-many relationship.
 
 
 ## Mutation format
@@ -52,7 +54,8 @@ In general, the widest used name should be used as the primary name of a variant
 
 1. If a variant is a WHO VOC or VOI, the WHO name (Alpha, Beta, etc) should be used. The PANGO lineage name should be listed as the first synonym in [variant_synonyms.csv](../tree/master/tables/variant_synonyms.csv).
 2. If a variant is not a WHO VOC and VOI, the PANGO lineage name should be used.
-3. Modifier can be added to variant in following formats:
+3. If a variant is a known sub-lineage of another lineage, the sub-lineage should be used as variant name. E.g. Q.1 and Alpha. 
+4. Modifier can be added to variant in following formats:
    1. To indicate an additional mutation, use a slash followed by the mutation with its reference. E.g. Alpha/E484K.
    2. To indicate a missing mutation, use "w/o" followed by the mutation with its reference. E.g. Iota w/o E484K.
 
