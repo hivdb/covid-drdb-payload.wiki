@@ -26,3 +26,5 @@ The prevalence data of Severe Acute Respiratory Syndrome-related Coronavirus (SA
 | EPI_ISL_412976 | Bat    | RmYN01                    |
 | EPI_ISL_412977 | Bat    | RmYN02                    |
 | MT799521    | Pangolin  | cDNA8-S                   |
+
+The prevalence data is created using script from https://github.com/hivdb/chiro-alignment/blob/master/bash_scripts/stat_prevalence.sh. **TODO**: write description of this script.
