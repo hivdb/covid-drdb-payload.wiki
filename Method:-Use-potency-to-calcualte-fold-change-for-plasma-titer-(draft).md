@@ -1,0 +1,51 @@
+## Basic formula
+
+`fold change = control potency / experiment potency`
+
+***
+
+## Parameters that will change the formula
+
+### Pairing
+
+1. control and experiment points are linked one by one if they're using the same test sample. (paired)
+2. control and experiment points are not linked. It's hard to know if two points are the results of using the same plasma sample. (unpaired)
+
+### Grouping
+
+1. the potency value is for one sample. (non-cumulative)
+    - if it's paired, first calculate fold change for each pair, then calculate `average` fold change
+    - if it's unpaired, first calculate `geo mean` titer for control and experiment group, then calculate fold change
+2. the potency value is for a group of samples. (cumulative)
+    - if it's paired, first calculate fold change for each pair, then calculate `weighted average` fold change
+    - if it's unpaired, first calculate `weighted geo mean` titer for control and experiment group, then calculate fold change
+
+### Lowest test threshold (indicated in the reference)
+
+1. both the control and experiment potencies are above the lowest test threshold. (both effective)
+2. the control potency is below the lowest test threshold, but not the experiment potency. (control ineffective)
+    - if it's paired, both control and experiment potency will be excluded
+    - if it's not paired, only the control experiment will be excluded
+3. the experiment potency is below the lowest test threshold, but not the control potency. (experiment ineffective)
+    - `experiment potency = experiment potency / 2`
+4. both the control and experiment potencies are below the lowest test threshold. (both ineffective)
+    - if it's paired, both control and experiment potency will be excluded
+    - if it's not paired, only the control experiment will be excluded
+
+***
+
+## Definition of names
+
+- sample: convalescent plasma (CP) or vaccinee plasma (VP) which is described in the reference
+- potency: commonly, NT50 for CP or VP. The potencies are extracted from figures, tables, or body text.
+- point: point from figures in reference, which is used to extract potency value.
+- reference: paper, report, press release, etc.
+
+## Note
+
+The calculated fold change result may be different from the original reference. That depends on these conditions below:
+
+- the paper provided accurate potency value and detailed pairing information
+- the paper was using the same methods as the methods described here
+
+For complex data, we may apply additional rules for calculating fold change.
