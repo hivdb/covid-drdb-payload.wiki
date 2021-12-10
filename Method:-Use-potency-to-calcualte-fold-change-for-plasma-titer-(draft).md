@@ -32,6 +32,8 @@
     - if it's paired, both control and experiment potency will be excluded
     - if it's not paired, only the control experiment will be excluded
 
+We define 1 as the lowest value for neutralization titer. Any value below 1 or equal to 0 will be adjusted to 1.
+
 ***
 
 ## Definition of names
