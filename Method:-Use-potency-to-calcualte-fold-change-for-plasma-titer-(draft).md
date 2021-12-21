@@ -22,7 +22,7 @@
 
 ### Quirks (Things I hate but have to be this way)
 
-1. Although the median fold and geometric mean titer are calculated separately, the compare symbol of median fold is sole determined by the geometric mean of experimental titer, so these two can be consistent. ([hivdb/chiro-frontend#40](https://github.com/hivdb/chiro-frontend/issues/40))
+1. Although the median fold and geometric mean titer are calculated separately, the compare symbol of median fold is solely determined by the geometric mean of experimental titer, so these two can be consistent. ([hivdb/chiro-frontend#40](https://github.com/hivdb/chiro-frontend/issues/40))
 2. Square-root titer value is taken when calculating the geometric mean titer if:
    - The potency type is NT or NC;
    - Number of titers in the group is greater than one;
