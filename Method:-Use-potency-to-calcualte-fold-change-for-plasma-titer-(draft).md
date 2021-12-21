@@ -1,6 +1,12 @@
 ## Basic formula
 
-`fold change = control potency / experiment potency`
+- `individual fold change = individual control potency / individual experimental potency` for NT or NC
+- `individual fold change = individual experimental potency / individual control potency` for IC
+- `median fold change = median(individual fold changes)` for NT, NC or IC when paired
+- `median fold change = geomean control potency / geomean experimental potency` for NT or NC when unpaired
+- `median fold change = geomean experimental potency / geomean control potency` for IC when unpaired
+- `geomean potency = geomean(each quirk2(individual potency))` for NT, NC or IC
+- `quirk2(individual potency) = (individual potency < threshold && len(individual potencies) > 1) ? sqrt(individual potency) : individual potency` for NT or NC
 
 ***
 
