@@ -20,6 +20,14 @@
     - if it's paired, first calculate fold change for each pair, then calculate `weighted average` fold change
     - if it's unpaired, first calculate `weighted geo mean` titer for control and experiment group, then calculate fold change
 
+### Quirks (Things I hate but have to be this way)
+
+1. Although the median fold and geometric mean titer are calculated separately, the compare symbol of median fold is sole determined by the geometric mean of experimental titer, so these two can be consistent. ([hivdb/chiro-frontend#40](https://github.com/hivdb/chiro-frontend/issues/40))
+2. Square-root titer value is taken when calculating the geometric mean titer if:
+   - The potency type is NT or NC;
+   - Number of titers in the group is greater than one;
+   - The titer value is lower than `potency_lower_limit`.
+
 ### Lowest test threshold (indicated in the reference)
 
 1. both the control and experiment potencies are above the lowest test threshold. (both effective)
