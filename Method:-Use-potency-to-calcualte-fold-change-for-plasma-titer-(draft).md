@@ -32,8 +32,8 @@
 
 1. both the control and experiment potencies are above the lowest test threshold. (both effective)
 2. the control potency is below the lowest test threshold, but not the experiment potency. (control ineffective)
-    - if it's paired, both control and experiment potency will be excluded
-    - if it's not paired, the control potency and the less or same amount of experimental lower-than-threshold potency will be excluded
+    - if it's paired, both control and experimental potency will be excluded
+    - if it's not paired, the control potency and the less or same amount of experimental lower-than-threshold experimental potency will be excluded
 3. the experiment potency is below the lowest test threshold, but not the control potency. (experiment ineffective)
     - Note this affects the calculation of geomean for titer, see Quirks #2
 4. both the control and experiment potencies are below the lowest test threshold. (both ineffective)
