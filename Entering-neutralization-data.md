@@ -1,4 +1,6 @@
-This instruction describes the steps and methods to entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction. A paper with neutralization tests of following three types of "treatments" can be added to DRDB:
+This instruction describes the steps and methods to entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
+
+A paper with neutralization tests of following three types of "treatments" can be added to DRDB:
 
 - monoclonal antibodies (mAbs)
 - convalescent plasma / sera (CP)
