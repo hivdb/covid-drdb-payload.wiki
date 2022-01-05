@@ -7,9 +7,9 @@ A paper with neutralization tests against SARS-CoV-2 variants of following three
 - vaccinee plasma / sera (VP)
 
 
-## Step 0: get familiar with GitHub workflow
+## Step 0: get familiar with GitHub flow
 
-We use GitHub workflow to cooperate with inside and outside contributors. If you have not heard about the GitHub workflow or unfamiliar with it, we strongly recommended you to read this article first: https://docs.github.com/en/get-started/quickstart/github-flow.
+We use GitHub flow to cooperate with inside and outside contributors. If you have not heard about the GitHub flow or unfamiliar with it, we strongly recommended you to read this article first: https://docs.github.com/en/get-started/quickstart/github-flow.
 
 ## Step 1: create repository fork
 
