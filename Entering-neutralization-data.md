@@ -119,7 +119,7 @@ In general, there are four levels of granularity for potency data. To summarize 
 
 The "aggregation" means if the potency data (in this case, most likely to be titer of CP or VP) is aggregated from multiple tests. A common case of aggregated potency data, is the study only provides geometric mean of neutralization titers of plasmas from a group of vaccinated persons. In this case, we are not able to enter non-aggregated data.
 
-The "pairing" means if there are "lines" connected the results of control virus (usually D614G, Wuhan or WA1) and experimental virus (e.g. Delta, Omicron, E484K, etc) when multiple tests are available. If the data is non-aggregated but unpaired, we can still have the distribution of the titer but not the fold.
+The "pairing" means if there are "lines" connected the results of control virus (usually D614G, Wuhan or WA1) and experimental virus (e.g. Delta, Omicron, E484K, etc) when multiple tests against the same virus pairs are available. If the data is non-aggregated but unpaired, we can still have the distribution of the titer but not the fold.
 
 The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred than level III.
 
@@ -129,9 +129,19 @@ Level IV is designated for data set where only fold changes are available. Unlik
 
 Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and convert back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Before you decide the extracting data from figures, try to find the source data file (usually in Excel file form) or if an alternative table is available from the paper. Extracting from figures is usually inevitable but it still should be your last resort, since it is difficult and there are so many unwritten tricks.
 
+### Create isolate pairing CSV file
+The isolate pairing CSV file is required for level I to III data. It should be created under folder [`tables/ref_isolate_pairs`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/ref_isolate_pairs). The naming convention is `<refid>-pair.csv` (e.g. `bloom21-pair.csv`), all lowercase. Template CSV [`templates/ref_isolate_pairs.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/ref_isolate_pairs.csv) can be copy & paste to the destination and further edited:
+
+| Column                | Description                                   | Required      |
+|-----------------------|-----------------------------------------------|---------------|
+| `ref_name`            | The RefID of the study                        | Yes           |
+| `iso_name`            | The experimental isolate name                 | Yes           |
+| `control_iso_name`    | The control isolate name                      | Yes           |
+
+
 ### Create potency CSV file
 
-A CSV file should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency).  Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
+The potency CSV file is required for level I to III data. It should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency). The naming convention is `<refid>-pot.csv` (e.g. `bloom21-pot.csv`), all lowercase. Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
 
 | Column                | Description                                   | Required      |
 |-----------------------|-----------------------------------------------|---------------|
