@@ -153,6 +153,8 @@ The isolate pairing CSV file is required for level I to III data. It should be c
 | `iso_name`            | The experimental isolate name                 | Yes           |
 | `control_iso_name`    | The control isolate name                      | Yes           |
 
+In general, a neutralization result should either refer to a control isolate or an experimental isolate listed in this table.
+
 
 ### Create potency CSV file
 
