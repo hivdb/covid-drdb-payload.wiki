@@ -1,4 +1,4 @@
-This instruction describes the steps and methods to entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
+This instruction describes the steps and methods for entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
 
 A paper with neutralization tests against SARS-CoV-2 variants of following three types of "treatments" can be added to DRDB:
 
