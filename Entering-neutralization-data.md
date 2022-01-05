@@ -34,7 +34,7 @@ A unique reference ID (RefID) is assigned to each study. A full list of assigned
 <Last name of first author><Two digit year>[Suffix to avoid conflicts]
 ```
 
-> For examples, Diamond21 stands for a study published in 2021 and they last name of its first author is "Diamond". Li21c stands for a study published in 2021, the last name of the first author is "Li", and it is the third paper of the year 2021 we added has "Li" as its first author's last name. However, we don't append "a" to a RefID, means we don't use "Li21a" - the name should be "Li21".
+> For examples, Diamond21 stands for a study published in 2021 and the last name of its first author is "Diamond". Li21c stands for a study published in 2021, the last name of the first author is "Li", and it is the third paper of the year 2021 we added has "Li" as its first author's last name. However, we don't append "a" to a RefID, means we don't use "Li21a" - the name should be "Li21".
 >
 > For study published by organizations without knowing the name of first author, we use the organization name. E.g. FDA21, WHO21, etc.
 >
