@@ -129,9 +129,16 @@ The level I (no aggregation paired data) granularity provides the most detailed 
 
 Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
 
-### Data from figures
+### Common data sources
+#### Source files
 
-Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and convert back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Before you decide the extracting data from figures, try to find the source data file (usually in Excel file form) or if an alternative table is available from the paper. Extracting from figures is usually inevitable but it still should be your last resort, since it is difficult and there are so many unwritten tricks.
+Certain journal such as _Nature_ also publish the source data of each figure. Authors sometime also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
+
+#### Figures
+Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and convert back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Before you decide the extracting data from figures, try to find the source data file (usually in Excel file form) or if an alternative table is available from the paper. Extracting from figures is difficult and usually inevitable, try to locate other form of data sources with the same amount of information before you dived into.
+
+#### Summary tables
+Summary tables intends to have less information (especially for CP and VP) but are the easiest form for extracting data.
 
 ### Create isolate pairing CSV file
 The isolate pairing CSV file is required for level I to III data. It should be created under folder [`tables/ref_isolate_pairs`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/ref_isolate_pairs). The naming convention is `<refid>-pair.csv` (e.g. `bloom21-pair.csv`), all lowercase. Template CSV [`templates/ref_isolate_pairs.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/ref_isolate_pairs.csv) can be copy & paste to the destination and further edited:
