@@ -46,7 +46,7 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 | `doi`          | DOI identifier, start with "10."  | Yes for most peer-reviewed and MedRxiv/BioRxiv studies |
 | `url`          | URL/Link                          | Yes if DOI is not available                            |
 | `first_author` | First author's name. Format: `Last, Initials (no dots)` | Yes                              |
-| `year`         | Year of publication. Foramt: `YYYY` | Yes                                                  |
+| `year`         | Year of publication. Format: `YYYY` | Yes                                                  |
 | `date_added`   | Date when this study is added. Should be today's date. Format: `YYYY-MM-DD`  | Yes         |
 | `date_updated` | Date when this study is updated. Should be `NULL`.  | No                                   |
 
