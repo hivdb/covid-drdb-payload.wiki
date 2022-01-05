@@ -7,7 +7,7 @@ This instruction describes the steps and methods to entering neutralization data
 
 ## Step 0: get familiar with GitHub workflow
 
-We are using the standard GitHub workflow to cooperate with inside and outside contributors. If you have not heard about the GitHub workflow or unfamiliar with it, we strongly recommended you to read this article first: https://docs.github.com/en/get-started/quickstart/github-flow.
+We use GitHub workflow to cooperate with inside and outside contributors. If you have not heard about the GitHub workflow or unfamiliar with it, we strongly recommended you to read this article first: https://docs.github.com/en/get-started/quickstart/github-flow.
 
 ## Step 1: create repository fork
 
