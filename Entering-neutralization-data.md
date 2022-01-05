@@ -1,4 +1,9 @@
-This instruction describes the steps and methods to entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
+This instruction describes the steps and methods to entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction. A paper with neutralization tests of following three types of "treatments" can be added to DRDB:
+
+- monoclonal antibodies (mAbs)
+- convalescent plasma / sera (CP)
+- vaccinee plasma / sera (VP)
+
 
 ## Step 1: create repository fork
 
@@ -82,3 +87,63 @@ To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`]
 | `total`              | Number of position reads (rarely used)                | No (use `NULL` when not available) |
 
 [References.docx]: https://office365stanford-my.sharepoint.com/:x:/g/personal/philiptz_stanford_edu/EWUA2O46j6dPqByWwTpfqIABcUMKVcqrkYNKwSiOPd6c_g?e=mW064T
+
+## Step 4: Treatment information
+
+### Monoclonal antibodies
+
+For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies). The naming convention is `<refid>-mab.csv` (e.g. `bloom21-mab.csv`), all lowercase. Template CSV [`templates/rx_antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_antibodies.csv) can be copy & paste to the destination and further edited:
+
+| Column               | Description                      | Required      |
+|----------------------|----------------------------------|---------------|
+| `ref_name`           | The RefID of the study           | Yes           |
+| `rx_name`            | A unique name within the study scope. Should be the mAb name used by the author (synonyms is encouraged to be left as is in `rx_name`). A combination of mAbs should be concatenated using the symbol "+".                        | Yes           |
+| `ab_name`            | Name of the mAb. All valid mAbs can be found out from [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv). **Synonyms should be convert to prime name** following the [`tables/antibody_synonyms.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv) table. Can be multiple rows for a combination of mAbs. | Yes |
+
+### Convalescent plasma
+
+_Pending..._
+
+### Vaccinee plasma
+_Pending..._
+
+## Step 5: extract potency (IC50, titer, etc) data
+
+### Granularity
+In general, there are four levels of granularity for potency data. To summarize them:
+
+| Aggregation  \  Pairing  | Yes | No |
+|--------------------------|-----|----|
+| No                       | I   | II |
+| Yes                      | III | IV |
+
+The "aggregation" means if the potency data (in this case, most likely to be titer of CP or VP) is aggregated from multiple tests. A common case of aggregated potency data, is the study only provides geometric mean of neutralization titers of plasmas from a group of vaccinated persons. In this case, we are not able to enter non-aggregated data.
+
+The "pairing" means if there are "lines" connected the results of control virus (usually D614G, Wuhan or WA1) and experimental virus (e.g. Delta, Omicron, E484K, etc) when multiple tests are available. If the data is non-aggregated but unpaired, we can still have the distribution of the titer but not the fold.
+
+The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred than level III.
+
+Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
+
+### Data from figures
+
+Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and convert back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Before you decide the extracting data from figures, try to find the source data file (usually in Excel file form) or if an alternative table is available from the paper. Extracting from figures is usually inevitable but it still should be your last resort, since it is difficult and there are so many unwritten tricks.
+
+### Create potency CSV file
+
+A CSV file should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency).  Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
+
+| Column                | Description                                   | Required      |
+|-----------------------|-----------------------------------------------|---------------|
+| `ref_name`            | The RefID of the study                        | Yes           |
+| `rx_name`             | `rx_name` from `rx_antibodies` or `rx_plasma` | Yes           |
+| `iso_name`            | Isolate name (see [`isolates`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table)                                                                  | Yes           |
+| `section`             | Free text documents the location of the data point in the paper. For examples, figure 1a, table S1, etc. | Yes  |
+| `assay_name`          | The neutralization assay of this test, constrained by [`assays`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) lookup table                     | Yes           |
+| `potency_type`        | If the potency data is `IC50` (for most mAb results using ng/ml or mol as the unit) or `NT50` (for most CP/VP titer reduction results). Full list of the enum can be found from the [schema](https://github.com/hivdb/covid-drdb/blob/master/schema.dbml).                                          | Yes           |
+| `potency`             | Number of the potency data                    | Yes           |
+| `cumulative_count`    | For level III data, put in number of how many test results are aggregated. Otherwise just use 1. | Yes |
+| `potency_upper_limit` | The maximal dosage (detection threshold for IC50 or mAb, e.g. 5g/ml) or maximal dilution (for NT50 or CP/VP, usually not provided, e.g. 2^10)                                        | Yes for IC50/80/90 |
+| `potency_lower_limit` | The minimal dilution (detection threshold for NT50 or CP/VP, e.g. 20) or minimal dosage (for IC50 or mAb, usually not provided, e.g. 1ng/ml)                                      | Yes for NT50/80/90 |
+| `potency_unit`        | The unit of the potency number. Can be ng/ml or µM for IC50. Check [schema](https://github.com/hivdb/covid-drdb/blob/master/schema.dbml) for full list.                            | Yes for IC50/80/90, always NULL for NT50/80/90 |
+| `date_added`          | Format YYYY-MM-DD                             | Yes           |
