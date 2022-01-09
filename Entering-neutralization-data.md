@@ -52,6 +52,8 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 | `date_added`   | Date when this study is added. Should be today's date. Format: `YYYY-MM-DD`  | Yes         |
 | `date_updated` | Date when this study is updated. Should be `NULL`.  | No                                   |
 
+> If you are using Microsoft Excel, noted to covert all date columns to format "YYYY-MM-DD" and save the CSV files in "CSV UTF-8 (Comma Delimited)" format.
+
 ## Step 3: Identify variants, isolates and mutations
 
 Each neutralization result should be linked to an **isolate**. Each **isolate** should include one or more **mutations**. Each **isolate** can be assigned to a **variant**. Another Wiki page has described the naming convention: [Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations). To add the isolates and mutations to our database, you should first find out what the mutations are:
