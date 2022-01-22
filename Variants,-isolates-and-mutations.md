@@ -129,9 +129,9 @@ The reference is Wuhan-Hu-1.
 | 266-805            | ORF1a / ORF1ab         | 1-180            | nsp1               | 1-180          |
 | 806-2719           | ORF1a / ORF1ab         | 181-818          | nsp2               | 1-638          |
 | 2720-8554          | ORF1a / ORF1ab         | 819-2763         | PLpro              | 1-1945         |
-| 2720-8554          | MPro / MainPro         |                  | PLpro              | 1-1945         |
 | 8555-10054         | ORF1a / ORF1ab         | 2764-3263        | nsp4               | 1-500          |
 | 10055-10972        | ORF1a / ORF1ab         | 3264-3569        | _3CLpro            | 1-306          |
+| 10055-10972        | MPro / MainPro         |                  | _3CLpro            | 1-306          |
 | 10973-11842        | ORF1a / ORF1ab         | 3570-3859        | nsp6               | 1-290          |
 | 11843-12091        | ORF1a / ORF1ab         | 3860-3942        | nsp7               | 1-83           |
 | 12092-12685        | ORF1a / ORF1ab         | 3943-4140        | nsp8               | 1-198          |
