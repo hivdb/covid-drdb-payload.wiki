@@ -122,7 +122,7 @@ Noted nsp3 is `PLpro`, nsp5 is `_3CLpro` (an underscore is added before the "3" 
 
 ### SARS-CoV-2 genome / gene position conversion table
 
-The reference is Wuhan-Hu-1.
+The reference is Wuhan-Hu-1. Pay extra attention to unmatched synonym/refAA. Check NA position if necessary. [Open an issue](https://github.com/hivdb/covid-drdb-payload/issues/new) if you have questions or experienced difficulties.
 
 | Genome NA position | Synonyms               | Alt AA position  | Acceptable gene    | AA position    |
 |--------------------|------------------------|------------------|--------------------|----------------|
