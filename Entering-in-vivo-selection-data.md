@@ -1,1 +1,1 @@
-Examples: #121
+Examples: [#121](https://github.com/hivdb/covid-drdb-payload/issues/121)
