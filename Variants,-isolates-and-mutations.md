@@ -86,8 +86,12 @@ A variant can have multiple [synonyms](../tree/master/tables/variant_synonyms.cs
 The isolate name is mostly used internally and is never showed to our website users. Following are several (non-enforce) good practices:
 
 1. Use GISAID virus name / GenBank isolate name when possible: if GISAID number and/or GenBank accession is provided, just use the full name from the source and save the GISAID number under `gisaid_id` and GenBank accession under `genbank_accn`. **AVOID** using GISAID number/GenBank accession as isolate name since its not readable.
-3. Use [non-display format](#non-display-format) mutation list when GISAID/GenBank names are not available. **AVOID** using "&lt;Variant&gt; Spike", "&lt;Variant&gt; full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
-3. For extremely long mutation list, e.g. SARS-CoV or WIV1, using "SARS-CoV" or "WIV1" is acceptable.
+2. Use [non-display format](#non-display-format) mutation list when GISAID/GenBank names are not available. **AVOID** using "&lt;Variant&gt; Spike", "&lt;Variant&gt; full genome" since this way makes it harder to tell the minor differences between isolates of same variant.
+3. Use combination of `ref_name`, `var_name` and `region`. For examples, `Truffot21 B.1.1.7 spike`, `Wang22 BA.2 full genome`.
+4. For selection data, include patient characteristics and collection day. For example, `Truffot21 72/M D10`. 
+5. For extremely long mutation list, e.g. SARS-CoV or WIV1, using "SARS-CoV" or "WIV1" is acceptable.
+
+We don't recommend 
 
 ### Variant classification
 
