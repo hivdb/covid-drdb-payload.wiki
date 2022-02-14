@@ -91,8 +91,6 @@ The isolate name is mostly used internally and is never showed to our website us
 4. For selection data, include patient characteristics and collection day. For example, `Truffot21 72/M D10`. 
 5. For extremely long mutation list, e.g. SARS-CoV or WIV1, using "SARS-CoV" or "WIV1" is acceptable.
 
-We don't recommend 
-
 ### Variant classification
 
 It can be somehow tricky when assigning the variant for an isolate. The PANGOLIN program is not always reliable and it doesn't weigh the important mutations. Here lists several steps which is considered as the good practice:
