@@ -19,7 +19,14 @@
 
 ## steps for adding information
 
-- article table
+- [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
+    - `ref_name`
+    - `doi`
+    - `url`
+    - `first_author`
+    - `year`
+    - `date_added`
+    - `date_updated`
 - isolate and mutation tables
 - subject_history table
 - rx_plasma table
