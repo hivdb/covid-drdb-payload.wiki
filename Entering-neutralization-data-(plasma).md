@@ -1,12 +1,6 @@
-Neutralization data is concerned with the capacity of various sera (CP, vaccines, etc.) at 'neutralizing' against the variants of SARS-CoV-2. When collecting information for the neutralization studies, key information is needed, including the following (with details below):
-- neutralization agents particular to each sera, whether they are of convalescent plasma, vaccines, or any combination thereof.
-- specific isolates of SARS-CoV-2 that are subjected to the various neutralization agents, as well as the list of mutations particular to each isolation
-    - In the case of sera collected from convalescent plasma, the variant that caused the infection needs to be identified as well
-- potency of neutralization agents against the specific isolates involved
-- immunization and infection history of the patients that have donated plasma for the study
+Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2, in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, in order to distinguish the context of each study will require specific information to be collected. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested, and the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate. 
 
-1. reading and annotating, note-taking
-2. put information together, create tables, and format them.
+In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
 
 ## where to find the data
 
