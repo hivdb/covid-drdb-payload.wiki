@@ -13,7 +13,7 @@ The following sections describe the information you will look for when reading a
     - Vaccination status, dates of vaccination, and `vaccine` type(s)
     - Infection status, dates of infection, and `isolate`(s) of infection (if available)
     - `location`, by country
-- Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the `tables/assays.csv`[https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv] table
+- Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section on neutralizing potency for more information). 
 
 ## Neutralization Data ##
