@@ -1,12 +1,52 @@
+## Intro ##
+Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2, in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, to distinguish the context of each study will require specific information to be collected. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested, and the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate. 
+
 ## Data Collection ##
-Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2, in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, in order to distinguish the context of each study will require specific information to be collected. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested, and the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate. 
+The following sections describe the information you will look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
+
+### Information to note during reading ###
+- `ref_name` - First author
+- `doi` - typically found at the top of the paper; only the portion that begins with `10.XXXX/` and on-wards is needed 
+- `year` of publication
+- `isolate`s of SARS-CoV-2 variants that are assessed for neutralization susceptibility. (See section on isolates and mutations for more information). 
+- Immune history of patients, including:
+    - Vaccination status, dates of vaccination, and `vaccine` type(s)
+    - Infection status, dates of infection, and `isolate`(s) of infection (if available)
+    - `location`, by country
+- Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the `tables/assays.csv`[https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv] table
+- Measures of neutralizing `potency`, keywords: neutralization titer. (See section on neutralizing potency for more information). 
+
+## Neutralization Data ##
+When collecting neutralization potency data, the relevant points are:
+- `isolate`(s): the variant that is being assessed for susceptibility
+- Serum information 
+- Assay type
+- `date_collected`, if working with temporal studies
+
+Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the median and confidence interval of the point-wise data), if possible. 
+
+### Point-wise data: Plots ###
+Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: (sigmoid ('S-curve'))[https://en.wikipedia.org/wiki/Sigmoid_function] and ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) plots. 
+
+In **sigmoid plots**, values of interest are the concentration values at the 50% threshold. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
+
+**Categorical plots** have more variety of representation, but will allow follow the same principles: points are grouped by their `isolate`,  serum, `assay_name`, and `date_collected` (if working with temporal data) neutralization group combination. 
+Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
+Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the median and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the median value can be collected, and will represent an _aggregation_ of data, described in the next section. 
+
+### Aggregate Data ###
+
+### Tables ###
+### Plots ###
+
+
+
 
 ### Metadata of the study ###
-- `ref_name` - First author
-- `doi` - typically found at the top of the paper; only the portion that begins with `10.XXXX/` and onwards is needed 
-- `year` of publication
+
 
 ### Plasma, sera, and patient history ###
+- Neutralizing susceptibility of variants (`isolates`) assessed using plasma from patients with varying immune histories (`event`s in [patient history tables])
 
 
 In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
