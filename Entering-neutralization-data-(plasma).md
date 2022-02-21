@@ -26,7 +26,7 @@ When collecting neutralization potency data, the relevant points are:
 Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the median and confidence interval of the point-wise data), if possible. 
 
 ### Point-wise data: Plots ###
-Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: (sigmoid ('S-curve'))[https://en.wikipedia.org/wiki/Sigmoid_function] and ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) plots. 
+Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) and ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) plots. 
 
 In **sigmoid plots**, values of interest are the concentration values at the 50% threshold. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
