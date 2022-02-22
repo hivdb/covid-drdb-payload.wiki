@@ -17,6 +17,8 @@ The following sections describe the information you will look for when reading a
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#neutralization-data) for more information). 
 
 ## Neutralization Data ##
+Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
+
 For all papers that report potency data, the data collected for this project will be submitted as an `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not potency data), then the data collected will be submitted as an `rx_fold` data table entry. 
 
 When collecting neutralization potency data, the relevant points are:
@@ -26,6 +28,13 @@ When collecting neutralization potency data, the relevant points are:
 - `date_collected`, if working with temporal studies
 
 Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  serum, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
+
+### A note on embedded figure images ###
+The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) while the other will be a vectorized image. 
+
+In the case of vectorized images, some contributors to the project may find it useful to extract the svg metadata using image manipulation applications (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) of their choice, from which they can calculate potency values based on the x-y coordinates of each data point. 
+
+If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. **It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.**
 
 ### Point-wise (non-aggregated) data: Plots ###
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
@@ -44,15 +53,10 @@ If point-wise data is inaccessible, then aggregated data (geometric mean of neut
 - vector image
 - rasterized image
 
-### figure types
-- point only figures
-- point and link figures
-- curse figure
-
 ## Data Formatting ##
 In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
 
-## steps for adding information
+
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
 - [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
@@ -110,3 +114,5 @@ To contribute the information listed above in each study, the data must be repre
     - `ref_name`
     - `control_iso_name`
     - `iso_name`
+
+## steps for adding information
