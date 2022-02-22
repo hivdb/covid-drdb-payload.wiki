@@ -75,6 +75,7 @@ To contribute the information listed above in each study, the data must be repre
 | `date_updated`|             |        |           |
 
 - tables/isolates.csv
+
 | Column name     | Description | Format | Required? |
 | --------------- | ----------- | ------ | --------- |
 | `iso_name`      |             |        |           |
