@@ -87,44 +87,63 @@ To contribute the information listed above in each study, the data must be repre
 | `date_updated`  |             |        |           |
 
 - tables/isolate_mutations.csv
-    - `iso_name`
-    - `gene`
-    - `position`
-    - `amino_acid`
-    - `count`
-    - `total`
+
+| Column name     | Description | Format | Required? |
+| --------------- | ----------- | ------ | --------- |
+| `iso_name`      |             |        |           |
+| `gene`          |             |        |           |
+| `position`      |             |        |           |
+| `amino_acid`    |             |        |           |
+| `count`         |             |        |           |
+| `total`         |             |        |           |
+
 - tables/subject_history/{ref_name}-pth.csv
-    - `ref_name`
-    - `subject_name`
-    - `event`
-    - `event_date_cmp`
-    - `event_date`
-    - `location`
-    - `iso_name`
-    - `vaccine_name`
-    - `severity`
+
+| Column name      | Description | Format | Required? |
+| ---------------- | ----------- | ------ | --------- |
+| `ref_name`       |             |        |           |
+| `subject_name`   |             |        |           |
+| `event`          |             |        |           |
+| `event_date_cmp` |             |        |           |
+| `event_date`     |             |        |           |
+| `location`       |             |        |           |
+| `iso_name`       |             |        |           |
+| `vaccine_name`   |             |        |           |
+| `severity`       |             |        |           |
+
 - tables/rx_plasma/{ref_name}-plasma.csv
-    - `ref_name`
-    - `rx_name`
-    - `subject_name`
-    - `collection_date`
-    - `cumulative_group`
+
+| Column name        | Description | Format | Required? |
+| ------------------ | ----------- | ------ | --------- |
+| `ref_name`         |             |        |           |
+| `rx_name`          |             |        |           |
+| `subject_name`     |             |        |           |    
+| `collection_date`  |             |        |           |    
+| `cumulative_group` |             |        |           |
+
 - tables/rx_potency/{ref_name}-pot.csv
-    - `ref_name`
-    - `rx_name`
-    - `iso_name`
-    - `section`
-    - `assay_name`
-    - `potency_type`
-    - `potency`
-    - `cumulative_count`
-    - `potency_upper_limit`
-    - `potency_lower_limit`
-    - `potency_unit`
-    - `date_added`
+
+| Column name           | Description | Format | Required? |
+| --------------------  | ----------- | ------ | --------- |
+| `ref_name`            |             |        |           |
+| `rx_name`             |             |        |           |
+| `iso_name`            |             |        |           |
+| `section`             |             |        |           |
+| `assay_name`          |             |        |           |
+| `potency_type`        |             |        |           |
+| `potency`             |             |        |           |
+| `cumulative_count`    |             |        |           |
+| `potency_upper_limit` |             |        |           |
+| `potency_lower_limit` |             |        |           |
+| `potency_unit`        |             |        |           |
+| `date_added`          |             |        |           |
+
 - tables/ref_isolate_pairs/{ref_name}-pair.csv
-    - `ref_name`
-    - `control_iso_name`
-    - `iso_name`
+
+| Column name        | Description | Format | Required? |
+| ------------------ | ----------- | ------ | --------- |
+| `ref_name`         |             |        |           |
+| `control_iso_name` |             |        |           |
+| `iso_name`         |             |        |           |
 
 # Step 4: Submitting data #
