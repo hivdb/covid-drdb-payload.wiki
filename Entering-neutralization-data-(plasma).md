@@ -74,7 +74,7 @@ To contribute the information listed above in each study, the data must be repre
 | `date_added`  |             |        |           |
 | `date_updated`|             |        |           |
 
-- [`tables/isolates.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
+- [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
 | Column name     | Description | Format | Required? |
 | --------------- | ----------- | ------ | --------- |
@@ -86,7 +86,7 @@ To contribute the information listed above in each study, the data must be repre
 | `expandable`    |             |        |           |
 | `date_updated`  |             |        |           |
 
-- [`tables/isolate_mutations.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
+- [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 
 | Column name     | Description | Format | Required? |
 | --------------- | ----------- | ------ | --------- |
@@ -97,7 +97,7 @@ To contribute the information listed above in each study, the data must be repre
 | `count`         |             |        |           |
 | `total`         |             |        |           |
 
-- [`tables/subject_history/{ref_name}-pth.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history)
+- [`tables/subject_history/{ref_name}-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history)
 
 | Column name      | Description | Format | Required? |
 | ---------------- | ----------- | ------ | --------- |
@@ -111,7 +111,7 @@ To contribute the information listed above in each study, the data must be repre
 | `vaccine_name`   |             |        |           |
 | `severity`       |             |        |           |
 
-- [`tables/rx_plasma/{ref_name}-plasma.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma)
+- [`tables/rx_plasma/{ref_name}-plasma.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma)
 
 | Column name        | Description | Format | Required? |
 | ------------------ | ----------- | ------ | --------- |
@@ -121,7 +121,7 @@ To contribute the information listed above in each study, the data must be repre
 | `collection_date`  |             |        |           |    
 | `cumulative_group` |             |        |           |
 
-- [`tables/rx_potency/{ref_name}-pot.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency)
+- [`tables/rx_potency/{ref_name}-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency)
 
 | Column name           | Description | Format | Required? |
 | --------------------  | ----------- | ------ | --------- |
@@ -138,7 +138,7 @@ To contribute the information listed above in each study, the data must be repre
 | `potency_unit`        |             |        |           |
 | `date_added`          |             |        |           |
 
-- [`tables/ref_isolate_pairs/{ref_name}-pair.csv`]((https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs)
+- [`tables/ref_isolate_pairs/{ref_name}-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs)
 
 | Column name        | Description | Format | Required? |
 | ------------------ | ----------- | ------ | --------- |
