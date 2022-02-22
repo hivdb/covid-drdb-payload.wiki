@@ -17,6 +17,8 @@ The following sections describe the information you will look for when reading a
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#neutralization-data) for more information). 
 
 ## Neutralization Data ##
+For all papers that report potency data, the data collected for this project will be submitted as an `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not potency data), then the data collected will be submitted as an `rx_fold` data table entry. 
+
 When collecting neutralization potency data, the relevant points are:
 - `isolate`(s): the variant that is being assessed for susceptibility
 - Serum information 
@@ -25,7 +27,7 @@ When collecting neutralization potency data, the relevant points are:
 
 Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  serum, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
 
-### Point-wise data: Plots ###
+### Point-wise (non-aggregated) data: Plots ###
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
 
 **Categorical plots** 
@@ -36,38 +38,19 @@ Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.
 In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
 ### Aggregate Data ###
-
-### Tables ###
-### Plots ###
-
-
-
-
-### Metadata of the study ###
-
-
-### Plasma, sera, and patient history ###
-- Neutralizing susceptibility of variants (`isolates`) assessed using plasma from patients with varying immune histories (`event`s in [patient history tables])
-
-
-In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
-
-When reading each paper, take note of the following:
-
-
-## Granularity
-
-### how paper shows the data
+If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
 - table of neutralization
 - vector image
 - rasterized image
 
 ### figure types
-
 - point only figures
 - point and link figures
 - curse figure
+
+## Data Formatting ##
+In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
 
 ## steps for adding information
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
