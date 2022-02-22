@@ -62,7 +62,8 @@ In order to contribute the collected information to the project database, the da
 
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
-- [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
+## Add to existing tables ##
+### [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
 | Column name   | Description | Format | Required? |
 | ------------- | ----------- | ------ | --------- |
@@ -74,7 +75,7 @@ To contribute the information listed above in each study, the data must be repre
 | `date_added`  |             |        |           |
 | `date_updated`|             |        |           |
 
-- [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
+### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
 | Column name     | Description | Format | Required? |
 | --------------- | ----------- | ------ | --------- |
@@ -86,7 +87,7 @@ To contribute the information listed above in each study, the data must be repre
 | `expandable`    |             |        |           |
 | `date_updated`  |             |        |           |
 
-- [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
+### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
 | Column name     | Description | Format | Required? |
 | --------------- | ----------- | ------ | --------- |
@@ -97,7 +98,8 @@ To contribute the information listed above in each study, the data must be repre
 | `count`         |             |        |           |
 | `total`         |             |        |           |
 
-- [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv
+## Create new tables ##
+### [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Required? |
 | ---------------- | ----------- | ------ | --------- |
@@ -111,7 +113,7 @@ To contribute the information listed above in each study, the data must be repre
 | `vaccine_name`   |             |        |           |
 | `severity`       |             |        |           |
 
-- [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv
+### [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
 | Column name        | Description | Format | Required? |
 | ------------------ | ----------- | ------ | --------- |
@@ -121,7 +123,7 @@ To contribute the information listed above in each study, the data must be repre
 | `collection_date`  |             |        |           |    
 | `cumulative_group` |             |        |           |
 
-- [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
+### [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
 | Column name           | Description | Format | Required? |
 | --------------------  | ----------- | ------ | --------- |
@@ -138,7 +140,7 @@ To contribute the information listed above in each study, the data must be repre
 | `potency_unit`        |             |        |           |
 | `date_added`          |             |        |           |
 
-- [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
+### [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
 | Column name        | Description | Format | Required? |
 | ------------------ | ----------- | ------ | --------- |
