@@ -75,12 +75,16 @@ To contribute the information listed above in each study, the data must be repre
 | `date_updated`|             |        |           |
 
 - tables/isolates.csv
-    -  `iso_name`
-    -  `var_name`
-    -  `site_directed`
-    -  `gisaid_id`
-    -  `genbank_accn`
-    -  `expandable`
+| Column name     | Description | Format | Required? |
+| --------------- | ----------- | ------ | --------- |
+| `iso_name`      |             |        |           |
+| `var_name`      |             |        |           |
+| `site_directed` |             |        |           |
+| `gisaid_id`     |             |        |           |
+| `genbank_accn`  |             |        |           |
+| `expandable`    |             |        |           |
+| `date_updated`  |             |        |           |
+
 - tables/isolate_mutations.csv
     - `iso_name`
     - `gene`
