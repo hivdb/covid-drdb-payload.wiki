@@ -9,7 +9,7 @@ Broadly speaking, the process for contributing to the project will be as follows
 
 The following sections will describe each step in detail. 
 
-# Reading and annotating for specific information #
+# Step 1: Reading and annotating for specific information #
 The following sections describe the information you will look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
 
 Particular pieces of information worth noting:
@@ -24,7 +24,7 @@ Particular pieces of information worth noting:
 - Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Extracting Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information). 
 
-# Extracting neutralization data #
+# Step 2: Extracting neutralization data #
 Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
 
 For all papers that report potency data, the data collected for this project will be submitted as an `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not potency data), then the data collected will be submitted as an `rx_fold` data table entry. 
@@ -57,7 +57,7 @@ In these plots, the values of interest are the concentration values at the 50% t
 ## Aggregate Data ##
 If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
-# Collecting information into data tables #
+# Step 3: Collecting information into data tables #
 In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
 
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
@@ -118,4 +118,4 @@ To contribute the information listed above in each study, the data must be repre
     - `control_iso_name`
     - `iso_name`
 
-# Submitting data #
+# Step 4: Submitting data #
