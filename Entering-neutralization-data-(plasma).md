@@ -63,13 +63,16 @@ In order to contribute the collected information to the project database, the da
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
 - [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
-    - `ref_name`
-    - `doi`
-    - `url`
-    - `first_author`
-    - `year`
-    - `date_added`
-    - `date_updated`
+| Column name   | Description | Format | Required? |
+| ------------- | ----------- | ------ | --------- |
+| `ref_name`    | ----------- | ------ | --------- |
+| `doi`         | ----------- | ------ | --------- |
+| `url`         | ----------- | ------ | --------- |
+| `first_author`| ----------- | ------ | --------- |
+| `year`        | ----------- | ------ | --------- |
+| `date_added`  | ----------- | ------ | --------- |
+| `date_updated`| ----------- | ------ | --------- |
+
 - tables/isolates.csv
     -  `iso_name`
     -  `var_name`
