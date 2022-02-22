@@ -34,7 +34,7 @@ The format that each figure is rendered on its page will vary (depending on the 
 
 In the case of vectorized images, some contributors to the project may find it useful to extract the svg metadata using image manipulation applications (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) of their choice, from which they can calculate potency values based on the x-y coordinates of each data point. 
 
-If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. **It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.**
+If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. __It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.__
 
 ## Point-wise (non-aggregated) data: Plots ##
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
@@ -46,7 +46,7 @@ Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.
 ### Sigmoid 'S-Curve' plots ###
 In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
-### Aggregate Data ###
+## Aggregate Data ##
 If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
 # Data tables and formatting #
