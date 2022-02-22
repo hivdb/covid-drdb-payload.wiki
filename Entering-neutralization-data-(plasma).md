@@ -39,11 +39,11 @@ If svg metadata retrieval is not an option, then data from vectorized images may
 ## Point-wise (non-aggregated) data: Plots ##
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
 
-###Categorical plots###
+### Categorical plots ###
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-###Sigmoid 'S-Curve' plots###
+### Sigmoid 'S-Curve' plots ###
 In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
 ### Aggregate Data ###
