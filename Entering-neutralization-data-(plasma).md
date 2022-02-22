@@ -14,7 +14,7 @@ Particular pieces of information worth noting:
     - Infection status, dates of infection, and `isolate`(s) of infection (if available)
     - `location`, by country
 - Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
-- Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#neutralization-data) for more information). 
+- Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Extracting Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information). 
 
 # Extracting Neutralization Data #
 Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
