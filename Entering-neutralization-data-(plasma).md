@@ -1,10 +1,10 @@
 # Intro #
 Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2, in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, to distinguish the context of each study will require specific information to be collected. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested, and the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate. 
 
-## Data Collection ##
+# Information to note while reading #
 The following sections describe the information you will look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
 
-### Information to note during reading ###
+Particular pieces of information worth noting:
 - `ref_name` - First author
 - `doi` - typically found at the top of the paper; only the portion that begins with `10.XXXX/` and on-wards is needed 
 - `year` of publication
@@ -16,7 +16,7 @@ The following sections describe the information you will look for when reading a
 - Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#neutralization-data) for more information). 
 
-## Neutralization Data ##
+# Extracting Neutralization Data #
 Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
 
 For all papers that report potency data, the data collected for this project will be submitted as an `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not potency data), then the data collected will be submitted as an `rx_fold` data table entry. 
@@ -36,26 +36,21 @@ In the case of vectorized images, some contributors to the project may find it u
 
 If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. **It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.**
 
-### Point-wise (non-aggregated) data: Plots ###
+## Point-wise (non-aggregated) data: Plots ##
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
 
-**Categorical plots** 
+###Categorical plots###
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-**Sigmoid 'S-Curve' plots** 
+###Sigmoid 'S-Curve' plots###
 In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
 ### Aggregate Data ###
 If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
-- table of neutralization
-- vector image
-- rasterized image
-
-## Data Formatting ##
+# Data tables and formatting #
 In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
-
 
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
