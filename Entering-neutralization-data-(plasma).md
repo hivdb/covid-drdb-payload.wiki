@@ -1,4 +1,4 @@
-## Intro ##
+# Intro #
 Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2, in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, to distinguish the context of each study will require specific information to be collected. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested, and the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate. 
 
 ## Data Collection ##
