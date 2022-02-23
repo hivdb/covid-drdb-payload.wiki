@@ -4,7 +4,7 @@ Every neutralization study has some combination of neutralizing agents (convales
 Broadly speaking, the process for contributing to the project will be as follows:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
-3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) (with formatting requirements
+3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 The following sections will describe each step in detail. 
