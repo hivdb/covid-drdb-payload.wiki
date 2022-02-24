@@ -95,13 +95,12 @@ To contribute the information listed above in each study, the data must be repre
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
-| `iso_name`      |             |        |               |
-| `var_name`      |             |        |               |
-| `site_directed` |             |        |               |
-| `gisaid_id`     |             |        |               |
-| `genbank_accn`  |             |        |               |
-| `expandable`    |             |        |               |
-| `date_updated`  |             |        |               |
+| `iso_name`      | isolate name, as specific as possible (see isolates page for more info)  |        | `Unknown variant` |
+| `var_name`      | variant name |        | `Unknown variant` |
+| `site_directed` | _Placeholder, use default value_ |        | `FALSE` |
+| `gisaid_id`     | GISAID ID, specific to each variant | `<all of GISAID, except for decimal values>` | `NULL` |
+| `genbank_accn`  | _Placeholder, use default value_ |        | `NULL` |
+| `expandable`    | _Placeholder, use default value_            |        | `FALSE` |
 
 ### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
