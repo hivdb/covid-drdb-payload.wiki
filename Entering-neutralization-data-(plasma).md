@@ -65,15 +65,6 @@ To contribute the information listed above in each study, the data must be repre
 ## Add to existing tables ##
 ### [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
-
-| ref_name | doi | url | first_author | year | date_added | date_updated |
-| -------- | --- | --- | ------------ | ---- | ---------- | ------------ |
-|Baum20|10.1126/science.abd0831|NULL|"Baum, A"|2020|2020-06-23|2021-07-14 |
-|Liu20e|10.1038/s41586-020-2571-7|NULL|"Liu, L"|2020|2020-07-09|NULL |
-|Du20|10.1016/j.cell.2020.09.035|NULL|"Du, S"|2020|2020-09-03|2021-07-07 |
-|Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
-|...|...|...|...|...|...|...|
-
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
 | `ref_name`    | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` |               |
@@ -84,14 +75,15 @@ To contribute the information listed above in each study, the data must be repre
 | `date_added`  | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
 | `date_updated`| the date when the entry of this paper had been modified after first submission            | `YYYY-MM-DD` | `NULL`              |
 
-### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+| ref_name | doi | url | first_author | year | date_added | date_updated |
+| -------- | --- | --- | ------------ | ---- | ---------- | ------------ |
+|Baum20|10.1126/science.abd0831|NULL|"Baum, A"|2020|2020-06-23|2021-07-14 |
+|Liu20e|10.1038/s41586-020-2571-7|NULL|"Liu, L"|2020|2020-07-09|NULL |
+|Du20|10.1016/j.cell.2020.09.035|NULL|"Du, S"|2020|2020-09-03|2021-07-07 |
+|Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
+|...|...|...|...|...|...|...|
 
-| iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
-| -------- | -------- | ------------- | --------- | ------------ | ---------- |
-| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
-| B.1.1 full genome | B.1.1 | FALSE | NULL | NULL | TRUE |
-| hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
-| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
@@ -102,7 +94,23 @@ To contribute the information listed above in each study, the data must be repre
 | `genbank_accn`  | _Placeholder, use default value_ |        | `NULL` |
 | `expandable`    | _Placeholder, use default value_            |        | `FALSE` |
 
+| iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
+| -------- | -------- | ------------- | --------- | ------------ | ---------- |
+| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
+| B.1.1 full genome | B.1.1 | FALSE | NULL | NULL | TRUE |
+| hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
+| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+
 ### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+
+| Column name     | Description | Format | Default Value |
+| --------------- | ----------- | ------ | ------------- |
+| `iso_name`      |             |        |               |
+| `gene`          |             |        |               |
+| `position`      |             |        |               |
+| `amino_acid`    |             |        |               |
+| `count`         |             |        |               |
+| `total`         |             |        |               |
 
 | iso_name | gene | position | amino_acid | count | total |
 | -------- | ---- | -------- | ---------- | ----- | ----- |
@@ -144,16 +152,6 @@ To contribute the information listed above in each study, the data must be repre
 | S:69del+70del+453F+614G+692V+1229I | S | 614 | G | NULL | NULL |
 | S:69del+70del+453F+614G+692V+1229I | S | 692 | V | NULL | NULL |
 | S:69del+70del+453F+614G+692V+1229I | S | 1229 | I | NULL | NULL |
-
-
-| Column name     | Description | Format | Default Value |
-| --------------- | ----------- | ------ | ------------- |
-| `iso_name`      |             |        |               |
-| `gene`          |             |        |               |
-| `position`      |             |        |               |
-| `amino_acid`    |             |        |               |
-| `count`         |             |        |               |
-| `total`         |             |        |               |
 
 ## Create new tables ##
 ### [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
