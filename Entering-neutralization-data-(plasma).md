@@ -190,7 +190,7 @@ Some `iso_name`s will be the mutation list itself and in this case list each cha
 | `vaccine_name`   |             |        |               |
 | `severity`       |             |        |               |
 
-> [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
+>Example: [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
 >| ref_name | subject_name | event | event_date_cmp | event_date | location | iso_name | vaccine_name | severity |
 >| -------- | ------------ | ----- | -------------- | ---------- | -------- | -------- | ------------ | -------- |
 >| Haveri21b | BNT_Elderly | 1st dose | ~ | 2021-01-01 | Finland | NULL | BNT162b2 | NULL |
@@ -226,6 +226,7 @@ Some `iso_name`s will be the mutation list itself and in this case list each cha
 | `collection_date`  |             |        |               |    
 | `cumulative_group` |             |        |               |
 
+>Example: [`tables/rx_plasma/haveri21b-plasma.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 >| ref_name | rx_name | subject_name | collection_date | cumulative_group |
 >| -------- | ------- | ------------ | --------------- | ---------------- |
 >| Haveri21b | BNT_Elderly | BNT_Elderly | 2021-10-24 | BNT_Elderly |
@@ -274,6 +275,7 @@ Some `iso_name`s will be the mutation list itself and in this case list each cha
 | `potency_unit`        |             |        |               |
 | `date_added`          |             |        |               |
 
+>Example: [`tables/rx_potency/haveri21b-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/haveri21b-pot.csv)
 >| ref_name | rx_name | iso_name | section | assay_name | potency_type | potency | cumulative_count | potency_upper_limit | potency_lower_limit | potency_unit | date_added |
 >| -------- | ------- | -------- | ------- | ---------- | ------------ | ------- | ---------------- | ------------------- | ------------------- | ------------ | ---------- |
 >| Haveri21b | BNT_Elderly | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 180 | 7 | 2048 | 4 | NULL | 2022-01-28 |
@@ -321,6 +323,7 @@ Some `iso_name`s will be the mutation list itself and in this case list each cha
 | `control_iso_name` |             |        |               |
 | `iso_name`         |             |        |               |
 
+>Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
 >| ref_name | control_iso_name | iso_name |
 >| -------- | ---------------- | -------- |
 >| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
