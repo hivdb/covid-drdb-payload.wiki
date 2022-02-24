@@ -84,6 +84,9 @@ To contribute the information listed above in each study, the data must be repre
 |...|...|...|...|...|...|...|
 
 ### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+When referencing the the isolates (by `iso_name`) of SARS-CoV-2 involved in a paper (in the [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables), they must reference an existing `iso_name` in the `isolates.csv` table. 
+
+If the `iso_name` you wish to record is not available in the `isolates.csv` table, then you must add it to the table, along with its mutation list in the `isolate_mutations.csv` table (see below). 
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
