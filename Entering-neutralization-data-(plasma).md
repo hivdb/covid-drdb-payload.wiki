@@ -75,15 +75,10 @@ To contribute the information listed above in each study, the data must be repre
 |...|...|...|...|...|...|...|
 
 
-| Column name   | Description | Format | Default Value |
-| ------------- | ----------- | ------ | ------------- |
-| `ref_name`    |             |        |               |
-| `doi`         |             |        |               |
-| `url`         |             |        |               |
-| `first_author`|             |        |               |
-| `year`        |             |        |               |
-| `date_added`  |             |        |               |
-| `date_updated`|             |        |               |
+| Column name   | `ref_name` | `doi` | `url` | `first_author`| `year` | `date_added` | `date_updated` |
+| Description   |            |       |       |               |        |              |                |
+| Format        |            |       |       |               |        |              |                |
+| Default Value |            |       |       |               |        |              |                |
 
 ### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
