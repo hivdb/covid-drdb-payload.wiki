@@ -93,6 +93,8 @@ To contribute the information listed above in each study, the data must be repre
 |Du20|10.1016/j.cell.2020.09.035|NULL|"Du, S"|2020|2020-09-03|2021-07-07 |
 |Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
 |...|...|...|...|...|...|...|
+| Haveri21b| 10.1101/2021.12.22.21268273| NULL| "Haveri, A" | 2021 | 2022-01-28 | NULL | 
+|...|...|...|...|...|...|...|
 
 ### 3.2 [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 Both the [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables that you will create for your paper have the `iso_name` column, which is used to specify the isolate of SARS-Cov-2 involved in the paper. When referencing the isolates in these tables, they must reference an existing `iso_name` in the `isolates.csv` table. 
@@ -113,7 +115,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
 | -------- | -------- | ------------- | --------- | ------------ | ---------- |
 | Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
-| B.1.1 full genome | B.1.1 | FALSE | NULL | NULL | TRUE |
+| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
 | hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
 | S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
 
@@ -132,10 +134,31 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 
 | iso_name | gene | position | amino_acid | count | total |
 | -------- | ---- | -------- | ---------- | ----- | ----- |
-| B.1.1 full genome | RdRP | 323 | L | NULL | NULL |
-| B.1.1 full genome | S | 614 | G | NULL | NULL |
-| B.1.1 full genome | N | 203 | K | NULL | NULL |
-| B.1.1 full genome | N | 204 | R | NULL | NULL |
+| B.1.1.7 full genome | N | 3 | L | NULL | NULL |
+| B.1.1.7 full genome | N | 235 | F | NULL | NULL |
+| B.1.1.7 full genome | nsp6 | 106 | del | NULL | NULL |
+| B.1.1.7 full genome | nsp6 | 107 | del | NULL | NULL |
+| B.1.1.7 full genome | nsp6 | 108 | del | NULL | NULL |
+| B.1.1.7 full genome | ORF8 | 27 | stop | NULL | NULL |
+| B.1.1.7 full genome | ORF8 | 52 | I | NULL | NULL |
+| B.1.1.7 full genome | ORF8 | 73 | C | NULL | NULL |
+| B.1.1.7 full genome | PLpro | 183 | I | NULL | NULL |
+| B.1.1.7 full genome | PLpro | 890 | D | NULL | NULL |
+| B.1.1.7 full genome | PLpro | 1412 | T | NULL | NULL |
+| B.1.1.7 full genome | RdRP | 323 | L | NULL | NULL |
+| B.1.1.7 full genome | S | 69 | del | NULL | NULL |
+| B.1.1.7 full genome | S | 70 | del | NULL | NULL |
+| B.1.1.7 full genome | S | 144 | del | NULL | NULL |
+| B.1.1.7 full genome | S | 145 | del | NULL | NULL |
+| B.1.1.7 full genome | S | 501 | Y | NULL | NULL |
+| B.1.1.7 full genome | S | 570 | D | NULL | NULL |
+| B.1.1.7 full genome | S | 614 | G | NULL | NULL |
+| B.1.1.7 full genome | S | 681 | H | NULL | NULL |
+| B.1.1.7 full genome | S | 716 | I | NULL | NULL |
+| B.1.1.7 full genome | S | 982 | A | NULL | NULL |
+| B.1.1.7 full genome | S | 1118 | H | NULL | NULL |
+| B.1.1.7 full genome | N | 203 | K | NULL | NULL |
+| B.1.1.7 full genome | N | 204 | R | NULL | NULL |
 | hCoV-19/France/ARA-isl136/2020 | S | 69 | del | NULL | NULL |
 | hCoV-19/France/ARA-isl136/2020 | S | 70 | del | NULL | NULL |
 | hCoV-19/France/ARA-isl136/2020 | S | 144 | del | NULL | NULL |
