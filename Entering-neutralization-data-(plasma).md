@@ -44,17 +44,17 @@ In the case of vectorized images, some contributors to the project may find it u
 
 If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. __It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.__
 
-## Point-wise (non-aggregated) data: Plots ##
+## 2.1 Point-wise (non-aggregated) data: Plots ##
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
 
-### Categorical plots ###
+### 2.1.1 Categorical plots ###
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-### Sigmoid 'S-Curve' plots ###
+### 2.1.2 Sigmoid 'S-Curve' plots ###
 In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
-## Aggregate Data ##
+## 2.2 Aggregate Data ##
 If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
 # Step 3: Collecting information into data tables #
@@ -63,7 +63,7 @@ In order to contribute the collected information to the project database, the da
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
 ## Add to existing tables ##
-### [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+### 3.1 [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
@@ -83,7 +83,7 @@ To contribute the information listed above in each study, the data must be repre
 |Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
 |...|...|...|...|...|...|...|
 
-### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+### 3.2 [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 Both the [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables that you will create for your paper have the `iso_name` column, which is used to specify the isolate of SARS-Cov-2 involved in the paper. When referencing the isolates in these tables, they must reference an existing `iso_name` in the `isolates.csv` table. 
 
 If the `iso_name` you wish to record is not available in the `isolates.csv` table, then you must add it to the table, along with its mutation list in the `isolate_mutations.csv` table (see below under `isolate_mutations`). 
@@ -106,7 +106,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
 | S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
 
-### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+### 3.3 [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
@@ -159,7 +159,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | S:69del+70del+453F+614G+692V+1229I | S | 1229 | I | NULL | NULL |
 
 ## Create new tables ##
-### [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
+### 3.4 [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
@@ -173,7 +173,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | `vaccine_name`   |             |        |               |
 | `severity`       |             |        |               |
 
-### [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
+### 3.5 [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
@@ -183,7 +183,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | `collection_date`  |             |        |               |    
 | `cumulative_group` |             |        |               |
 
-### [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
+### 3.6 [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
@@ -200,7 +200,7 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | `potency_unit`        |             |        |               |
 | `date_added`          |             |        |               |
 
-### [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+### 3.7 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
