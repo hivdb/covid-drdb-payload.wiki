@@ -65,87 +65,87 @@ To contribute the information listed above in each study, the data must be repre
 ## Add to existing tables ##
 ### [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
-| Column name   | Description | Format | Required? |
-| ------------- | ----------- | ------ | --------- |
-| `ref_name`    |             |        |           |
-| `doi`         |             |        |           |
-| `url`         |             |        |           |
-| `first_author`|             |        |           |
-| `year`        |             |        |           |
-| `date_added`  |             |        |           |
-| `date_updated`|             |        |           |
+| Column name   | Description | Format | Default Value |
+| ------------- | ----------- | ------ | ------------- |
+| `ref_name`    |             |        |               |
+| `doi`         |             |        |               |
+| `url`         |             |        |               |
+| `first_author`|             |        |               |
+| `year`        |             |        |               |
+| `date_added`  |             |        |               |
+| `date_updated`|             |        |               |
 
 ### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
-| Column name     | Description | Format | Required? |
-| --------------- | ----------- | ------ | --------- |
-| `iso_name`      |             |        |           |
-| `var_name`      |             |        |           |
-| `site_directed` |             |        |           |
-| `gisaid_id`     |             |        |           |
-| `genbank_accn`  |             |        |           |
-| `expandable`    |             |        |           |
-| `date_updated`  |             |        |           |
+| Column name     | Description | Format | Default Value |
+| --------------- | ----------- | ------ | ------------- |
+| `iso_name`      |             |        |               |
+| `var_name`      |             |        |               |
+| `site_directed` |             |        |               |
+| `gisaid_id`     |             |        |               |
+| `genbank_accn`  |             |        |               |
+| `expandable`    |             |        |               |
+| `date_updated`  |             |        |               |
 
 ### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
-| Column name     | Description | Format | Required? |
-| --------------- | ----------- | ------ | --------- |
-| `iso_name`      |             |        |           |
-| `gene`          |             |        |           |
-| `position`      |             |        |           |
-| `amino_acid`    |             |        |           |
-| `count`         |             |        |           |
-| `total`         |             |        |           |
+| Column name     | Description | Format | Default Value |
+| --------------- | ----------- | ------ | ------------- |
+| `iso_name`      |             |        |               |
+| `gene`          |             |        |               |
+| `position`      |             |        |               |
+| `amino_acid`    |             |        |               |
+| `count`         |             |        |               |
+| `total`         |             |        |               |
 
 ## Create new tables ##
 ### [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
-| Column name      | Description | Format | Required? |
-| ---------------- | ----------- | ------ | --------- |
-| `ref_name`       |             |        |           |
-| `subject_name`   |             |        |           |
-| `event`          |             |        |           |
-| `event_date_cmp` |             |        |           |
-| `event_date`     |             |        |           |
-| `location`       |             |        |           |
-| `iso_name`       |             |        |           |
-| `vaccine_name`   |             |        |           |
-| `severity`       |             |        |           |
+| Column name      | Description | Format | Default Value |
+| ---------------- | ----------- | ------ | ------------- |
+| `ref_name`       |             |        |               |
+| `subject_name`   |             |        |               |
+| `event`          |             |        |               |
+| `event_date_cmp` |             |        |               |
+| `event_date`     |             |        |               |
+| `location`       |             |        |               |
+| `iso_name`       |             |        |               |
+| `vaccine_name`   |             |        |               |
+| `severity`       |             |        |               |
 
 ### [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
-| Column name        | Description | Format | Required? |
-| ------------------ | ----------- | ------ | --------- |
-| `ref_name`         |             |        |           |
-| `rx_name`          |             |        |           |
-| `subject_name`     |             |        |           |    
-| `collection_date`  |             |        |           |    
-| `cumulative_group` |             |        |           |
+| Column name        | Description | Format | Default Value |
+| ------------------ | ----------- | ------ | ------------- |
+| `ref_name`         |             |        |               |
+| `rx_name`          |             |        |               |
+| `subject_name`     |             |        |               |    
+| `collection_date`  |             |        |               |    
+| `cumulative_group` |             |        |               |
 
 ### [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
-| Column name           | Description | Format | Required? |
-| --------------------  | ----------- | ------ | --------- |
-| `ref_name`            |             |        |           |
-| `rx_name`             |             |        |           |
-| `iso_name`            |             |        |           |
-| `section`             |             |        |           |
-| `assay_name`          |             |        |           |
-| `potency_type`        |             |        |           |
-| `potency`             |             |        |           |
-| `cumulative_count`    |             |        |           |
-| `potency_upper_limit` |             |        |           |
-| `potency_lower_limit` |             |        |           |
-| `potency_unit`        |             |        |           |
-| `date_added`          |             |        |           |
+| Column name           | Description | Format | Default Value |
+| --------------------  | ----------- | ------ | ------------- |
+| `ref_name`            |             |        |               |
+| `rx_name`             |             |        |               |
+| `iso_name`            |             |        |               |
+| `section`             |             |        |               |
+| `assay_name`          |             |        |               |
+| `potency_type`        |             |        |               |
+| `potency`             |             |        |               |
+| `cumulative_count`    |             |        |               |
+| `potency_upper_limit` |             |        |               |
+| `potency_lower_limit` |             |        |               |
+| `potency_unit`        |             |        |               |
+| `date_added`          |             |        |               |
 
 ### [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
-| Column name        | Description | Format | Required? |
-| ------------------ | ----------- | ------ | --------- |
-| `ref_name`         |             |        |           |
-| `control_iso_name` |             |        |           |
-| `iso_name`         |             |        |           |
+| Column name        | Description | Format | Default Value |
+| ------------------ | ----------- | ------ | ------------- |
+| `ref_name`         |             |        |               |
+| `control_iso_name` |             |        |               |
+| `iso_name`         |             |        |               |
 
 # Step 4: Submitting data #
