@@ -76,6 +76,7 @@ To contribute the information listed above in each study, the data must be repre
 
 
 | Column name   | `ref_name` | `doi` | `url` | `first_author`| `year` | `date_added` | `date_updated` |
+| ------------- | ---------- | ----- | ----- | ------------- | ------ | ------------ | -------------- |
 | Description   |            |       |       |               |        |              |                |
 | Format        |            |       |       |               |        |              |                |
 | Default Value |            |       |       |               |        |              |                |
