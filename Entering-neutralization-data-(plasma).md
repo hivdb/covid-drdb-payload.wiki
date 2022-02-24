@@ -77,7 +77,7 @@ To contribute the information listed above in each study, the data must be repre
 
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
-| `ref_name`    | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration>` |               |
+| `ref_name`    | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` |               |
 | `doi`         | _Digital Object Identifier_: a unique string to identify each paper, typically found in the top of the page | `10.XXXX/<all text that follows>`       |               |
 | `url`         |             |        | `NULL` |
 | `first_author`|  first author's name | `"<author surname>, <first letter of author forename><2-digit year of publication><letter enumeration>"` |               |
