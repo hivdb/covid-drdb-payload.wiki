@@ -74,7 +74,6 @@ To contribute the information listed above in each study, the data must be repre
 |Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
 |...|...|...|...|...|...|...|
 
-
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
 | `ref_name`    | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` |               |
@@ -83,7 +82,7 @@ To contribute the information listed above in each study, the data must be repre
 | `first_author`|  first author's name | `"<author surname>, <first letter of author forename><2-digit year of publication><letter enumeration>"` |               |
 | `year`        | year of publication | `YYYY` |               |
 | `date_added`  | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
-| `date_updated`| the date when the entry of this paper had been modified after first submission            | `YYYY-MM-DD` |               |
+| `date_updated`| the date when the entry of this paper had been modified after first submission            | `YYYY-MM-DD` | `NULL`              |
 
 ### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
