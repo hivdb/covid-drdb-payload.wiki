@@ -89,8 +89,8 @@ To contribute the information listed above in each study, the data must be repre
 | iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
 | -------- | -------- | ------------- | --------- | ------------ | ---------- |
 | Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
-| hCoV-19/Italy/LOM-INMI-10734/2020 | B.1 | FALSE | 568579 | NULL | TRUE |
-| B.1.1.298 Spike | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+| B.1.1 full genome | B.1.1 | FALSE | NULL | NULL | TRUE |
+| hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
 | S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
 
 | Column name     | Description | Format | Default Value |
@@ -103,6 +103,48 @@ To contribute the information listed above in each study, the data must be repre
 | `expandable`    | _Placeholder, use default value_            |        | `FALSE` |
 
 ### [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+
+| iso_name | gene | position | amino_acid | count | total |
+| -------- | ---- | -------- | ---------- | ----- | ----- |
+| B.1.1 full genome | RdRP | 323 | L | NULL | NULL |
+| B.1.1 full genome | S | 614 | G | NULL | NULL |
+| B.1.1 full genome | N | 203 | K | NULL | NULL |
+| B.1.1 full genome | N | 204 | R | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 69 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 70 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 144 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 74 | K | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 501 | Y | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 570 | D | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 614 | G | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 681 | H | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 982 | A | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 716 | I | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | S | 1118 | H | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | N | 3 | L | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | N | 203 | K | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | N | 204 | R | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | N | 235 | F | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | ORF8 | 27 | stop | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | ORF8 | 52 | I | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | ORF8 | 73 | C | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | PLpro | 183 | I | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | PLpro | 307 | R | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | PLpro | 890 | D | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | PLpro | 1412 | T | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | PLpro | 1910 | K | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | nsp4 | 433 | G | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | nsp6 | 106 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | nsp6 | 107 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | nsp6 | 108 | del | NULL | NULL |
+| hCoV-19/France/ARA-isl136/2020 | RdRP | 323 | L | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 69 | del | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 70 | del | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 453 | F | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 614 | G | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 692 | V | NULL | NULL |
+| S:69del+70del+453F+614G+692V+1229I | S | 1229 | I | NULL | NULL |
+
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
