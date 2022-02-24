@@ -75,11 +75,15 @@ To contribute the information listed above in each study, the data must be repre
 |...|...|...|...|...|...|...|
 
 
-| Column name   | `ref_name` | `doi` | `url` | `first_author`| `year` | `date_added` | `date_updated` |
-| ------------- | ---------- | ----- | ----- | ------------- | ------ | ------------ | -------------- |
-| Description   | First author's surname | _Digital Object Identifier_: a unique string to identify each paper, typically found in the top of the page |        | First author's name              | Year of publication | the date when this paper has been submitted to the project  | the date when the entry of this paper had been modified after first submission                |
-| Format        |            |       |       |               |        |              |                |
-| Default Value |            |       |       |               |        |              |                |
+| Column name   | Description | Format | Default Value |
+| ------------- | ----------- | ------ | ------------- |
+| `ref_name`    | first author's surname |        |               |
+| `doi`         | _Digital Object Identifier_: a unique string to identify each paper, typically found in the top of the page |        |               |
+| `url`         |             |        |               |
+| `first_author`|  first author's name |        |               |
+| `year`        | year of publication |        |               |
+| `date_added`  | the date when this paper has been submitted to the project |        |               |
+| `date_updated`| the date when the entry of this paper had been modified after first submission            |        |               |
 
 ### [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
