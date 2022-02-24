@@ -71,6 +71,7 @@ To contribute the information listed above in each study, the data must be repre
 |Liu20e|10.1038/s41586-020-2571-7|NULL|"Liu, L"|2020|2020-07-09|NULL |
 |Du20|10.1016/j.cell.2020.09.035|NULL|"Du, S"|2020|2020-09-03|2021-07-07 |
 |Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
+|...|...|...|...|...|...|...|
 
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
