@@ -119,26 +119,27 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 
 
 Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
->| iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
->| -------- | -------- | ------------- | --------- | ------------ | ---------- |
->| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
->| ... | ... | ... | ... | ... | ... |
->| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
->| ... | ... | ... | ... | ... | ... |
->| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
->| ... | ... | ... | ... | ... | ... |
->| hCoV-19/Finland/1/2020 | B | FALSE | 407079 | MT020781.2 | TRUE |
->| ... | ... | ... | ... | ... | ... |
->|hCoV-19/Finland/THL-202102301/2021 | Alpha | FALSE | 2590786 | NULL | TRUE |
->|hCoV-19/Finland/THL-202117309/2021 | Delta | FALSE | 2557176 | NULL | TRUE |
->|hCoV-19/Finland/THL-202101018/2021 | Beta | FALSE | 3471851 | NULL | TRUE |
->| ... | ... | ... | ... | ... | ... |
->|hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1 | FALSE | 8768822 | NULL | TRUE |
->| ... | ... | ... | ... | ... | ... |
+>|   | iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
+>|---| -------- | -------- | ------------- | --------- | ------------ | ---------- |
+>|2| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
+>|...| ... | ... | ... | ... | ... | ... |
+>|5| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+>|...| ... | ... | ... | ... | ... | ... |
+>|7| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
+>|...| ... | ... | ... | ... | ... | ... |
+>|807| hCoV-19/Finland/1/2020 | B | FALSE | 407079 | MT020781.2 | TRUE |
+>|...| ... | ... | ... | ... | ... | ... |
+>|954|hCoV-19/Finland/THL-202102301/2021 | Alpha | FALSE | 2590786 | NULL | TRUE |
+>|955|hCoV-19/Finland/THL-202117309/2021 | Delta | FALSE | 2557176 | NULL | TRUE |
+>|956|hCoV-19/Finland/THL-202101018/2021 | Beta | FALSE | 3471851 | NULL | TRUE |
+>|...| ... | ... | ... | ... | ... | ... |
+>|1151|hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1 | FALSE | 8768822 | NULL | TRUE |
+>|...| ... | ... | ... | ... | ... | ... |
 
 The entry for when the `iso_name` is unknown is listed.
 Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
 Other entries are a common reference as shown here with `B.1.1.7 full genome`.
+[] All `iso_name`s listed in `isolates.csv` are unique. 
 
 For the `Haveri21b` examples detailed below, this paper uses `iso_name`s: 
 - `hCoV-19/Finland/1/2020` (_B_ variant),
