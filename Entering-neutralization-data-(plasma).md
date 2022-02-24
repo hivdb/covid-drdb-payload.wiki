@@ -301,6 +301,7 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | `date_added`          |             |        |               |
 
 | ref_name | rx_name | iso_name | section | assay_name | potency_type | potency | cumulative_count | potency_upper_limit | potency_lower_limit | potency_unit | date_added |
+| -------- | ------- | -------- | ------- | ---------- | ------------ | ------- | ---------------- | ------------------- | ------------------- | ------------ | ---------- |
 | Haveri21b | BNT_Elderly | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 180 | 7 | 2048 | 4 | NULL | 2022-01-28 |
 | Haveri21b | BNT_HCW_1m | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 290 | 7 | 2048 | 4 | NULL | 2022-01-28 |
 | Haveri21b | BNT_HCW_2m | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 420 | 8 | 2048 | 4 | NULL | 2022-01-28 |
