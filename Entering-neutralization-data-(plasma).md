@@ -118,15 +118,17 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
 
 ### 3.3 [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table. 
+If you are adding a new isolate(s) to the `isolates.csv` table, then you will also add the new isolates' mutation list to the `isolate_mutations.csv` table. 
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
-| `iso_name`      |             |        |               |
+| `iso_name`      | isolate name, as specific as possible (see isolates page for more info) |        |               |
 | `gene`          |             |        |               |
 | `position`      |             |        |               |
 | `amino_acid`    |             |        |               |
-| `count`         |             |        |               |
-| `total`         |             |        |               |
+| `count`         |             |        | `NULL` |
+| `total`         |             |        | `NULL` |
 
 | iso_name | gene | position | amino_acid | count | total |
 | -------- | ---- | -------- | ---------- | ----- | ----- |
