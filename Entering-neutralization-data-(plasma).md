@@ -300,6 +300,51 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | `potency_unit`        |             |        |               |
 | `date_added`          |             |        |               |
 
+| ref_name | rx_name | iso_name | section | assay_name | potency_type | potency | cumulative_count | potency_upper_limit |  || potency_lower_limit | potency_unit | date_added |
+| --------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- | ------------------ | --------- | --------- |
+| Haveri21b | BNT_Elderly | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 180 | 7 | 2048 | 4 | NULL | 2022-01-28 |
+| Haveri21b | BNT_HCW_1m | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 290 | 7 | 2048 | 4 | NULL | 2022-01-28 |
+| Haveri21b | BNT_HCW_2m | hCoV-19/Finland/1/2020 | Table 1 | Virus isolate | NT50 | 420 | 8 | 2048 | 4 | NULL | 2022-01-28 |
+| Haveri21b | BNT_Elderly | hCoV-19/Finland/THL-202117309/2021 | Table 1 | Virus isolate | NT50 | 24 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_1m | hCoV-19/Finland/THL-202117309/2021 | Table 1 | Virus isolate | NT50 | 140 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_2m | hCoV-19/Finland/THL-202117309/2021 | Table 1 | Virus isolate | NT50 | 150 | 8 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_Elderly | hCoV-19/Finland/THL-202101018/2021 | Table 1 | Virus isolate | NT50 | 12 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_1m | hCoV-19/Finland/THL-202101018/2021 | Table 1 | Virus isolate | NT50 | 64 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_2m | hCoV-19/Finland/THL-202101018/2021 | Table 1 | Virus isolate | NT50 | 78 | 8 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_Elderly | hCoV-19/Finland/THL-202126660/2021 | Table 1 | Virus isolate | NT50 | 6.7 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_1m | hCoV-19/Finland/THL-202126660/2021 | Table 1 | Virus isolate | NT50 | 24 | 7 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | BNT_HCW_2m | hCoV-19/Finland/THL-202126660/2021 | Table 1 | Virus isolate | NT50 | 41 | 8 | 2048 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | CP_WT_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_WT_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_WT_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Haveri21b | CP_WT_63 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | WT_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | WT_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 3072 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | WT_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Haveri21b | WT_BNT_1dose_63 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 4 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | CP_Alpha_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 1024 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_Alpha_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 256 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_Alpha_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 256 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Haveri21b | CP_Alpha_100 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | Alpha_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | Alpha_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| Haveri21b | Alpha_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Haveri21b | Alpha_BNT_1dose_100 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 12 | 1 | 4096 | 4 |  || NULL | 2022-01-28 |
+| Haveri21b | CP_Beta_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 64 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_Beta_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 8 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | CP_Beta_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 6 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| Haveri21b | CP_Beta_25 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL |  || 2022-01-28 |
+Haveri21b | Beta_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL | | 2022-01-28 |
+| Haveri21b | Beta_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 512 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| Haveri21b | Beta_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 512 | 1 | 4096 | 4 | NULL | 2022-01-28 |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+Haveri21b | Beta_BNT_1dose_30 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL | |  |2022-01-28 |
+
 ### 3.7 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
 | Column name        | Description | Format | Default Value |
@@ -307,5 +352,12 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | `ref_name`         |             |        |               |
 | `control_iso_name` |             |        |               |
 | `iso_name`         |             |        |               |
+
+| ref_name | control_iso_name | iso_name |
+| -------- | ---------------- | -------- |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202101018/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202126660/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202102301/2021 |
 
 # Step 4: Submitting data #
