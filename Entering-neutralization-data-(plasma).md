@@ -253,32 +253,26 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | Haveri21b | BNT_HCW_2m | BNT_HCW | 2021-11-23 | BNT_HCW |
 | Haveri21b | CP_WT_1 | WT_BNT | 2020-09-20 | WT_BNT |
 | Haveri21b | CP_WT_2 | WT_BNT | 2020-09-20 | WT_BNT |
-| Haveri21b | CP_WT_3 | WT_BNT | 2020-09-20 | WT_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | CP_WT_63 | WT_BNT | 2020-09-20 | WT_BNT |
 | Haveri21b | WT_BNT_1dose_1 | WT_BNT | 2021-04-19 | WT_BNT |
 | Haveri21b | WT_BNT_1dose_2 | WT_BNT | 2021-04-19 | WT_BNT |
-| Haveri21b | WT_BNT_1dose_3 | WT_BNT | 2021-04-19 | WT_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | WT_BNT_1dose_63 | WT_BNT | 2021-04-19 | WT_BNT |
 | Haveri21b | CP_Alpha_1 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
 | Haveri21b | CP_Alpha_2 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
-| Haveri21b | CP_Alpha_3 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | CP_Alpha_100 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
 | Haveri21b | Alpha_BNT_1dose_1 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
 | Haveri21b | Alpha_BNT_1dose_2 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
-| Haveri21b | Alpha_BNT_1dose_3 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | Alpha_BNT_1dose_100 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
 | Haveri21b | CP_Beta_1 | Beta_BNT | 2021-02-20 | Beta_BNT |
 | Haveri21b | CP_Beta_2 | Beta_BNT | 2021-02-20 | Beta_BNT |
-| Haveri21b | CP_Beta_3 | Beta_BNT | 2021-02-20 | Beta_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | CP_Beta_25 | Beta_BNT | 2021-02-20 | Beta_BNT |
 | Haveri21b | Beta_BNT_1dose_1 | Beta_BNT | 2021-09-19 | Beta_BNT |
 | Haveri21b | Beta_BNT_1dose_2 | Beta_BNT | 2021-09-19 | Beta_BNT |
-| Haveri21b | Beta_BNT_1dose_3 | Beta_BNT | 2021-09-19 | Beta_BNT |
 | ... | ... | ... | ... | ... |
 | Haveri21b | Beta_BNT_1dose_30 | Beta_BNT | 2021-09-19 | Beta_BNT |
 
@@ -316,32 +310,26 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | Haveri21b | BNT_HCW_2m | hCoV-19/Finland/THL-202126660/2021 | Table 1 | Virus isolate | NT50 | 41 | 8 | 2048 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_WT_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_WT_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | CP_WT_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 96 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | CP_WT_63 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | WT_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | WT_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 3072 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | WT_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | WT_BNT_1dose_63 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 4 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_Alpha_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 1024 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_Alpha_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 256 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | CP_Alpha_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 256 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | CP_Alpha_100 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | Alpha_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | Alpha_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 4096 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | Alpha_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | Alpha_BNT_1dose_100 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 12 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_Beta_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 64 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | CP_Beta_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 8 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | CP_Beta_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 6 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | CP_Beta_25 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | Beta_BNT_1dose_1 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 2048 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | Haveri21b | Beta_BNT_1dose_2 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 512 | 1 | 4096 | 4 | NULL | 2022-01-28 |
-| Haveri21b | Beta_BNT_1dose_3 | hCoV-19/Finland/1/2020 | Figure 4 | Virus isolate | NT50 | 512 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | Haveri21b | Beta_BNT_1dose_30 | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50 | 2 | 1 | 4096 | 4 | NULL | 2022-01-28 |
 
