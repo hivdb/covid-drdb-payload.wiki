@@ -88,6 +88,7 @@ Below lists the tables that you will either add to or create, as well as a descr
 | `date_added`  | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
 | `date_updated`| the date when the entry of this paper had been modified after first submission            | `YYYY-MM-DD` | `NULL`              |
 
+>Sample: [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 >| ref_name | doi | url | first_author | year | date_added | date_updated |
 >| -------- | --- | --- | ------------ | ---- | ---------- | ------------ |
 >|Baum20|10.1126/science.abd0831|NULL|"Baum, A"|2020|2020-06-23|2021-07-14 |
@@ -114,12 +115,17 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | `genbank_accn`  | _Placeholder, use default value_ |        | `NULL` |
 | `expandable`    | _Placeholder, use default value_            |        | `FALSE` |
 
+>Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 >| iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
 >| -------- | -------- | ------------- | --------- | ------------ | ---------- |
 >| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
+>| ... | ... | ... | ... | ... | ... |
 >| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
+>| ... | ... | ... | ... | ... | ... |
 >| hCoV-19/France/ARA-isl136/2020 | Alpha | FALSE | 1707039 | NULL | TRUE |
+>| ... | ... | ... | ... | ... | ... |
 >| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+>| ... | ... | ... | ... | ... | ... |
 
 ### 3.3 [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table. 
@@ -134,6 +140,7 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | `count`         |             |        | `NULL` |
 | `total`         |             |        | `NULL` |
 
+>Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 >| iso_name | gene | position | amino_acid | count | total |
 >| -------- | ---- | -------- | ---------- | ----- | ----- |
 >| B.1.1.7 full genome | N | 3 | L | NULL | NULL |
