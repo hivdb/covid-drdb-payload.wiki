@@ -6,7 +6,6 @@ Broadly speaking, the process for contributing to the project will be as follows
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
 
     2.1 [Point-wise (non-aggregated) data: Plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-plots)
-
         2.1.1 [Categorical plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-plots)
         2.1.2 [`Sigmoid 'S-Curve' plots`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-plots)
 
