@@ -73,6 +73,8 @@ In order to contribute the collected information to the project database, the da
 
 To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
 
+Below lists the tables that you will either add to or create, as well as a description, formatting, and default value for all the columns in each table. As well, there is an example below each description table; all examples include the entry for the entry `Haveri21b`, so that you may see a complete example as they relate through all the tables. 
+
 ## Add to existing tables ##
 ### 3.1 [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
@@ -243,6 +245,43 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | `subject_name`     |             |        |               |    
 | `collection_date`  |             |        |               |    
 | `cumulative_group` |             |        |               |
+
+| ref_name | rx_name | subject_name | collection_date | cumulative_group |
+| -------- | ------- | ------------ | --------------- | ---------------- |
+| Haveri21b | BNT_Elderly | BNT_Elderly | 2021-10-24 | BNT_Elderly |
+| Haveri21b | BNT_HCW_1m | BNT_HCW | 2021-10-24 | BNT_HCW |
+| Haveri21b | BNT_HCW_2m | BNT_HCW | 2021-11-23 | BNT_HCW |
+| Haveri21b | CP_WT_1 | WT_BNT | 2020-09-20 | WT_BNT |
+| Haveri21b | CP_WT_2 | WT_BNT | 2020-09-20 | WT_BNT |
+| Haveri21b | CP_WT_3 | WT_BNT | 2020-09-20 | WT_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | CP_WT_63 | WT_BNT | 2020-09-20 | WT_BNT |
+| Haveri21b | WT_BNT_1dose_1 | WT_BNT | 2021-04-19 | WT_BNT |
+| Haveri21b | WT_BNT_1dose_2 | WT_BNT | 2021-04-19 | WT_BNT |
+| Haveri21b | WT_BNT_1dose_3 | WT_BNT | 2021-04-19 | WT_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | WT_BNT_1dose_63 | WT_BNT | 2021-04-19 | WT_BNT |
+| Haveri21b | CP_Alpha_1 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
+| Haveri21b | CP_Alpha_2 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
+| Haveri21b | CP_Alpha_3 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | CP_Alpha_100 | Alpha_BNT | 2021-02-20 | Alpha_BNT |
+| Haveri21b | Alpha_BNT_1dose_1 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
+| Haveri21b | Alpha_BNT_1dose_2 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
+| Haveri21b | Alpha_BNT_1dose_3 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | Alpha_BNT_1dose_100 | Alpha_BNT | 2021-09-19 | Alpha_BNT |
+| Haveri21b | CP_Beta_1 | Beta_BNT | 2021-02-20 | Beta_BNT |
+| Haveri21b | CP_Beta_2 | Beta_BNT | 2021-02-20 | Beta_BNT |
+| Haveri21b | CP_Beta_3 | Beta_BNT | 2021-02-20 | Beta_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | CP_Beta_25 | Beta_BNT | 2021-02-20 | Beta_BNT |
+| Haveri21b | Beta_BNT_1dose_1 | Beta_BNT | 2021-09-19 | Beta_BNT |
+| Haveri21b | Beta_BNT_1dose_2 | Beta_BNT | 2021-09-19 | Beta_BNT |
+| Haveri21b | Beta_BNT_1dose_3 | Beta_BNT | 2021-09-19 | Beta_BNT |
+| ... | ... | ... | ... | ... |
+| Haveri21b | Beta_BNT_1dose_30 | Beta_BNT | 2021-09-19 | Beta_BNT |
+
 
 ### 3.6 [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
