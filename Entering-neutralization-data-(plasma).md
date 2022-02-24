@@ -1,6 +1,11 @@
 # Intro #
 Every neutralization study has some combination of neutralizing agents (convalescent plasma, vaccines) that are tested against a single or combination of variants of SARS-CoV-2 (by use of various assay formats), in order to measure their respective neutralization potency. With the numerous variety of immunity profiles against the numerous variants of SARS-CoV-2, to distinguish the results of each study in the larger project, contributors are required to collect information specific to each study. This includes the immunization and infection history of the sera-donating patients (and in the case of convalescent plasma, this includes the variant that caused the infection), the identity of the isolates and mutation listings of each variant of SARS-CoV-2 tested the technical conditions/set-up for measuring the neutralization potency of each sera against each isolate, as well as metadata pertaining to the paper itself. 
 
+<iframe
+  src="https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv"
+  style="width:100%; height:300px;"
+></iframe>
+
 Broadly speaking, the process for contributing to the project will be as follows:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
