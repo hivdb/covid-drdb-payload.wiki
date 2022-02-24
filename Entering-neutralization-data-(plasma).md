@@ -9,7 +9,7 @@ Broadly speaking, the process for contributing to the project will be as follows
 3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
-[example]: Hello world
+[example]: "Hello world"
 
 The following sections will describe each step in detail. 
 
