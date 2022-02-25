@@ -123,25 +123,28 @@ Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob
 >|---:| -------- | -------- | ------------- | --------- | ------------ | ---------- |
 >|2| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
 >|...| ... | ... | ... | ... | ... | ... |
->|5| S:69del+70del+453F+614G+692V+1229I | B.1.1.298 | FALSE | NULL | NULL | TRUE |
+>|5|S:69del+70del+453F+614G+692V+1229I|B.1.1.298|FALSE|NULL|NULL|TRUE|
 >|...| ... | ... | ... | ... | ... | ... |
 >|7| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
 >|...| ... | ... | ... | ... | ... | ... |
->|807| hCoV-19/Finland/1/2020 | B | FALSE | 407079 | MT020781.2 | TRUE |
+>|807|hCoV-19/Finland/1/2020|B|FALSE|407079|MT020781.2|TRUE|
 >|...| ... | ... | ... | ... | ... | ... |
->|954|hCoV-19/Finland/THL-202102301/2021 | Alpha | FALSE | 2590786 | NULL | TRUE |
->|955|hCoV-19/Finland/THL-202117309/2021 | Delta | FALSE | 2557176 | NULL | TRUE |
->|956|hCoV-19/Finland/THL-202101018/2021 | Beta | FALSE | 3471851 | NULL | TRUE |
+>|954|hCoV-19/Finland/THL-202102301/2021|Alpha|FALSE|2590786|NULL|TRUE|
+>|955|hCoV-19/Finland/THL-202117309/2021|Delta|FALSE|2557176|NULL|TRUE|
+>|956|hCoV-19/Finland/THL-202101018/2021|Beta|FALSE|3471851|NULL|TRUE|
 >|...| ... | ... | ... | ... | ... | ... |
 >|1151|hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1 | FALSE | 8768822 | NULL | TRUE |
 >|...| ... | ... | ... | ... | ... | ... |
 
 The entry for when the `iso_name` is unknown is listed.
+
 Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
+
 Other entries are a common reference as shown here with `B.1.1.7 full genome`.
+
 [] All `iso_name`s listed in `isolates.csv` are unique. 
 
-For the `Haveri21b` examples detailed below, this paper uses `iso_name`s: 
+For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s: 
 - `hCoV-19/Finland/1/2020` (_B_ variant),
 - `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant)
 - `hCoV-19/Finland/THL-202117309/2021` (_Delta_ varian
@@ -165,12 +168,12 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 >|    | iso_name | gene | position | amino_acid | count | total |
 >|---:| -------- | ---- | -------- | ---------- | ----- | ----- |
->|  18| S:69del+70del+453F+614G+692V+1229I | S | 69 | del | NULL | NULL |
->|  19| S:69del+70del+453F+614G+692V+1229I | S | 70 | del | NULL | NULL |
->|  20| S:69del+70del+453F+614G+692V+1229I | S | 453 | F | NULL | NULL |
->|  21| S:69del+70del+453F+614G+692V+1229I | S | 614 | G | NULL | NULL |
->|  22| S:69del+70del+453F+614G+692V+1229I | S | 692 | V | NULL | NULL |
->|  23| S:69del+70del+453F+614G+692V+1229I | S | 1229 | I | NULL | NULL |
+>|**18**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**69**|**del**|**NULL**|**NULL**|
+>|**19**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**70**|**del**|**NULL**|**NULL**|
+>|**20**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**453**|**F**|**NULL**|**NULL**|
+>|**21**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**614**|**G**|**NULL**|**NULL**|
+>|**22**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**692**|**V**|**NULL**|**NULL**|
+>|**23**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**1229**|**I**|**NULL**|**NULL**|
 >|... | ... | ... | ... | ... | ... | ... |
 >|... | ... | ... | ... | ... | ... | ... |
 >|  37| B.1.1.7 full genome | N | 3 | L | NULL | NULL |
@@ -179,27 +182,27 @@ Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-pay
 >|  61| B.1.1.7 full genome | N | 204 | R | NULL | NULL |
 >|... | ... | ... | ... | ... | ... | ... |
 >|... | ... | ... | ... | ... | ... | ... |
->|4223| hCoV-19/Finland/1/2020 | S | 49 | Y | NULL | NULL |
+>|**4223**|**hCoV-19/Finland/1/2020**|**S**|**49**|**Y**|**NULL**|**NULL**|
 >|... | ... | ... | ... | ... | ... | ... |
 >|... | ... | ... | ... | ... | ... | ... |
 >|5736| hCoV-19/Finland/THL-202102301/2021 | PLpro | 183 | I | NULL | NULL |
 >|5737| hCoV-19/Finland/THL-202102301/2021 | PLpro | 890 | D | NULL | NULL |
 >|... | ... | ... | ... | ... | ... | ... |
 >|5761| hCoV-19/Finland/THL-202102301/2021 | N | 235 | F | NULL | NULL |
->|5762| hCoV-19/Finland/THL-202117309/2021 | nsp2 | 215 | I | NULL | NULL |
->|5763| hCoV-19/Finland/THL-202117309/2021 | PLpro | 488 | S | NULL | NULL |
+>|**5762**|**hCoV-19/Finland/THL-202117309/2021**|**nsp2**|**215**|**I**|**NULL**|**NULL**|
+>|**5763**|**hCoV-19/Finland/THL-202117309/2021**|**PLpro**|**488**|**S**|**NULL**|**NULL**|
 >|... | ... | ... | ... | ... | ... | ... |
->|5793| hCoV-19/Finland/THL-202117309/2021 | N | 377 | Y | NULL | NULL |
+>|**5793**|**hCoV-19/Finland/THL-202117309/2021**|**N**|**377**|**Y**|**NULL**|**NULL**|
 >|5794| hCoV-19/Finland/THL-202101018/2021 | nsp2 | 85 | I | NULL | NULL |
 >|5795| hCoV-19/Finland/THL-202101018/2021 | PLpro | 837 | N | NULL | NULL |
 >|... | ... | ... | ... | ... | ... | ... |
 >|5811| hCoV-19/Finland/THL-202101018/2021 | N | 205 | I | NULL | NULL |
 >|... | ... | ... | ... | ... | ... | ... |
 >|... | ... | ... | ... | ... | ... | ... |
->|9853| hCoV-19/Finland/THL-202126660/2021 | PLpro | 38 | R | NULL | NULL |
->|9854| hCoV-19/Finland/THL-202126660/2021 | PLpro | 1265 | del | NULL | NULL |
+>|**9853**|**hCoV-19/Finland/THL-202126660/2021**|**PLpro**|**38**|**R**|**NULL**|**NULL**|
+>|**9854**|**hCoV-19/Finland/THL-202126660/2021**|**PLpro**|**1265**|**del**|**NULL**|**NULL**|
 >|... | ... | ... | ... | ... | ... | ... |
->|9911| hCoV-19/Finland/THL-202126660/2021 | N | 204 | R | NULL | NULL |
+>|**9911**|**hCoV-19/Finland/THL-202126660/2021**|**N**|**204**|**R**|**NULL**|**NULL**|
 
 
 Mutation lists for `iso_name`s:
