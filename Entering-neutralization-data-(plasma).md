@@ -213,18 +213,22 @@ and for the `Haveri21b` examples recorded below:
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, partial list of _**59**_ mutations)
 
 ## Create new tables ##
+The following tables are created for each paper. 
+
+**Note:** the `cumulative_group` distinguishes groups of _plasma sera_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables. 
+
 ### 3.4 [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
-| `ref_name`       |             |        |               |
-| `subject_name`   |             |        |               |
-| `event`          |             |        |               |
-| `event_date_cmp` |             |        |               |
-| `event_date`     |             |        |               |
-| `location`       |             |        |               |
-| `iso_name`       |             |        |               |
-| `vaccine_name`   |             |        |               |
+| `ref_name`       | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
+| `subject_name`   | subject group identifier. This can include multiple individuals, but they must all share the same history if they are grouped together. | A string with **NO SPACES** (use underscores) | _Required_ |
+| `event`          | Includes dosage events (`1st dose`, `2nd dose`, etc.) and (if available/relevant) their isolations (`1st dose isolation`, `2nd dose isolation`, etc.), infections (`infection`) and their isolations (`isolation`).   |        |               |
+| `event_date_cmp` | Event date comparison. _Placeholder: use default value_ |        | `=` |
+| `event_date`     | Estimated date of the event. **For `isolation` events, this must match the values used in the `collection_date` column of the `rx_plasma` table that you create.**   |        |               |
+| `location`       | Country of event |        |               |
+| `iso_name`       | Isolate that the patient has been infected with. **THIS IS NOT THE SAME AS THE `iso_name` VALUES SPECIFIED IN THE OTHER TABLES** |        | If the event is not an infection, then `NULL` |
+| `vaccine_name`   | Vaccine used to treat patient. **Only values from the `vaccine_name` column in the [`vaccines.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
 | `severity`       |             |        |               |
 
 >Example: [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
@@ -257,11 +261,11 @@ and for the `Haveri21b` examples recorded below:
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         |             |        |               |
-| `rx_name`          |             |        |               |
-| `subject_name`     |             |        |               |    
-| `collection_date`  |             |        |               |    
-| `cumulative_group` |             |        |               |
+| `ref_name`         | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
+| `rx_name`          | point-level identifier within each `subject_name` | A string with **NO SPACES** (use underscores) |               |
+| `subject_name`     |  | A string with **NO SPACES** (use underscores) |               |    
+| `collection_date`  |             | `YYYY-MM-DD` |               |    
+| `cumulative_group` |             | A string with **NO SPACES** (use underscores) |               |
 
 >Example: [`tables/rx_plasma/haveri21b-plasma.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 >| ref_name | rx_name | subject_name | collection_date | cumulative_group |
@@ -299,18 +303,18 @@ and for the `Haveri21b` examples recorded below:
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
-| `ref_name`            |             |        |               |
-| `rx_name`             |             |        |               |
-| `iso_name`            |             |        |               |
-| `section`             |             |        |               |
-| `assay_name`          |             |        |               |
+| `ref_name`            | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
+| `rx_name`             | point-level identifier (for point-wise data) or group-level identifier (aggregate data) | A string with **NO SPACES** (use underscores) |               |
+| `iso_name`            | the isolate that is tested against the sera of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `section`             | Figure or table from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
+| `assay_name`          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
 | `potency_type`        |             |        |               |
 | `potency`             |             |        |               |
-| `cumulative_count`    |             |        |               |
-| `potency_upper_limit` |             |        |               |
-| `potency_lower_limit` |             |        |               |
-| `potency_unit`        |             |        |               |
-| `date_added`          |             |        |               |
+| `cumulative_count`    | Number of points represented in this group. If this is an individual point, then `1` |        |               |
+| `potency_upper_limit` | Upper limit of figure | `integer` |               |
+| `potency_lower_limit` | Lower limit of figure            | `integer greater than 1`; all values lower than this are brought to `1` |               |
+| `potency_unit`        | Units used in figure | If an `NTXX` type, then `NULL`. If an `ICXX` type, then `ng/ml` (**IF UNITS ARE OTHERWISE IN THE PAPER, CONVERT THEM TO `ng/ml`) |               |
+| `date_added`          | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
 
 >Example: [`tables/rx_potency/haveri21b-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/haveri21b-pot.csv)
 >| ref_name | rx_name | iso_name | section | assay_name | potency_type | potency | cumulative_count | potency_upper_limit | potency_lower_limit | potency_unit | date_added |
@@ -356,9 +360,9 @@ and for the `Haveri21b` examples recorded below:
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         |             |        |               |
-| `control_iso_name` |             |        |               |
-| `iso_name`         |             |        |               |
+| `ref_name`         | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
+| `control_iso_name` | control isolate(s) used to compare against the other isolates | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `iso_name`         | isolates compared against the control isolate(s)            | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
 >Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
 >| ref_name | control_iso_name | iso_name |
