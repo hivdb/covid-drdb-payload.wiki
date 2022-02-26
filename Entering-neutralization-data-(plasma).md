@@ -117,9 +117,9 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 | `iso_name`      | isolate name, as specific as possible (see isolates page for more info)  |        | `Unknown variant` |
 | `var_name`      | variant name |        | `Unknown variant` |
 | `site_directed` | _Placeholder, use default value_ |        | `FALSE` |
-| `gisaid_id`     | GISAID ID, specific to each variant | `<all of GISAID, except for decimal values>` | `NULL` |
-| `genbank_accn`  | _Placeholder, use default value_ |        | `NULL` |
-| `expandable`    | _Placeholder, use default value_            |        | `FALSE` |
+| `gisaid_id`     | GISAID ID | digits after `GIS_ISL_` | `NULL` |
+| `genbank_accn`  | Genbank accession number |        | `NULL` |
+| `expandable`    | _Placeholder, use default value_            |        | `TRUE` |
 
 
 Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
