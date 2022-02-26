@@ -159,9 +159,9 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
 | `iso_name`      | isolate name, as specific as possible (see isolates page for more info) |        |               |
-| `gene`          |             |        |               |
-| `position`      |             |        |               |
-| `amino_acid`    |             |        |               |
+| `gene`          | gene name can be found [here](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/genes.csv)            |        |               |
+| `position`      | relative position within the gene            |        |               |
+| `amino_acid`    | amino acid mutation, one letter format            |        |               |
 | `count`         |             |        | `NULL` |
 | `total`         |             |        | `NULL` |
 
