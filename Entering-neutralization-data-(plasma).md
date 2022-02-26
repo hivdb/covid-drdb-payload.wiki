@@ -39,7 +39,7 @@ Particular pieces of information worth noting:
 # Step 2: Extracting neutralization data #
 Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
 
-For all papers that report potency data, the data collected for this project will be submitted as an `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not potency data), then the data collected will be submitted as an `rx_fold` data table entry. 
+For all papers that report plasma neutralization potency/titer, the data collected for this project will be submitted as a `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not neutralization titer data), then the data collected will be submitted as a `rx_fold` data table entry. 
 
 When collecting neutralization potency data, the relevant points are:
 - `isolate`(s): the variant that is being assessed for susceptibility
