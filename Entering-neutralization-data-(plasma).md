@@ -235,30 +235,33 @@ The following tables are created for each paper.
 | `vaccine_name`   | Vaccine used to treat patient. **Only values from the `vaccine_name` column in the [`vaccines.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
 | `severity`       |             |        |               |
 
->Example: [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
->| ref_name | subject_name | event | event_date_cmp | event_date | location | iso_name | vaccine_name | severity |
->| -------- | ------------ | ----- | -------------- | ---------- | -------- | -------- | ------------ | -------- |
->| Haveri21b | BNT_Elderly | 1st dose | ~ | 2021-01-01 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_Elderly | 2nd dose | ~ | 2021-01-22 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_Elderly | 3rd dose | ~ | 2021-09-24 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_Elderly | 3rd dose isolation | ~ | 2021-10-24 | Finland | NULL | NULL | NULL |
->| Haveri21b | BNT_HCW | 1st dose | ~ | 2021-01-01 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_HCW | 2nd dose | ~ | 2021-01-22 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_HCW | 3rd dose | ~ | 2021-09-24 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | BNT_HCW | 3rd dose isolation | ~ | 2021-10-24 | Finland | NULL | NULL | NULL |
->| Haveri21b | BNT_HCW | 3rd dose isolation | ~ | 2021-11-23 | Finland | NULL | NULL | NULL |
->| Haveri21b | WT_BNT | infection | ~ | 2020-08-01 | Finland | B.1 full genome | NULL | NULL |
->| Haveri21b | WT_BNT | isolation | ~ | 2020-09-20 | Finland | NULL | NULL | NULL |
->| Haveri21b | WT_BNT | 1st dose | ~ | 2021-03-20 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | WT_BNT | 1st dose isolation | ~ | 2021-04-19 | Finland | NULL | NULL | NULL |
->| Haveri21b | Alpha_BNT | infection | ~ | 2021-01-01 | Finland | B.1.1.7 full genome | NULL | NULL |
->| Haveri21b | Alpha_BNT | isolation | ~ | 2021-02-20 | Finland | NULL | NULL | NULL |
->| Haveri21b | Alpha_BNT | 1st dose | ~ | 2021-08-20 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | Alpha_BNT | 1st dose isolation | ~ | 2021-09-19 | Finland | NULL | NULL | NULL |
->| Haveri21b | Beta_BNT | infection | ~ | 2021-01-01 | Finland | B.1.351 full genome | NULL | NULL |
->| Haveri21b | Beta_BNT | isolation | ~ | 2021-02-20 | Finland | NULL | NULL | NULL |
->| Haveri21b | Beta_BNT | 1st dose | ~ | 2021-08-20 | Finland | NULL | BNT162b2 | NULL |
->| Haveri21b | Beta_BNT | 1st dose isolation | ~ | 2021-09-19 | Finland | NULL | NULL | NULL |
+```
+Example: [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
+| ref_name  | subject_name | event              | event_date_cmp | event_date | location            | iso_name            | vaccine_name | severity |
+| --------  | ------------ | ------------------ | -------------- | ---------- | ------------------- | ------------------- | ------------ | -------- |
+| Haveri21b | BNT_Elderly  | 1st dose           | ~              | 2021-01-01 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_Elderly  | 2nd dose           | ~              | 2021-01-22 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_Elderly  | 3rd dose           | ~              | 2021-09-24 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_Elderly  | 3rd dose isolation | ~              | 2021-10-24 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | BNT_HCW      | 1st dose           | ~              | 2021-01-01 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_HCW      | 2nd dose           | ~              | 2021-01-22 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_HCW      | 3rd dose           | ~              | 2021-09-24 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | BNT_HCW      | 3rd dose isolation | ~              | 2021-10-24 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | BNT_HCW      | 3rd dose isolation | ~              | 2021-11-23 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | WT_BNT       | infection          | ~              | 2020-08-01 | Finland             | B.1 full genome     | NULL         | NULL     |
+| Haveri21b | WT_BNT       | isolation          | ~              | 2020-09-20 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | WT_BNT       | 1st dose           | ~              | 2021-03-20 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | WT_BNT       | 1st dose isolation | ~              | 2021-04-19 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | Alpha_BNT    | infection          | ~              | 2021-01-01 | Finland             | B.1.1.7 full genome | NULL         | NULL     |
+| Haveri21b | Alpha_BNT    | isolation          | ~              | 2021-02-20 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | Alpha_BNT    | 1st dose           | ~              | 2021-08-20 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | Alpha_BNT    | 1st dose isolation | ~              | 2021-09-19 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | Beta_BNT     | infection          | ~              | 2021-01-01 | Finland             | B.1.351 full genome | NULL         | NULL     |
+| Haveri21b | Beta_BNT     | isolation          | ~              | 2021-02-20 | Finland             | NULL                | NULL         | NULL     |
+| Haveri21b | Beta_BNT     | 1st dose           | ~              | 2021-08-20 | Finland             | NULL                | BNT162b2     | NULL     |
+| Haveri21b | Beta_BNT     | 1st dose isolation | ~              | 2021-09-19 | Finland             | NULL                | NULL         | NULL     |
+```
+
 
 
 ### 3.5 [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
@@ -269,7 +272,7 @@ The following tables are created for each paper.
 | `rx_name`          | point-level identifier within each `subject_name` | A string with **NO SPACES** (use underscores) |               |
 | `subject_name`     |  | A string with **NO SPACES** (use underscores) |               |    
 | `collection_date`  |             | `YYYY-MM-DD` |               |    
-| `cumulative_group` |             | A string with **NO SPACES** (use underscores) |               |
+| `cumulative_group` | _Placeholder value with former use in database program, copy `subject_name` value here_ | A string with **NO SPACES** (use underscores) |               |
 
 >Example: [`tables/rx_plasma/haveri21b-plasma.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 >| ref_name | rx_name | subject_name | collection_date | cumulative_group |
