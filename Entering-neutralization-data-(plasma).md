@@ -235,8 +235,8 @@ The following tables are created for each paper.
 | `vaccine_name`   | Vaccine used to treat patient. **Only values from the `vaccine_name` column in the [`vaccines.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
 | `severity`       |             |        |               |
 
-```
 Example: [`tables/subject_history/haveri21b-pth.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
+```
 | ref_name  | subject_name | event              | event_date_cmp | event_date | location            | iso_name            | vaccine_name | severity |
 | --------  | ------------ | ------------------ | -------------- | ---------- | ------------------- | ------------------- | ------------ | -------- |
 | Haveri21b | BNT_Elderly  | 1st dose           | ~              | 2021-01-01 | Finland             | NULL                | BNT162b2     | NULL     |
