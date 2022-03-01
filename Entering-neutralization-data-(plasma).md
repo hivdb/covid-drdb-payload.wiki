@@ -40,7 +40,7 @@ Most of the information can be found in the `Abstract` section, `Method` section
 
 # Step 2: Extracting neutralization data #
 
-Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representation from more accurate to less accurate.
+Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representation from more accurate (finer granuality) to less accurate.
 
 1. table with plasma id and variant/mutation names
 2. sigmoid curve of each plasma
