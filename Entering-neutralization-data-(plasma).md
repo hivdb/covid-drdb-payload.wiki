@@ -20,6 +20,9 @@ The process for contributing to the database:
 4. [Submitting data](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 
+If you have any issue or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
+
+
 # Step 1: Reading and annotating for specific information #
 The following section describes the information you should look for when reading a paper.
 
@@ -85,7 +88,7 @@ In order to contribute the collected information to the database, the data must 
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
 
-The primarily key of a table is highlighted in bold font face.
+The primary key or joint primariy keys of a table are highlighted in bold font face.
 
 ## 3.1 Update existing tables ##
 ### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
@@ -243,7 +246,7 @@ and for the `Haveri21b` examples recorded below:
 ## 3.2 Create new tables ##
 The following tables are created for each paper.
 
-**Note:** the `cumulative_group` distinguishes groups of _plasma sera_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables.
+**Note:** the `cumulative_group` distinguishes groups of _plasma_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables.
 
 ### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
@@ -344,7 +347,7 @@ Notice also that the `WT_BNT` `subject_name` group also correspond to a set of 6
 
 In the event that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
 
-In any case (_aggregate_ or _point-wise_), the `rx_name` value may be any string that describes their group of data points, commonly including:
+In any case (_aggregate_ or _paired point_), the `rx_name` value may be any string that describes their group of data points, commonly including:
 - `CP` for convalescent plasma, which may include the variant name if known (in this case, `WT`, `Alpha`, and `Beta`)
 - A shorthand for the vaccine name if known (in this case `BNT` for `BNT162b2`)
 - A time duration (in [`dejnirattisai22-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/dejnirattisai22-plasma.csv), day 28 is represented by `d28` and month 6 by `mo6`, etc.)
@@ -359,17 +362,17 @@ In any case (_aggregate_ or _point-wise_), the `rx_name` value may be any string
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
-| `ref_name`            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| `rx_name`             | point-level identifier (for point-wise data) or group-level identifier (aggregate data) | A string with **NO SPACES** (use underscores) |               |
-| `iso_name`            | the isolate that is tested against the sera of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `section`             | Figure or table from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
-| `assay_name`          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
-| `potency_type`        |             |        |               |
-| `potency`             |             |        |               |
-| `cumulative_count`    | Number of points represented in this group. If this is an individual point, then `1` |        |               |
-| `potency_upper_limit` | Upper limit of figure | `integer` |               |
-| `potency_lower_limit` | Lower limit of figure            | `integer greater than 1`; all values lower than this are brought to `1` |               |
-| `potency_unit`        | Units used in figure | If an `NTXX` type, then `NULL`. If an `ICXX` type, then `ng/ml` (**IF UNITS ARE OTHERWISE IN THE PAPER, CONVERT THEM TO `ng/ml`) |               |
+| **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | A string with **NO SPACES** (use underscores) |               |
+| **`iso_name`**            | the isolate that is tested against the plasma of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
+| **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
+| **`potency_type`**        | NT50, NT80, NT90, etc   |        |               |
+| `potency`             | neutralization titer            |        |               |
+| `cumulative_count`    | Number of data points share the same potency result. If this is an individual point, then `1`, otherwise it's the group size |        |               |
+| `potency_upper_limit` | Upper limit of neutralization assay test | `integer` |               |
+| `potency_lower_limit` | Lower limit of neutralization test threshold            | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
+| `potency_unit`        |  |               | `NULL`
 | `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
 
 Example: [`tables/rx_potency/haveri21b-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/haveri21b-pot.csv)
@@ -414,13 +417,9 @@ Example: [`tables/rx_potency/haveri21b-pot.csv`](/hivdb/covid-drdb-payload/blob/
 | Haveri21b | Beta_BNT_1dose_30   | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50         | 2       | 1                | 4096                | 4                   | NULL         | 2022-01-28 |
 ```
 
-Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _point-wise_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7`s or `8`s under the `cumulative_count`, whereas **all _point-wise_ data points will be represented by a `1` under the `cumulative_count` column**.
+Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _paired point_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7`s or `8`s under the `cumulative_count`, whereas **all _paired point_ data points will be represented by a `1` under the `cumulative_count` column**.
 
-Though not the case in this example, **round each potency value to integers**.
-
-In this example, the `potency` data is represented by the `NT50` `potency_type`, and thereby has `NULL` values under the `potency_unit` column. Alternatively, in [`zhang21f-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv) the first 207 `potency` data points are represented by the `IC50` value under the `potency_type` column; as such, these points are represented by `ng/ml` value under the `potency_unit` column.
-
-**Note:** though the each row has a unique `rx_name` in this example, it is not a necessary condition ([`zhang21f-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv)). However, **each row must have a unique (`rx_name` - `iso_name` - `assay_name`) combination**
+You may round each potency value to integers.
 
 ### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
