@@ -349,6 +349,7 @@ In any case (_aggregate_ or _point-wise_), the `rx_name` value may be any string
 | `date_added`          | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
 
 Example: [`tables/rx_potency/haveri21b-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/haveri21b-pot.csv)
+```
 | ref_name  | rx_name             | iso_name                           | section  | assay_name    | potency_type | potency | cumulative_count | potency_upper_limit | potency_lower_limit | potency_unit | date_added |
 | --------  | ------------------- | ---------------------------------- | -------- | ------------- | ------------ | ------- | ---------------- | ------------------- | ------------------- | ------------ | ---------- |
 | Haveri21b | BNT_Elderly         | hCoV-19/Finland/1/2020             | Table 1  | Virus isolate | NT50         | 180     | 7                | 2048                | 4                   | NULL         | 2022-01-28 |
@@ -387,6 +388,7 @@ Example: [`tables/rx_potency/haveri21b-pot.csv`](https://github.com/hivdb/covid-
 | Haveri21b | Beta_BNT_1dose_2    | hCoV-19/Finland/1/2020             | Figure 4 | Virus isolate | NT50         | 512     | 1                | 4096                | 4                   | NULL         | 2022-01-28 |
 | ...       | ...                 | ...                                | ...      | ...           | ...          | ...     | ...              | ...                 | ...                 | ...          | ...        |
 | Haveri21b | Beta_BNT_1dose_30   | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50         | 2       | 1                | 4096                | 4                   | NULL         | 2022-01-28 |
+```
 
 ### 3.7 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
