@@ -27,7 +27,8 @@ The following section describes the information you should look for when reading
     - first author's name
     - `doi`, the Digital Object Identifier, for publications without DOI, please provide URL 
     - `year` of publication
-- `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility.
+- `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
+    - the control and test `isolate` or `mutation`
 - immunization or infection history of the subject
     - Vaccination dosage, estimate date of immunization or days between each dose and between immunization and plasma extraction, vaccine name
     - Infected variants, estimate date of infection or days between infection and plasma extraction, disease severity
@@ -40,13 +41,13 @@ Most of the information can be found in the `Abstract` section, `Method` section
 # Step 2: Extracting neutralization data #
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
 
-For all papers that report plasma neutralization potency/titer, the data collected for this project will be submitted as a `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not neutralization titer data), then the data collected will be submitted as a `rx_fold` data table entry. 
+If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
 
-When collecting neutralization potency data, the relevant points are:
-- `isolate`(s): the variant that is being assessed for susceptibility
-- Plasma information 
-- Assay type
-- `date_collected`, if working with temporal studies
+When extracting neutralization data, please pay attention to:
+- `isolate`(s) or `mutation`(s): the variant that is being tested
+- plasma meta-information (dosage, infected variants, date or days) 
+- assay
+- the lower test threshold
 
 Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  plasma, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
 
