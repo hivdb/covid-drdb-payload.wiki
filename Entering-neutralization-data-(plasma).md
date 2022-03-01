@@ -45,11 +45,11 @@ For all papers that report plasma neutralization potency/titer, the data collect
 
 When collecting neutralization potency data, the relevant points are:
 - `isolate`(s): the variant that is being assessed for susceptibility
-- Serum information 
+- Plasma information 
 - Assay type
 - `date_collected`, if working with temporal studies
 
-Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  serum, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
+Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  plasma, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
 
 ### A note on embedded figure images ###
 The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) while the other will be a vectorized image. 
@@ -62,7 +62,7 @@ If svg metadata retrieval is not an option, then data from vectorized images may
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
 
 ### 2.1.1 Categorical plots ###
-Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
+Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent plasma at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
 ### 2.1.2 Sigmoid 'S-Curve' plots ###
@@ -237,7 +237,7 @@ The following tables are created for each paper.
 **Note:** the `cumulative_group` distinguishes groups of _plasma sera_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables. 
 
 ### 3.4 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
-Neutralization efficacy of various serum against a control isolate acts as the reference by which the neutralization efficacies against the other isolates are measured.
+Neutralization efficacy of various plasma against a control isolate acts as the reference by which the neutralization efficacies against the other isolates are measured.
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
