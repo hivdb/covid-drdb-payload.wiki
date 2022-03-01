@@ -390,6 +390,15 @@ Example: [`tables/rx_potency/haveri21b-pot.csv`](https://github.com/hivdb/covid-
 | Haveri21b | Beta_BNT_1dose_30   | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50         | 2       | 1                | 4096                | 4                   | NULL         | 2022-01-28 |
 ```
 
+Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _point-wise_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7`s or `8`s under the `cumulative_count`, whereas **all _point-wise_ data points will be represented by a `1` under the `cumulative_count` column**.
+
+Though not the case in this example, **round each potency value to integers**. 
+
+In this example, the `potency` data is represented by the `NT50` `potency_type`, and thereby has `NULL` values under the `potency_unit` column. Alternatively, in [`zhang21f-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv) the first 207 `potency` data points are represented by the `IC50` value under the `potency_type` column; as such, these points are represented by `ng/ml` value under the `potency_unit` column. 
+
+**Note:** though the each row has a unique `rx_name` in this example, it is not a necessary condition ([`zhang21f-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv)). However, **each row must have a unique (`rx_name` - `iso_name` - `assay_name`) combination** 
+
+
 ### 3.7 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
 | Column name        | Description | Format | Default Value |
