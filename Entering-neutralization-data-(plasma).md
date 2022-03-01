@@ -423,13 +423,15 @@ In this example, the `potency` data is represented by the `NT50` `potency_type`,
 **Note:** though the each row has a unique `rx_name` in this example, it is not a necessary condition ([`zhang21f-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv)). However, **each row must have a unique (`rx_name` - `iso_name` - `assay_name`) combination**
 
 ### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
-Neutralization efficacy of various plasma against a control isolate acts as the reference by which the neutralization efficacies against the other isolates are measured.
+
+This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with `D614G` mutations.
+
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>>` | |
-| `control_iso_name` | control isolate(s) used to compare against the other isolates | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `iso_name`         | isolates compared against the control isolate(s)            | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `ref_name`         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| `control_iso_name` | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `iso_name`         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
 Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
 
