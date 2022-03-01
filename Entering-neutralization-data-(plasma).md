@@ -1,8 +1,8 @@
 # Intro #
 
-Some research studies contain neutralization test data on plasma. The plasma can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database, and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolates), lower test threshold, etc.
+Some research studies contain neutralization test data on plasma. The plasma can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database, and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolate), lower test threshold, etc.
 
-The process for contributing to the project will be as follows:
+The process for contributing to the project:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
   - [2.1 Point-wise (non-aggregated) data: Plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-plots)
