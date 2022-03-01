@@ -40,7 +40,7 @@ Most of the information can be found in the `Abstract` section, `Method` section
 
 # Step 2: Extracting neutralization data #
 
-Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representation from more accurate (finer granuality) to less accurate.
+Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representation from more accurate (finer granularity) to less accurate.
 
 1. table with plasma id and variant/mutation names
 2. sigmoid curve of each plasma
@@ -48,23 +48,24 @@ Neutralization potency data are represented in different ways among papers. Here
 4. neutralization titer figure without paired points
 5. neutralization titer figure with only average (geomean, mean, etc) value
 6. neutralization titer value from text
+7. neutralization titer fold change value
 
 Although the representation can be different, the key information is the same:
 
-- `isolate`(s) or `mutation`(s): the variant that is being tested
-- subject and plasma meta-information (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
-   - for subjects sharing the same meta-info, the plasmas can share same `subject_name`, which means the `subject_name` is representing a group of people.
-- assay
-- the lower test threshold
-
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require the data should be as accurate as possible.
-
-Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
+- `isolate`(s) or `mutation`(s): the control and test that are tested
+- subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
+   - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
+- assay (virus isolate or pseudovirus)
+- the lower test threshold and upper test threshold
 
 If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
 
-### A note on embedded figure images ###
-The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) while the other will be a vectorized image. 
+Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require the data should be as accurate as possible.
+
+Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
+
+### A note on embedded figures ###
+The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) or a vectorized image. 
 
 In the case of vectorized images, some contributors to the project may find it useful to extract the svg metadata using image manipulation applications (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) of their choice, from which they can calculate potency values based on the x-y coordinates of each data point. 
 
