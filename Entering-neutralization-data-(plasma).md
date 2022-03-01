@@ -63,21 +63,21 @@ Some papers may repeatedly report the same data using different representations.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
-### A note on embedded figures ###
+## 2.1 A note on embedded figures ##
 The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) or a vectorized image. 
 
 In the case of vectorized images, some contributors to the project may find it useful to extract the svg metadata using image manipulation applications (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) of their choice, from which they can calculate potency values based on the x-y coordinates of each data point. 
 
 If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. __It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.__
 
-## 2.1 Point-wise (non-aggregated) data: Figures ##
+## 2.2 Point-wise (non-aggregated) data: Figures ##
 Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from figures. There are two main types of figures used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) figures. 
 
-### 2.1.1 Categorical figures ###
+### 2.2.1 Categorical figures ###
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent plasma at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-## 2.2 Sigmoid 'S-Curve' figures ##
+## 2.3 Sigmoid 'S-Curve' figures ##
 In these figures, the values of interest are the concentration values at the 50% threshold. Note that there are some figures that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
 # Step 3: Collecting information into data tables #
