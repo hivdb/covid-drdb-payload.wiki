@@ -253,7 +253,7 @@ The following tables are created for each paper.
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
 | `ref_name`       | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| `subject_name`   | subject group identifier. This can include multiple individuals, but they must all share the same history if they are grouped together. | A string with **NO SPACES** (use underscores) | _Required_ |
+| `subject_name`   | subject group identifier. This can include multiple individuals, but they must all share the same history if they are grouped together. | Please use underscore to seperate words | _Required_ |
 | `event`          | Includes dosage events (`1st dose`, `2nd dose`, etc.) and (if available/relevant) their isolations (`1st dose isolation`, `2nd dose isolation`, etc.), infections (`infection`) and their isolations (`isolation`).   |        |               |
 | `event_date_cmp` | Event date comparison. _Placeholder: use default value_ |        | `=` |
 | `event_date`     | Estimated date of the event. **For `isolation` events, this must match the values used in the `collection_date` column of the `rx_plasma` table that you create.**   |        |               |
@@ -300,11 +300,11 @@ For `event`s that represent the collection of plasma (always represented with va
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| `rx_name`          | point-level identifier within each `subject_name` | A string with **NO SPACES** (use underscores) |               |
-| `subject_name`     |  | A string with **NO SPACES** (use underscores) |               |
+| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`rx_name`**          | point-level identifier within each `subject_name` | Please use underscore to seperate words |               |
+| **`subject_name`**     |  | Please use underscore to seperate words |               |
 | `collection_date`  |             | `YYYY-MM-DD` |               |
-| `cumulative_group` | _Placeholder value with former use in database program, copy `subject_name` value here_ | A string with **NO SPACES** (use underscores) |               |
+| `cumulative_group` | Please copy `subject_name` value here_ | Please use underscore to seperate words |               |
 
 Example: [`tables/rx_plasma/haveri21b-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 ```
@@ -363,7 +363,7 @@ In any case (_aggregate_ or _paired point_), the `rx_name` value may be any stri
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
 | **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | A string with **NO SPACES** (use underscores) |               |
+| **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | Please use underscore to seperate words |               |
 | **`iso_name`**            | the isolate that is tested against the plasma of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
 | **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
