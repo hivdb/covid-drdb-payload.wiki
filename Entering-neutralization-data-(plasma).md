@@ -71,7 +71,7 @@ In the case of vectorized images, you can extract the neutralization data using 
 
 In the case of rasterized image, you can also use __image editors to accurately determine the relative positions of each data point as they are represented in figures.__
 
-### 2.2 neutralization titer figure with paired points ###
+## 2.2 neutralization titer figure with paired points ###
 
 Most commonly, publications use lines to `link` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
@@ -87,8 +87,8 @@ Below lists all the existing tables that you need to update or new tables you ne
 
 The primarily key of a table is highlighted in bold font face.
 
-## Update existing tables ##
-### 3.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+## 3.1 Update existing tables ##
+### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
 | Column name   | Description | Format | Default Value |
 | ------------- | ----------- | ------ | ------------- |
@@ -116,7 +116,7 @@ Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/art
 
 Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second paper collected in 2021.
 
-### 3.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
 > The method of entering `isolates` and `isolate_mutations` can be found in [Method: Variants, isolates and mutations](/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
 
@@ -175,7 +175,7 @@ For the `Haveri21b` examples detailed below, this paper added the following  `is
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
-### 3.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+### 3.1.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
 If you are adding a new isolate(s) to the `isolates.csv` table, then you will also add the new isolates' mutation list to the `isolate_mutations.csv` table.
 
@@ -240,12 +240,12 @@ and for the `Haveri21b` examples recorded below:
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, partial list of 18 mutations)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, partial list of _**59**_ mutations)
 
-## Create new tables ##
+## 3.2 Create new tables ##
 The following tables are created for each paper.
 
 **Note:** the `cumulative_group` distinguishes groups of _plasma sera_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables.
 
-### 3.5 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
+### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
@@ -293,7 +293,7 @@ For `event`s that represent an infection (always represented as `infection`), an
 For `event`s that represent the collection of plasma (always represented with values containing `isolation`, in this case `3rd dose isolation`, `isolation`, and `1st dose isolation`), the `event_date` for each `subject_name` will be used for the `collection_date` column in the `rx_plasma` table (see [3.5 `tables/rx_plasma/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablesrx_plasmaref_name-plasmacsv) section). **Note:** for `infection` events, the isolation event will be simply `isolation`, but for isolations following a dose the isolation event will specify the dose along with `isolation`.
 
 
-### 3.6 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
+### 3.2.2 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
@@ -355,7 +355,7 @@ In any case (_aggregate_ or _point-wise_), the `rx_name` value may be any string
 - match each row with their `collection_date` to a corresponding `event_date` in the `patient_history` table
 - not use white-space characters in the `rx_name` and `subject_name` columns (use underscores)
 
-### 3.7 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
+### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
@@ -422,7 +422,7 @@ In this example, the `potency` data is represented by the `NT50` `potency_type`,
 
 **Note:** though the each row has a unique `rx_name` in this example, it is not a necessary condition ([`zhang21f-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv)). However, **each row must have a unique (`rx_name` - `iso_name` - `assay_name`) combination**
 
-### 3.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 Neutralization efficacy of various plasma against a control isolate acts as the reference by which the neutralization efficacies against the other isolates are measured.
 
 | Column name        | Description | Format | Default Value |
