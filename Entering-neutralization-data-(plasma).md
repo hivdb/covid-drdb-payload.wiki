@@ -247,21 +247,27 @@ and for the `Haveri21b` examples recorded below:
 ## 3.2 Create new tables ##
 The following tables are created for each paper.
 
-**Note:** the `cumulative_group` distinguishes groups of _plasma_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables.
+- the `subject_name` represents an individual or a group of people share the same infection or immunization history (e.g `CP_WT`, `CP_alpha`, etc.).
+- if the `subject_name` represents an individual, then the `rx_name` can be the same as `subject_name`
+- if the `subject_name` represents a group of people, then the `rx_name` should have suffix like `_1`, `_2` to distinguish plasma from different people. (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.).
+- if it's not possible to distinguish a group of people, then all plasma can share same `rx_name`. In this condition, the `rx_name` can be the same as `subject_name`.
 
 ### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
-| `ref_name`       | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| `subject_name`   | subject group identifier. This can include multiple individuals, but they must all share the same history if they are grouped together. | Please use underscore to seperate words | _Required_ |
-| `event`          | Includes dosage events (`1st dose`, `2nd dose`, etc.) and (if available/relevant) their isolations (`1st dose isolation`, `2nd dose isolation`, etc.), infections (`infection`) and their isolations (`isolation`).   |        |               |
-| `event_date_cmp` | Event date comparison. _Placeholder: use default value_ |        | `=` |
-| `event_date`     | Estimated date of the event. **For `isolation` events, this must match the values used in the `collection_date` column of the `rx_plasma` table that you create.**   |        |               |
+| **`ref_name`**       | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`subject_name`**   | subject identifier represents an individual or a group of peole share the same history | Please use underscore to seperate words | _Required_ |
+| `event`          | Immunization events (`1st dose`, `2nd dose`, etc.) and related plasma extraction events (`1st dose isolation`, `2nd dose isolation`, etc.). Infection event (`infection`) and convalescent plasma extraction event (`isolation`).   |        |               |
+| `event_date_cmp` | If accurate date is provided in the paper please use '=', otherwise please use '~' |        |  |
+| `event_date`     | Date of the event   |        |               |
 | `location`       | Country of event |        |               |
-| `iso_name`       | Isolate that the patient has been infected with. **THIS IS NOT THE SAME AS THE `iso_name` VALUES SPECIFIED IN THE OTHER TABLES** |        | If the event is not an infection, then `NULL` |
-| `vaccine_name`   | Vaccine used to treat patient. **Only values from the `vaccine_name` column in the [`vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
-| `severity`       |             |        |               |
+| `iso_name`       | infected `iso_name` of convalescent patients |        | If the event is not an infection, then `NULL` |
+| `vaccine_name`   | Vaccine name **Only values from the `vaccine_name` column in the [`vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
+| `severity`       |   Hospitalized or Non-Hospitalized          |        |               |
+
+The `subject_history.iso_name` field is for recording the infected variants. It's different with `iso_name` in `rx_potency` or `rx_isolate_pairs` which records the control and test variants/mutations in neutralization testing. Most of the time the publication only provides the Pango name or WHO name of the infection, you can find `B.1.1.7 full genome`, `B.1.617.2 full genome` in the `isolates` table, and use them in `subject_history.iso_name`. In rare case, the GISAID ID is available, you can use the GISAID virus name in `subject_history.iso_name` field. **Note:** `iso_name` will be `NULL` for all events that are **not** `infection`.
+
 
 Example: [`tables/subject_history/haveri21b-pth.csv`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
 ```
@@ -291,8 +297,6 @@ Example: [`tables/subject_history/haveri21b-pth.csv`](/hivdb/covid-drdb-payload/
 ```
 
 For `event`s that represent a dose (here with values `1st dose`, `2nd dose`, `3rd dose`), a vaccine must be specified in the `vaccine_name` column and must be a value from the `vaccine_name` column in the [`tables/vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table (in this case, all vaccines were `BNT162b2`). **Note:** for `event` values containing `isolation`, leave `NULL` in the `vaccine_name` column.
-
-For `event`s that represent an infection (always represented as `infection`), an isolate must be specified in the `iso_name` column and must be a value from the `iso_name` column in the [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table (in this case the isolates are `B.1. full genome`, `B.1.1.7 full genome` and `B.1.351 full genome`). In most cases, the isolate that is the cause for isolation cannot be fully specified beyond their WHO specification; this means that in most cases the values will be specified at the `full genome` level. **Note:** `iso_name` will be `NULL` for all events that are **not** `infection`.
 
 For `event`s that represent the collection of plasma (always represented with values containing `isolation`, in this case `3rd dose isolation`, `isolation`, and `1st dose isolation`), the `event_date` for each `subject_name` will be used for the `collection_date` column in the `rx_plasma` table (see [3.5 `tables/rx_plasma/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablesrx_plasmaref_name-plasmacsv) section). **Note:** for `infection` events, the isolation event will be simply `isolation`, but for isolations following a dose the isolation event will specify the dose along with `isolation`.
 
