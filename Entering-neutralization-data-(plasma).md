@@ -35,7 +35,7 @@ The following section describes the information you should look for when reading
 - Neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Neutralizing `potency`, keywords: neutralization titer. (See section [Extracting Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information).
 
-Most of the information can be found in the `Abstract` section, `Method` section, `Result section`, or supplementary content.
+Most of the information can be found in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 # Step 2: Extracting neutralization data #
 Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
