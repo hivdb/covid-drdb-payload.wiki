@@ -7,8 +7,7 @@ The process for contributing to the project:
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
   - [2.1 Point-wise (non-aggregated) data: Figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-figures)
      - [2.1.1 Categorical figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-figures)
-     - [2.1.2 Sigmoid 'S-Curve' figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
-  - [2.2 Aggregate Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
+  - [2.2 Sigmoid 'S-Curve' figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
 3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
   - [3.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-tablesarticlescsv)
   - [3.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-tablesisolatescsv)
@@ -46,7 +45,7 @@ Neutralization potency data are represented in different ways among papers. Here
 2. sigmoid curve of each plasma
 3. neutralization titer figure with paired points
 4. neutralization titer figure without paired points
-5. neutralization titer figure with only average (geomean, mean, etc) value
+5. neutralization titer figure with only average (geomean, mean, etc) value, in this case we call it `aggregated data`
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
@@ -78,11 +77,8 @@ Unless the authors provide the point-wise data in a tabular format, the only way
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent plasma at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-### 2.1.2 Sigmoid 'S-Curve' figures ###
+### 2.2 Sigmoid 'S-Curve' figures ###
 In these figures, the values of interest are the concentration values at the 50% threshold. Note that there are some figures that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
-
-## 2.2 Aggregate Data ##
-If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
 
 # Step 3: Collecting information into data tables #
 In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
