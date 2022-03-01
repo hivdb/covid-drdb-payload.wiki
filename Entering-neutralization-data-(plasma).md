@@ -14,10 +14,10 @@ The process for contributing to the database:
     - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#312-tablesisolatescsv)
     - [3.1.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#313-tablesisolate_mutationscsv)
   - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-create-new-tables)
-    - [3.2.1 `tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#321-tablessubject_historyref_name-pthcsv)
-    - [3.2.2 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#322-tablesrx_plasmaref_name-plasmacsv)
-    - [3.2.3 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#323-tablesrx_potencyref_name-potcsv)
-    - [3.2.4 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#324-tablesref_isolate_pairsref_name-paircsv)
+    - [3.2.1 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#321-tablessubject_historyref_name-pthcsv)
+    - [3.2.2 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#322-tablesrx_plasmaref_name-plasmacsv)
+    - [3.2.3 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#323-tablesrx_potencyref_name-potcsv)
+    - [3.2.4 `tables/ref_isolate_pairs/` ](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#324-tablesref_isolate_pairsref_name-paircsv)
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 
