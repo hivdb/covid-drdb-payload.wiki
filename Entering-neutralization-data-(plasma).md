@@ -13,10 +13,10 @@ The process for contributing to the project will be as follows:
   - [3.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-tablesarticlescsv)
   - [3.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-tablesisolatescsv)
   - [3.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#33-tablesisolate_mutationscsv)
-  - [3.4 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv)
-  - [3.5 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablesrx_plasmaref_name-plasmacsv)
-  - [3.6 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#36-tablesrx_potencyref_name-potcsv)
-  - [3.7 `tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#36-tablesrx_potencyref_name-potcsv)
+  - [3.4 `tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablesref_isolate_pairsref_name-paircsv)
+  - [3.5 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablessubject_historyref_name-pthcsv)
+  - [3.6 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#36-tablesrx_plasmaref_name-plasmacsv)
+  - [3.7 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#37-tablesrx_potencyref_name-potcsv)
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 The following sections will describe each step in detail. 
@@ -129,7 +129,7 @@ Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob
 
 ```
 |      | iso_name                           | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
-|----- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
+| ---- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
 | 2    | Unknown variant                    | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
 | ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
 | 5    | S:69del+70del+453F+614G+692V+1229I | B.1.1.298       | FALSE         | NULL      | NULL         | TRUE       |
@@ -144,6 +144,9 @@ Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob
 | ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
 | 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
 | ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+
+(Number column added to emphasize relative locations of each table)
+
 ```
 
 The entry for when the `iso_name` is unknown is listed.
@@ -157,7 +160,7 @@ Other entries are a common reference as shown here with `B.1.1.7 full genome`.
 For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s: 
 - `hCoV-19/Finland/1/2020` (_B_ variant),
 - `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant)
-- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ varian
+- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant)
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
@@ -231,7 +234,29 @@ The following tables are created for each paper.
 
 **Note:** the `cumulative_group` distinguishes groups of _plasma sera_. Within this, the `subject_name` distinguishes _the conditions_ or _groups of patients with similar history_ (e.g `CP_WT`, `CP_alpha`, etc.). Within each `subject_name`, individual data points are distinguished by the `rx_name`, which is usually the `subject_name` with a number suffix added to enumerate each point (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.). These values are distributed between the `subject_history`, `rx_plasma`, and `rx_potency` tables. 
 
-### 3.4 [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
+### 3.4 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+Neutralization efficacy of various serum against a control isolate acts as the reference by which the neutralization efficacies against the other isolates are measured.
+
+| Column name        | Description | Format | Default Value |
+| ------------------ | ----------- | ------ | ------------- |
+| `ref_name`         | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
+| `control_iso_name` | control isolate(s) used to compare against the other isolates | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| `iso_name`         | isolates compared against the control isolate(s)            | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+
+Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
+
+```
+| ref_name  | control_iso_name       | iso_name                           |
+| --------- | ---------------------- | ---------------------------------- |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202101018/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202126660/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202102301/2021 |
+```
+
+In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), and is the comparison against `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant), `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant), `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant), and `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant).
+
+### 3.5 [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
@@ -279,7 +304,7 @@ For `event`s that represent an infection (always represented as `infection`), an
 For `event`s that represent the collection of plasma (always represented with values containing `isolation`, in this case `3rd dose isolation`, `isolation`, and `1st dose isolation`), the `event_date` for each `subject_name` will be used for the `collection_date` column in the `rx_plasma` table (see [3.5 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablesrx_plasmaref_name-plasmacsv) section). **Note:** for `infection` events, the isolation event will be simply `isolation`, but for isolations following a dose the isolation event will specify the dose along with `isolation`. 
 
 
-### 3.5 [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
+### 3.6 [`tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
@@ -341,7 +366,7 @@ In any case (_aggregate_ or _point-wise_), the `rx_name` value may be any string
 - match each row with their `collection_date` to a corresponding `event_date` in the `patient_history` table
 - not use white-space characters in the `rx_name` and `subject_name` columns (use underscores)
 
-### 3.6 [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
+### 3.7 [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
@@ -407,25 +432,5 @@ Though not the case in this example, **round each potency value to integers**.
 In this example, the `potency` data is represented by the `NT50` `potency_type`, and thereby has `NULL` values under the `potency_unit` column. Alternatively, in [`zhang21f-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv) the first 207 `potency` data points are represented by the `IC50` value under the `potency_type` column; as such, these points are represented by `ng/ml` value under the `potency_unit` column. 
 
 **Note:** though the each row has a unique `rx_name` in this example, it is not a necessary condition ([`zhang21f-pot.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/zhang21f-pot.csv)). However, **each row must have a unique (`rx_name` - `iso_name` - `assay_name`) combination** 
-
-
-### 3.7 [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
-
-| Column name        | Description | Format | Default Value |
-| ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` | |
-| `control_iso_name` | control isolate(s) used to compare against the other isolates | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `iso_name`         | isolates compared against the control isolate(s)            | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-
-Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
-
-```
-| ref_name  | control_iso_name       | iso_name                           |
-| --------- | ---------------------- | ---------------------------------- |
-| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
-| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202101018/2021 |
-| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202126660/2021 |
-| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202102301/2021 |
-```
 
 # Step 4: Submitting data #
