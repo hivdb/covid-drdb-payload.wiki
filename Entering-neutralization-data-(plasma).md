@@ -170,39 +170,41 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you will al
 
 
 Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
->|    | iso_name | gene | position | amino_acid | count | total |
->|---:| -------- | ---- | -------- | ---------- | ----- | ----- |
->|**18**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**69**|**del**|**NULL**|**NULL**|
->|**19**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**70**|**del**|**NULL**|**NULL**|
->|**20**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**453**|**F**|**NULL**|**NULL**|
->|**21**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**614**|**G**|**NULL**|**NULL**|
->|**22**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**692**|**V**|**NULL**|**NULL**|
->|**23**|**S:69del+70del+453F+614G+692V+1229I**|**S**|**1229**|**I**|**NULL**|**NULL**|
->|... | ... | ... | ... | ... | ... | ... |
->|  37| B.1.1.7 full genome | N | 3 | L | NULL | NULL |
->|  38| B.1.1.7 full genome | N | 235 | F | NULL | NULL |
->|... | ... | ... | ... | ... | ... | ... |
->|  61| B.1.1.7 full genome | N | 204 | R | NULL | NULL |
->|... | ... | ... | ... | ... | ... | ... |
->|**4223**|**hCoV-19/Finland/1/2020**|**S**|**49**|**Y**|**NULL**|**NULL**|
->|... | ... | ... | ... | ... | ... | ... |
->|5736| hCoV-19/Finland/THL-202102301/2021 | PLpro | 183 | I | NULL | NULL |
->|5737| hCoV-19/Finland/THL-202102301/2021 | PLpro | 890 | D | NULL | NULL |
->|... | ... | ... | ... | ... | ... | ... |
->|5761| hCoV-19/Finland/THL-202102301/2021 | N | 235 | F | NULL | NULL |
->|**5762**|**hCoV-19/Finland/THL-202117309/2021**|**nsp2**|**215**|**I**|**NULL**|**NULL**|
->|**5763**|**hCoV-19/Finland/THL-202117309/2021**|**PLpro**|**488**|**S**|**NULL**|**NULL**|
->|... | ... | ... | ... | ... | ... | ... |
->|**5793**|**hCoV-19/Finland/THL-202117309/2021**|**N**|**377**|**Y**|**NULL**|**NULL**|
->|5794| hCoV-19/Finland/THL-202101018/2021 | nsp2 | 85 | I | NULL | NULL |
->|5795| hCoV-19/Finland/THL-202101018/2021 | PLpro | 837 | N | NULL | NULL |
->|... | ... | ... | ... | ... | ... | ... |
->|5811| hCoV-19/Finland/THL-202101018/2021 | N | 205 | I | NULL | NULL |
->|... | ... | ... | ... | ... | ... | ... |
->|**9853**|**hCoV-19/Finland/THL-202126660/2021**|**PLpro**|**38**|**R**|**NULL**|**NULL**|
->|**9854**|**hCoV-19/Finland/THL-202126660/2021**|**PLpro**|**1265**|**del**|**NULL**|**NULL**|
->|... | ... | ... | ... | ... | ... | ... |
->|**9911**|**hCoV-19/Finland/THL-202126660/2021**|**N**|**204**|**R**|**NULL**|**NULL**|
+```
+|      | iso_name                           | gene  | position | amino_acid | count | total |
+| ---- | ---------------------------------- | ----  | -------- | ---------- | ----- | ----- |
+| 18   | S:69del+70del+453F+614G+692V+1229I | S     |69        | del        | NULL  | NULL  |
+| 19   | S:69del+70del+453F+614G+692V+1229I | S     |70        | del        | NULL  | NULL  |
+| 20   | S:69del+70del+453F+614G+692V+1229I | S     |453       | F          | NULL  | NULL  |
+| 21   | S:69del+70del+453F+614G+692V+1229I | S     |614       | G          | NULL  | NULL  |
+| 22   | S:69del+70del+453F+614G+692V+1229I | S     |692       | V          | NULL  | NULL  |
+| 23   | S:69del+70del+453F+614G+692V+1229I | S     |1229      | I          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 37   | B.1.1.7 full genome                | N     | 3        | L          | NULL  | NULL  |
+| 38   | B.1.1.7 full genome                | N     | 235      | F          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 61   | B.1.1.7 full genome                | N     | 204      | R          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 4223 | hCoV-19/Finland/1/2020             | S     | 49       | Y          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5736 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 183      | I          | NULL  | NULL  |
+| 5737 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 890      | D          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5761 | hCoV-19/Finland/THL-202102301/2021 | N     | 235      | F          | NULL  | NULL  |
+| 5762 | hCoV-19/Finland/THL-202117309/2021 | nsp2  | 215      | I          | NULL  | NULL  |
+| 5763 | hCoV-19/Finland/THL-202117309/2021 | PLpro | 488      | S          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5793 | hCoV-19/Finland/THL-202117309/2021 | N     | 377      | Y          | NULL  | NULL  |
+| 5794 | hCoV-19/Finland/THL-202101018/2021 | nsp2  | 85       | I          | NULL  | NULL  |
+| 5795 | hCoV-19/Finland/THL-202101018/2021 | PLpro | 837      | N          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5811 | hCoV-19/Finland/THL-202101018/2021 | N     | 205      | I          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 9853 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 38       | R          | NULL  | NULL  |
+| 9854 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 1265     | del        | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 9911 | hCoV-19/Finland/THL-202126660/2021 | N     | 204      | R          | NULL  | NULL  |
+```
 
 
 Mutation lists for `iso_name`s:
