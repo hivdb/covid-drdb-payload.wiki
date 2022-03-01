@@ -5,10 +5,10 @@ Some research studies contain neutralization titer data on **plasma or serum**. 
 The process for contributing to the project:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
-  - [2.1 Point-wise (non-aggregated) data: Plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-plots)
-     - [2.1.1 Categorical plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-plots)
-     - [2.1.2 Sigmoid 'S-Curve' plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-plots)
-  - [2.2 Aggregate Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-plots)
+  - [2.1 Point-wise (non-aggregated) data: Figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-figures)
+     - [2.1.1 Categorical figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-figures)
+     - [2.1.2 Sigmoid 'S-Curve' figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
+  - [2.2 Aggregate Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
 3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
   - [3.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-tablesarticlescsv)
   - [3.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-tablesisolatescsv)
@@ -38,7 +38,7 @@ The following section describes the information you should look for when reading
 Most of the information can be found in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 # Step 2: Extracting neutralization data #
-Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
+Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
 
 For all papers that report plasma neutralization potency/titer, the data collected for this project will be submitted as a `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not neutralization titer data), then the data collected will be submitted as a `rx_fold` data table entry. 
 
@@ -57,15 +57,15 @@ In the case of vectorized images, some contributors to the project may find it u
 
 If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. __It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.__
 
-## 2.1 Point-wise (non-aggregated) data: Plots ##
-Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
+## 2.1 Point-wise (non-aggregated) data: Figures ##
+Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from figures. There are two main types of figures used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) figures. 
 
-### 2.1.1 Categorical plots ###
+### 2.1.1 Categorical figures ###
 Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent plasma at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
 Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
 
-### 2.1.2 Sigmoid 'S-Curve' plots ###
-In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
+### 2.1.2 Sigmoid 'S-Curve' figures ###
+In these figures, the values of interest are the concentration values at the 50% threshold. Note that there are some figures that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
 
 ## 2.2 Aggregate Data ##
 If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
