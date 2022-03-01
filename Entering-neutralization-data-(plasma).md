@@ -3,21 +3,22 @@
 Some research publications contain neutralization titer data on **plasma or serum**. The plasma samples can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database, and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolate), lower test threshold, etc.
 
 The process for contributing to the database:
-1. [Reading and annotating for specific information](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
-2. [Extracting neutralization data](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
-  - [2.1 A note on embedded figures](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-figures)
-  - [2.2 Point-wise (non-aggregated) data: Figures](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-figures)
-     - [2.1.1 Categorical figures](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-figures)
-  - [2.3 Sigmoid 'S-Curve' figures](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-figures)
-3. [Collecting information into data tables](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
-  - [3.1 `tables/articles.csv`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-tablesarticlescsv)
-  - [3.2 `tables/isolates.csv`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-tablesisolatescsv)
-  - [3.3 `tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#33-tablesisolate_mutationscsv)
-  - [3.4 `tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablesref_isolate_pairsref_name-paircsv)
-  - [3.5 `tables/subject_history/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablessubject_historyref_name-pthcsv)
-  - [3.6 `tables/rx_plasma/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#36-tablesrx_plasmaref_name-plasmacsv)
-  - [3.7 `tables/rx_potency/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#37-tablesrx_potencyref_name-potcsv)
-4. [Submitting data](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
+1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
+2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
+  - [2.1 A note on embedded figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-a-note-on-embedded-figures)
+  - [2.2 neutralization titer figure with paired points](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#22-neutralization-titer-figure-with-paired-points)
+  - [2.3 Sigmoid 'S-Curve' figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-sigmoid-s-curve-figures)
+3. [Formatting data and entering into database](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-formatting-data-and-entering-into-database)
+  - [3.1 Update existing tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-update-existing-tables)
+    - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#311-tablesarticlescsv)
+    - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#312-tablesisolatescsv)
+    - [3.1.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#313-tablesisolate_mutationscsv)
+  - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-create-new-tables)
+    - [3.2.1 `tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#321-tablessubject_historyref_name-pthcsv)
+    - [3.2.2 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#322-tablesrx_plasmaref_name-plasmacsv)
+    - [3.2.3 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#323-tablesrx_potencyref_name-potcsv)
+    - [3.2.4 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#324-tablesref_isolate_pairsref_name-paircsv)
+4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 
 If you have any issue or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
@@ -448,3 +449,5 @@ Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](/hivdb/covid-drdb-paylo
 In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), and is the comparison against `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant), `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant), `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant), and `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant).
 
 # Step 4: Submitting data #
+
+Please see how to submit the data [here](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(main))
