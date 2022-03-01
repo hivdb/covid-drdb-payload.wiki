@@ -91,14 +91,17 @@ Below lists the tables that you will either add to or create, as well as a descr
 
 
 Sample: [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
->| ref_name | doi | url | first_author | year | date_added | date_updated |
->| -------- | --- | --- | ------------ | ---- | ---------- | ------------ |
->|Baum20|10.1126/science.abd0831|NULL|"Baum, A"|2020|2020-06-23|2021-07-14 |
->|Liu20e|10.1038/s41586-020-2571-7|NULL|"Liu, L"|2020|2020-07-09|NULL |
->|Du20|10.1016/j.cell.2020.09.035|NULL|"Du, S"|2020|2020-09-03|2021-07-07 |
->|Weisblum20|10.7554/elife.61312|NULL|"Weisblum, Y"|2020|2020-11-04|NULL |
->|...|...|...|...|...|...|...|
->| Haveri21b| 10.1101/2021.12.22.21268273| NULL| "Haveri, A" | 2021 | 2022-01-28 | NULL | 
+
+```
+| ref_name   | doi                         | url  | first_author  | year | date_added | date_updated |
+| ---------- | --------------------------- | ---- | ------------- | ---- | ---------- | ------------ |  
+| Baum20     | 10.1126/science.abd0831     | NULL | "Baum, A"     | 2020 | 2020-06-23 | 2021-07-14   |
+| Liu20e     | 10.1038/s41586-020-2571-7   | NULL | "Liu, L"      | 2020 | 2020-07-09 | NULL         |
+| Du20       | 10.1016/j.cell.2020.09.035  | NULL | "Du, S"       | 2020 | 2020-09-03 | 2021-07-07   |
+| Weisblum20 | 10.7554/elife.61312         | NULL | "Weisblum, Y" | 2020 | 2020-11-04 | NULL         |
+| ...        | ...                         | ...  | ...           | ...  | ...        | ...          |
+| Haveri21b  | 10.1101/2021.12.22.21268273 | NULL | "Haveri, A"   | 2021 | 2022-01-28 | NULL         |
+```
 
 Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second  paper they had published in 2021 that we have collected.
 
@@ -123,22 +126,25 @@ If the `iso_name` you wish to record is not available in the `isolates.csv` tabl
 
 
 Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
->|   | iso_name | var_name | site_directed | gisaid_id | genbank_accn | expandable |
->|---:| -------- | -------- | ------------- | --------- | ------------ | ---------- |
->|2| Unknown variant | Unknown variant | FALSE | NULL | NULL | FALSE |
->|...| ... | ... | ... | ... | ... | ... |
->|5|S:69del+70del+453F+614G+692V+1229I|B.1.1.298|FALSE|NULL|NULL|TRUE|
->|...| ... | ... | ... | ... | ... | ... |
->|7| B.1.1.7 full genome | Alpha | FALSE | NULL | NULL | TRUE |
->|...| ... | ... | ... | ... | ... | ... |
->|807|hCoV-19/Finland/1/2020|B|FALSE|407079|MT020781.2|TRUE|
->|...| ... | ... | ... | ... | ... | ... |
->|954|hCoV-19/Finland/THL-202102301/2021|Alpha|FALSE|2590786|NULL|TRUE|
->|955|hCoV-19/Finland/THL-202117309/2021|Delta|FALSE|2557176|NULL|TRUE|
->|956|hCoV-19/Finland/THL-202101018/2021|Beta|FALSE|3471851|NULL|TRUE|
->|...| ... | ... | ... | ... | ... | ... |
->|1151|hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1 | FALSE | 8768822 | NULL | TRUE |
->|...| ... | ... | ... | ... | ... | ... |
+
+```
+|      | iso_name                           | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
+|----- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
+| 2    | Unknown variant                    | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 5    | S:69del+70del+453F+614G+692V+1229I | B.1.1.298       | FALSE         | NULL      | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 7    | B.1.1.7 full genome                | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 807  | hCoV-19/Finland/1/2020             | B               | FALSE         | 407079    | MT020781.2   | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 954  | hCoV-19/Finland/THL-202102301/2021 | Alpha           | FALSE         | 2590786   | NULL         | TRUE       |
+| 955  | hCoV-19/Finland/THL-202117309/2021 | Delta           | FALSE         | 2557176   | NULL         | TRUE       |
+| 956  | hCoV-19/Finland/THL-202101018/2021 | Beta            | FALSE         | 3471851   | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+```
 
 The entry for when the `iso_name` is unknown is listed.
 
@@ -204,6 +210,8 @@ Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-pay
 | 9854 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 1265     | del        | NULL  | NULL  |
 | ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
 | 9911 | hCoV-19/Finland/THL-202126660/2021 | N     | 204      | R          | NULL  | NULL  |
+
+(Number column added to aid in counting mutations, see below)
 ```
 
 
@@ -409,12 +417,15 @@ In this example, the `potency` data is represented by the `NT50` `potency_type`,
 | `control_iso_name` | control isolate(s) used to compare against the other isolates | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | `iso_name`         | isolates compared against the control isolate(s)            | **Must be a value from the `iso_name` column in the [`isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
->Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
->| ref_name | control_iso_name | iso_name |
->| -------- | ---------------- | -------- |
->| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
->| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202101018/2021 |
->| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202126660/2021 |
->| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202102301/2021 |
+Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
+
+```
+| ref_name  | control_iso_name       | iso_name                           |
+| --------- | ---------------------- | ---------------------------------- |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202117309/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202101018/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202126660/2021 |
+| Haveri21b | hCoV-19/Finland/1/2020 | hCoV-19/Finland/THL-202102301/2021 |
+```
 
 # Step 4: Submitting data #
