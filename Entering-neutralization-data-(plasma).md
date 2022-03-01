@@ -145,7 +145,7 @@ Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob
 | 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
 | ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
 
-(Number column added to emphasize relative locations of each table)
+(Number column added to emphasize relative locations of each table entry)
 
 ```
 
