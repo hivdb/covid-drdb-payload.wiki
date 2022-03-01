@@ -21,19 +21,18 @@ The process for contributing to the project:
 
 
 # Step 1: Reading and annotating for specific information #
-The following section describes the information you should look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
+The following section describes the information you should look for when reading a paper.
 
-Particular pieces of information worth noting:
 - basic information of the paper
-    - first author name
+    - first author's name
     - `doi`, the Digital Object Identifier, for publications without DOI, please provide URL 
     - `year` of publication
-- `isolate`s of SARS-CoV-2 variants that are assessed for neutralization susceptibility. (See section on isolates and mutations for more information). 
-- immunization or infection history of the subject, including:
-    - Vaccination status, dates of vaccination, and `vaccine` type(s)
-    - Infection status, dates of infection, and `isolate`(s) of infection (if available)
-    - `location`, by country
-- Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
+- `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility.
+- immunization or infection history of the subject
+    - Vaccination dosage, estimate date of immunization or days between each dose and between immunization and plasma extraction, vaccine name
+    - Infected variants, estimate date of infection or days between infection and plasma extraction, disease severity
+    - `location` by country
+- Neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Extracting Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information).
 
 These information can be found in the abstract, method, or supplementary content.
