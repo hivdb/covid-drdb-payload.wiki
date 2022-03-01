@@ -19,7 +19,6 @@ The process for contributing to the project:
   - [3.7 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#37-tablesrx_potencyref_name-potcsv)
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
-The following sections will describe each step in detail. 
 
 # Step 1: Reading and annotating for specific information #
 The following sections describe the information you will look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
