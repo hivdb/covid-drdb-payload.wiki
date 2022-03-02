@@ -1,1 +1,234 @@
-pending
+# Intro #
+
+(Pending)
+
+The process for contributing to the project will be as follows:
+1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
+2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
+  - [2.1 Point-wise (non-aggregated) data: Plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-point-wise-non-aggregated-data-plots)
+     - [2.1.1 Categorical plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#211-categorical-plots)
+     - [2.1.2 Sigmoid 'S-Curve' plots](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-plots)
+  - [2.2 Aggregate Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#212-sigmoid-s-curve-plots)
+3. [Collecting information into data tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-collecting-information-into-data-tables) with formatting requirements
+  - [3.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-tablesarticlescsv)
+  - [3.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-tablesisolatescsv)
+  - [3.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#33-tablesisolate_mutationscsv)
+  - [3.4 `tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablesref_isolate_pairsref_name-paircsv)
+  - [3.5 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablessubject_historyref_name-pthcsv)
+  - [3.6 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#36-tablesrx_plasmaref_name-plasmacsv)
+  - [3.7 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#37-tablesrx_potencyref_name-potcsv)
+4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
+
+
+# Step 1: Reading and annotating for specific information #
+The following sections describe the information you will look for when reading a paper and specifies the column(s) they represent (`isolate`, `rx_name`, etc.) in the [linked data tables](https://github.com/hivdb/covid-drdb-payload/tree/master/tables) (`isolates.csv`, `rx_plasma`, etc.). If specific points of information are not provided, then placeholders will be used (further details covered later). 
+
+Particular pieces of information worth noting:
+- `ref_name` - First author
+- `doi` - typically found at the top of the paper; only the portion that begins with `10.XXXX/` and on-wards is needed 
+- `year` of publication
+- `isolate`s of SARS-CoV-2 variants that are assessed for neutralization susceptibility. (See section on isolates and mutations for more information). 
+- Immune history of patients, including:
+    - Vaccination status, dates of vaccination, and `vaccine` type(s)
+    - Infection status, dates of infection, and `isolate`(s) of infection (if available)
+    - `location`, by country
+- Neutralization assay information: this will specify if the assessment used a live-virus (`assay_name` = `Virus Isolate`) or a pseudovirus  specified in; the allowed `assay_name` values are specified in the [`tables/assays.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
+- Measures of neutralizing `potency`, keywords: neutralization titer. (See section [Extracting Neutralizing Data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information). 
+
+# Step 2: Extracting neutralization data #
+Given the variety of data-processing and data-visualization programs available to researchers, the plots in each paper will differ in their style to represent similar information, resulting in the need for data extraction techniques particular to each paper. 
+
+For all papers that report plasma neutralization potency/titer, the data collected for this project will be submitted as a `rx_potency` data table entry. In the cases where papers provide only fold-change data (and not neutralization titer data), then the data collected will be submitted as a `rx_fold` data table entry. 
+
+When collecting neutralization potency data, the relevant points are:
+- `isolate`(s): the variant that is being assessed for susceptibility
+- Serum information 
+- Assay type
+- `date_collected`, if working with temporal studies
+
+Neutralization potency data is represented in different ways between each paper, though there are typical formats that can be specified here, and will all have data represented by their `isolate`,  serum, `assay_name`, and `date_collected` (if working with temporal data) _neutralization group combination_. As well, any paper may report the potency data in multiple ways and in multiple places, leading to the possibility of collecting redundant information. To avoid this, the sources to collect data from follow a prioritization specified and described below. As reflected in the prioritization below, choose potency values of finer granularity (e.g. point-wise data instead of the geometric mean and confidence interval of the point-wise data), if possible. If possible, collect the _pairing_ information that represents multiple tests for the same _neutralization group combination_. 
+
+### A note on embedded figure images ###
+The format that each figure is rendered on its page will vary (depending on the authors' preferred data visualization program), and will either be a flat image (png, jpeg, etc.) while the other will be a vectorized image. 
+
+In the case of vectorized images, some contributors to the project may find it useful to extract the svg metadata using image manipulation applications (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) of their choice, from which they can calculate potency values based on the x-y coordinates of each data point. 
+
+If svg metadata retrieval is not an option, then data from vectorized images may be extracted in the same fashion as data extraction from flat images. __It is recommended that an image manipulation program be used to accurately determine the relative positions of each data point as they are represented in each figure.__
+
+## 2.1 Point-wise (non-aggregated) data: Plots ##
+Unless the authors provide the point-wise data in a tabular format, the only way to get data at the point-wise granularity is by extracting them from plots. There are two main types of plots used to represent neutralization potency: ['categorical'](https://seaborn.pydata.org/tutorial/categorical.html) and [sigmoid ('S-curve')](https://en.wikipedia.org/wiki/Sigmoid_function) plots. 
+
+### 2.1.1 Categorical plots ###
+Some authors that assess neutralization potency over time choose to 'link' each point to their equivalent serum at multiple time-steps; if possible, collect this information by representing it with a consistent numeric underscore+suffix for each link group  (`CP_1` for the points in the first link group, `CP_2` for the points in the second link group, etc.). 
+Many authors overlay the point-wise data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot), reporting the geometric mean and confidence interval (CI) for the neutralization group. If unable to collect the point-wise information and a box-plot is provided, the geometric mean value can be collected, and will represent an _aggregation_ of data, described in the next section. 
+
+### 2.1.2 Sigmoid 'S-Curve' plots ###
+In these plots, the values of interest are the concentration values at the 50% threshold. Note that there are some plots that do not cross the 50% threshold, and in this case no data is recorded for this _neutralization group combination_ value. If collecting from a sigmoid plot, take note of the concentration `potency_units`: to be included in the database, all values will need to be in terms of `ng/ml`. 
+
+## 2.2 Aggregate Data ##
+If point-wise data is inaccessible, then aggregated data (geometric mean of neutralization titers of plasmas from a group of vaccinated persons) is acceptable as well. 
+
+# Step 3: Collecting information into data tables #
+In order to contribute the collected information to the project database, the data must be organized in a set of tables, each with a set of formatting requirements. 
+
+To contribute the information listed above in each study, the data must be represented in a set of tables with specific formatting requirements in order to be added to the project database.
+
+Below lists the tables that you will either add to or create, as well as a description, formatting, and default value for all the columns in each table. As well, there is an example below each description table; all examples include the entry for the entry `Haveri21b`, so that you may see a complete example as they relate through all the tables. 
+
+## Add to existing tables ##
+### 3.1 [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+
+| Column name   | Description | Format | Default Value |
+| ------------- | ----------- | ------ | ------------- |
+| `ref_name`    | unique identifier for this paper in the larger project | `<surname><2-digit year of publication><letter enumeration, if needed>` |               |
+| `doi`         | _Digital Object Identifier_: a unique string to identify each paper, typically found in the top of the page | `10.XXXX/<all text that follows>`       |               |
+| `url`         |             |        | `NULL` |
+| `first_author`|  first author's name | `"<author surname>, <first letter of author forename>"` |               |
+| `year`        | year of publication | `YYYY` |               |
+| `date_added`  | the date when this paper has been submitted to the project | `YYYY-MM-DD` |               |
+| `date_updated`| the date when the entry of this paper had been modified after first submission            | `YYYY-MM-DD` | `NULL`              |
+
+
+Sample: [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
+
+```
+| ref_name   | doi                         | url  | first_author  | year | date_added | date_updated |
+| ---------- | --------------------------- | ---- | ------------- | ---- | ---------- | ------------ |  
+| Baum20     | 10.1126/science.abd0831     | NULL | "Baum, A"     | 2020 | 2020-06-23 | 2021-07-14   |
+| Liu20e     | 10.1038/s41586-020-2571-7   | NULL | "Liu, L"      | 2020 | 2020-07-09 | NULL         |
+| Du20       | 10.1016/j.cell.2020.09.035  | NULL | "Du, S"       | 2020 | 2020-09-03 | 2021-07-07   |
+| Weisblum20 | 10.7554/elife.61312         | NULL | "Weisblum, Y" | 2020 | 2020-11-04 | NULL         |
+| ...        | ...                         | ...  | ...           | ...  | ...        | ...          |
+| Haveri21b  | 10.1101/2021.12.22.21268273 | NULL | "Haveri, A"   | 2021 | 2022-01-28 | NULL         |
+```
+
+Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second  paper they had published in 2021 that we have collected.
+
+### 3.2 [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+
+The method of entering `isolates` and `isolate_mutations` can be found in [Method: Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
+
+Both the [`tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables that you will create for your paper have the `iso_name` column, which is used to specify the isolate of SARS-Cov-2 involved in the paper. When referencing the isolates in these tables, they must reference an existing `iso_name` in the `isolates.csv` table. 
+
+If the `iso_name` you wish to record is not available in the `isolates.csv` table, then you must add it to the table, along with its mutation list in the `isolate_mutations.csv` table (see below under `isolate_mutations`). 
+
+**NOTE:** _the `iso_name`s used in the [`tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/subject_history) tables **do not necessarily** match the `iso_name`s used in the `rx_potency` and `ref_isolate_pairs` tables. (See below under `subject_history`)_
+
+| Column name     | Description | Format | Default Value |
+| --------------- | ----------- | ------ | ------------- |
+| `iso_name`      | isolate name, as specific as possible (see isolates page for more info)  |        | `Unknown variant` |
+| `var_name`      | variant name |        | `Unknown variant` |
+| `site_directed` | _Placeholder, use default value_ |        | `FALSE` |
+| `gisaid_id`     | GISAID ID | digits after `GIS_ISL_` | `NULL` |
+| `genbank_accn`  | Genbank accession number |        | `NULL` |
+| `expandable`    | _Placeholder, use default value_            |        | `TRUE` |
+
+
+Sample: [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
+
+```
+|      | iso_name                           | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
+| ---- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
+| 2    | Unknown variant                    | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 5    | S:69del+70del+453F+614G+692V+1229I | B.1.1.298       | FALSE         | NULL      | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 7    | B.1.1.7 full genome                | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 807  | hCoV-19/Finland/1/2020             | B               | FALSE         | 407079    | MT020781.2   | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 954  | hCoV-19/Finland/THL-202102301/2021 | Alpha           | FALSE         | 2590786   | NULL         | TRUE       |
+| 955  | hCoV-19/Finland/THL-202117309/2021 | Delta           | FALSE         | 2557176   | NULL         | TRUE       |
+| 956  | hCoV-19/Finland/THL-202101018/2021 | Beta            | FALSE         | 3471851   | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+| 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
+| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+
+(Number column added to emphasize relative locations of each table entry)
+
+```
+
+The entry for when the `iso_name` is unknown is listed.
+
+Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
+
+Other entries are a common reference as shown here with `B.1.1.7 full genome`.
+
+[] All `iso_name`s listed in `isolates.csv` are unique. 
+
+For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s: 
+- `hCoV-19/Finland/1/2020` (_B_ variant),
+- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant)
+- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant)
+- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
+- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
+
+### 3.3 [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table. 
+If you are adding a new isolate(s) to the `isolates.csv` table, then you will also add the new isolates' mutation list to the `isolate_mutations.csv` table. 
+
+| Column name     | Description | Format | Default Value |
+| --------------- | ----------- | ------ | ------------- |
+| `iso_name`      | isolate name, as specific as possible (see isolates page for more info) |        |               |
+| `gene`          | gene name can be found [here](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/genes.csv)            |        |               |
+| `position`      | relative position within the gene            |        |               |
+| `amino_acid`    | amino acid mutation, one letter format            |        |               |
+| `count`         |             |        | `NULL` |
+| `total`         |             |        | `NULL` |
+
+
+Sample: [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
+```
+|      | iso_name                           | gene  | position | amino_acid | count | total |
+| ---- | ---------------------------------- | ----  | -------- | ---------- | ----- | ----- |
+| 18   | S:69del+70del+453F+614G+692V+1229I | S     |69        | del        | NULL  | NULL  |
+| 19   | S:69del+70del+453F+614G+692V+1229I | S     |70        | del        | NULL  | NULL  |
+| 20   | S:69del+70del+453F+614G+692V+1229I | S     |453       | F          | NULL  | NULL  |
+| 21   | S:69del+70del+453F+614G+692V+1229I | S     |614       | G          | NULL  | NULL  |
+| 22   | S:69del+70del+453F+614G+692V+1229I | S     |692       | V          | NULL  | NULL  |
+| 23   | S:69del+70del+453F+614G+692V+1229I | S     |1229      | I          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 37   | B.1.1.7 full genome                | N     | 3        | L          | NULL  | NULL  |
+| 38   | B.1.1.7 full genome                | N     | 235      | F          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 61   | B.1.1.7 full genome                | N     | 204      | R          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 4223 | hCoV-19/Finland/1/2020             | S     | 49       | Y          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5736 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 183      | I          | NULL  | NULL  |
+| 5737 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 890      | D          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5761 | hCoV-19/Finland/THL-202102301/2021 | N     | 235      | F          | NULL  | NULL  |
+| 5762 | hCoV-19/Finland/THL-202117309/2021 | nsp2  | 215      | I          | NULL  | NULL  |
+| 5763 | hCoV-19/Finland/THL-202117309/2021 | PLpro | 488      | S          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5793 | hCoV-19/Finland/THL-202117309/2021 | N     | 377      | Y          | NULL  | NULL  |
+| 5794 | hCoV-19/Finland/THL-202101018/2021 | nsp2  | 85       | I          | NULL  | NULL  |
+| 5795 | hCoV-19/Finland/THL-202101018/2021 | PLpro | 837      | N          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 5811 | hCoV-19/Finland/THL-202101018/2021 | N     | 205      | I          | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 9853 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 38       | R          | NULL  | NULL  |
+| 9854 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 1265     | del        | NULL  | NULL  |
+| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
+| 9911 | hCoV-19/Finland/THL-202126660/2021 | N     | 204      | R          | NULL  | NULL  |
+
+(Number column added to aid in counting mutations, see below)
+```
+
+
+Mutation lists for `iso_name`s:
+- `S:69del+70del+453F+614G+692V+1229I` (_B.1.1.298_ variant, complete list of 7 mutations, note that the mutations listed reflect the `iso_name`)
+- `B.1.1.7 full genome` (_Alpha_ variant, partial list of 25 mutations)
+
+and for the `Haveri21b` examples recorded below:
+- `hCoV-19/Finland/1/2020` (_B_ variant, complete list of 1 mutation)
+- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant, partial list of 26 mutations)
+- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant, partial list of 32 mutations)
+- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, partial list of 18 mutations)
+- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, partial list of _**59**_ mutations)
+
+## Create new tables ##
+The following tables are created for each paper. 
+
+# Step 4: Submitting data #
