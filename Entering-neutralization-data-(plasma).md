@@ -303,6 +303,8 @@ For `event`s that represent the collection of plasma (always represented with va
 
 ### 3.2.2 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
+Whereas the [`subject_history`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv) table lists the events that take place for groups of patients (represented by `subject_name`), the `plasma` table relates the test plasma samples to the subject meta-info.
+
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
 | **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
@@ -311,18 +313,18 @@ For `event`s that represent the collection of plasma (always represented with va
 | `collection_date`  |             | `YYYY-MM-DD` |               |
 | `cumulative_group` | Please copy `subject_name` value here_ | Please use underscore to seperate words |               |
 
-Whereas the [`subject_history`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv) table lists the events that take place for groups of patients (represented by `subject_name`), the `plasma` table relates the `isolation` events of these groups to the way these groups are represented as data, as either _aggregates of points_ or _individual points_ specified in the `rx_name` column.
+The `rx_name` is a freetext field. Here are some suggestions about naming the `rx_name`
 
-In any case (_aggregate_ or _paired point_), the `rx_name` value may be any string that describes their group of data points, commonly including:
-- `CP` for convalescent plasma, which may include the variant name if known (in this case, `WT`, `Alpha`, and `Beta`)
-- A shorthand for the vaccine name if known (in this case `BNT` for `BNT162b2`)
+- `CP` for convalescent plasma, you may also include the infection variant name if known (e.g. `WT`, `Alpha`, and `Beta`)
+- A shorthand for the vaccine name if known e.g. `BNT` for `BNT162b2`)
 - A time duration (in [`dejnirattisai22-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/dejnirattisai22-plasma.csv), day 28 is represented by `d28` and month 6 by `mo6`, etc.)
 - A figure letter/number (in [`lechmere21-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/lechmere21-plasma.csv), figure 2A is represented by `2A` and figure 3B by `3B`, etc.)
 
-**NOTE:** a valid entry in the `plasma` table must:
-- represent each (`rx_name` - `subject_name`) pair **only once**. If you find duplicates, try distinguishing the groups of data by adjusting the `rx_name` to reflect their differences.
-- match each row with their `collection_date` to a corresponding `event_date` in the `patient_history` table
-- not use white-space characters in the `rx_name` and `subject_name` columns (use underscores)
+For each plasma record, the `collection_date` field should match the date of corresponding `-isolation` event in `subject_history.
+- If the plasma is convalescent plasma, it should match the date of `isolation` event
+- If the plasma is `1st dose` vaccinee plasma, it should match the date of `1st dose isolation` event. You can apply this rule for other `xxx dose`.
+
+**NOTE:** a valid entry in the `plasma` table must represent each (`rx_name` - `subject_name`) pair **only once**. If you find duplicates, try distinguishing the groups of data by adjusting the `rx_name` to reflect their differences.
 
 Example: [`tables/rx_plasma/haveri21b-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 ```
@@ -357,13 +359,11 @@ Example: [`tables/rx_plasma/haveri21b-plasma.csv`](/hivdb/covid-drdb-payload/blo
 | Haveri21b | Beta_BNT_1dose_30   | Beta_BNT     | 2021-09-19      | Beta_BNT         |
 ```
 
-In the event that _individual points_ are available, each `subject_name` group relates to a set of _individual points_, each with a distinct `rx_name` value. In this example, the `WT_BNT` group specified `subject_name` column represents a set of 63 data points (likely representing 63 different plasma isolation/collection events) in the `rx_name` column, all beginning with `CP_WT_` and ending with their enumeration (`1`, `2`, ... `63`). In other words, these all belong to the same `subject_name`, implying that they all have the same `event`s that are listed in the `patient_history` table; take note of the `2020-09-20` value in the `collection_date` column that corresponds with the `event_date` for the `isolation` `event` for the `WT_BNT` `subject_name` group in the `patient_history` table.
+In the event that _individual points_ are available, each `subject_name` group relates to a set of _individual points_, each with a distinct `rx_name` value. In this example, the `WT_BNT` group specified `subject_name` column represents a set of 63 data points (likely representing 63 different plasma isolation/collection events) in the `rx_name` column, all beginning with `CP_WT_` and ending with their enumeration (`1`, `2`, ... `63`). In other words, these all belong to the same `subject_name`, implying that they all have the same `event`s that are listed in the `subject_history` table; take note of the `2020-09-20` value in the `collection_date` column that corresponds with the `event_date` for the `isolation` `event` for the `WT_BNT` `subject_name` group in the `subject_history` table.
 
-Notice also that the `WT_BNT` `subject_name` group also correspond to a set of 63 points in the `rx_name` column, all beginning with `WT_BNT_1dose_` and ending with their enumeration (`1`, `2`, ... `63`). This set of `WT_BNT_1dose_` values under `rx_name` differ from their `CP_WT_` counterparts, as noted by their differing `collection_date`s (`2020-09-20` and `2021-04-19`, respectively). These `WT_BNT_1dose_` points correspond with the `1st dose isolation` `event` in the `patient_history` table. In summary, **to represent multiple `isolation` `event`s for a `subject_name` group, use distinct `rx_name` labels.**
+Notice also that the `WT_BNT` `subject_name` group also correspond to a set of 63 points in the `rx_name` column, all beginning with `WT_BNT_1dose_` and ending with their enumeration (`1`, `2`, ... `63`). This set of `WT_BNT_1dose_` values under `rx_name` differ from their `CP_WT_` counterparts, as noted by their differing `collection_date`s (`2020-09-20` and `2021-04-19`, respectively). These `WT_BNT_1dose_` points correspond with the `1st dose isolation` `event` in the `subject_history` table. In summary, **to represent multiple `isolation` `event`s for a `subject_name` group, use distinct `rx_name` labels.**
 
 In the event that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
-
-
 
 ### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
