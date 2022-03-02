@@ -1,4 +1,4 @@
-## Entering neutralization
+## Entering neutralization data
 
 - [Entering neutralization data (main)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(main))
 - [Entering neutralization data (mAb)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb))
