@@ -21,7 +21,7 @@ The process for contributing to the database:
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
 
 
-If you have any issue or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
+If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
 
 
 # Step 1: Reading and annotating for specific information #
@@ -32,57 +32,57 @@ The following section describes the information you should look for when reading
     - `doi`, the Digital Object Identifier, for publications without DOI, please provide URL
     - `year` of publication
 - `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
-    - the control and test `isolate` or `mutation`
+    - please check the control and test `isolate` or `mutation`
 - immunization or infection history of the subject
-    - Vaccination dosage, estimate date of immunization or days between each dose and between immunization and plasma extraction, vaccine name
-    - Infected variants, estimate date of infection or days between infection and plasma extraction, disease severity
+    - Vaccine name, vaccination dosage, estimate date of immunization, or days between each dose and between immunization and plasma extraction
+    - Infected variants, disease severity, estimate date of infection, or days between infection and plasma extraction
     - `location` by country
 - Neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
-- Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available. (See section [Extracting Neutralizing Data](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#extracting-neutralization-data) for more information).
+- Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
 
-Most of the information can be found in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
+In the publication, you can find the information in `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 # Step 2: Extracting neutralization data #
 
-Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representation from more accurate (finer granularity) to less accurate.
+Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
 1. table with plasma id and variant/mutation names
 2. sigmoid curve of each plasma
 3. neutralization titer figure with paired points
-4. neutralization titer figure without paired points
-5. neutralization titer figure with only average (geomean, mean, etc) value, in this case we call it `aggregated data`
+4. neutralization titer figure with unpaired points
+5. neutralization titer figure with only average value(geomean, mean, etc), in this case we call it `aggregate data`
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
 Although the representation can be different, the key information is the same:
 
-- `isolate`(s) or `mutation`(s): the control and test that are tested
+- `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
 - subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
    - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
 - assay (virus isolate or pseudovirus)
 - the lower test threshold and upper test threshold
 
-If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
+If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table, the fold change will be calculated by program. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
 
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require the data should be as accurate as possible.
+Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require toe enter the data with finer granularity.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
 ## 2.1 A note on embedded figures ##
-The format that each figure is rendered will either be a rasterized image or a vectorized image.
+The format that each figure is rendered will be a rasterized image or a vectorized image.
 
 In the case of vectorized images, you can extract the neutralization data using image  editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
-In the case of rasterized image, you can also use __image editors to accurately determine the relative positions of each data point as they are represented in figures.__
+In the case of rasterized image, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
 ## 2.2 neutralization titer figure with paired points ###
 
-Most commonly, publications use lines to `link` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
+Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
 Some pulications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently we don't store it.
 
 ## 2.3 Sigmoid 'S-Curve' figures ##
-In these figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
+In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
@@ -122,18 +122,16 @@ Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this art
 
 ### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
-> The method of entering `isolates` and `isolate_mutations` can be found in [Method: Variants, isolates and mutations](/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
+> The detailed method of entering `isolates` and `isolate_mutations` can be found in [Method: Variants, isolates and mutations](/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
 
-Both the [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables that you will create for your paper have the `iso_name` column, which is used to specify the variants/mutations of SARS-Cov-2 tested in the paper.
+Both the [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables have the `iso_name` column, which is used to specify the variants/mutations of SARS-CoV-2 tested in the paper.
 
-If the `iso_name` you wish to record is not available in the `isolates.csv` table, then you must add it to the table, along with its mutation list in the `isolate_mutations.csv` table (see below under `isolate_mutations`).
-
-**NOTE:** _the `iso_name`s used in the [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history) tables **do not necessarily** match the `iso_name`s used in the `rx_potency` and `ref_isolate_pairs` tables. (See below under `subject_history`)_
+If the variants/mutations are not available in the `isolates.csv` table, you should add it along with its mutation list in the `isolate_mutations.csv` table.
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
-| **`iso_name`**      | isolate name, as specific as possible (see isolates page for more info)  |        | `Unknown variant` |
-| `var_name`      | variant name |        | `Unknown variant` |
+| **`iso_name`**      | isolate name |        | |
+| `var_name`      | variant name |        | `NULL` |
 | `site_directed` | if it's site directed mutation the value is `TRUE`, else it's `FALSE` |        | |
 | `gisaid_id`     | GISAID ID | digits after `GIS_ISL_` | `NULL` |
 | `genbank_accn`  | Genbank accession number |        | `NULL` |
@@ -164,13 +162,11 @@ Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/iso
 
 ```
 
-The entry for when the `iso_name` is unknown is listed.
+`Unknown variant` is a special `iso_name` when none of mutation list, variant name is avaialble in the publication.
 
 Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
 
-Other entries are a common reference as shown here with `B.1.1.7 full genome`.
-
-[] All `iso_name`s listed in `isolates.csv` are unique.
+Other entries are the reference mutations of a variant such as `B.1.1.7 full genome`.
 
 For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s:
 - `hCoV-19/Finland/1/2020` (_B_ variant),
@@ -180,12 +176,14 @@ For the `Haveri21b` examples detailed below, this paper added the following  `is
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
 ### 3.1.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
-If you are adding a new isolate(s) to the `isolates.csv` table, then you will also add the new isolates' mutation list to the `isolate_mutations.csv` table.
+
+If you are adding a new isolate(s) to the `isolates.csv` table, then you also need to add the mutation list into the `isolate_mutations.csv` table.
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
-| `iso_name`      | isolate name, as specific as possible (see isolates page for more info) |        |               |
+| **`iso_name`**      | isolate name |        |               |
 | `gene`          | gene name can be found [here](/hivdb/covid-drdb-payload/blob/master/tables/genes.csv)            |        |               |
 | `position`      | relative position within the gene            |        |               |
 | `amino_acid`    | amino acid mutation, one letter format            |        |               |
@@ -235,21 +233,21 @@ Sample: [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/t
 
 Mutation lists for `iso_name`s:
 - `S:69del+70del+453F+614G+692V+1229I` (_B.1.1.298_ variant, complete list of 7 mutations, note that the mutations listed reflect the `iso_name`)
-- `B.1.1.7 full genome` (_Alpha_ variant, partial list of 25 mutations)
+- `B.1.1.7 full genome` (_Alpha_ variant reference mutations)
 
-and for the `Haveri21b` examples recorded below:
+For the `Haveri21b` examples recorded below:
 - `hCoV-19/Finland/1/2020` (_B_ variant, complete list of 1 mutation)
-- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant, partial list of 26 mutations)
-- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant, partial list of 32 mutations)
-- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, partial list of 18 mutations)
-- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, partial list of _**59**_ mutations)
+- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant, 26 mutations)
+- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant, 32 mutations)
+- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, 18 mutations)
+- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, 59 mutations)
 
 ## 3.2 Create new tables ##
 The following tables are created for each paper.
 
 - the `subject_name` represents an individual or a group of people share the same infection or immunization history (e.g `CP_WT`, `CP_alpha`, etc.).
 - if the `subject_name` represents an individual, then the `rx_name` can be the same as `subject_name`
-- if the `subject_name` represents a group of people, then the `rx_name` should have suffix like `_1`, `_2` to distinguish plasma from different people. (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.).
+- if the `subject_name` represents a group of people, then the `rx_name` should have suffix like `_1`, `_2` to distinguish plasmas from different people in the same group. (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.).
 - if it's not possible to distinguish a group of people, then all plasma can share same `rx_name`. In this condition, the `rx_name` can be the same as `subject_name`.
 
 ### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
@@ -257,16 +255,16 @@ The following tables are created for each paper.
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
 | **`ref_name`**       | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`subject_name`**   | subject identifier represents an individual or a group of peole share the same history | Please use underscore to seperate words | _Required_ |
-| `event`          | Immunization events (`1st dose`, `2nd dose`, etc.) and related plasma extraction events (`1st dose isolation`, `2nd dose isolation`, etc.). Infection event (`infection`) and convalescent plasma extraction event (`isolation`).   |        |               |
+| **`subject_name`**   | subject identifier represents an individual or a group of people share the same history | Please use underscore to seperate words |  |
+| **`event`**          | Immunization events (`1st dose`, `2nd dose`, etc.) and related plasma extraction events (`1st dose isolation`, `2nd dose isolation`, etc.). Infection event (`infection`) and convalescent plasma extraction event (`isolation`).   |        |               |
 | `event_date_cmp` | If accurate date is provided in the paper please use '=', otherwise please use '~' |        |  |
 | `event_date`     | Date of the event   |        |               |
 | `location`       | Country of event |        |               |
-| `iso_name`       | infected `iso_name` of convalescent patients |        | If the event is not an infection, then `NULL` |
-| `vaccine_name`   | Vaccine name **Only values from the `vaccine_name` column in the [`vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed.** |        | If the event is not a vaccine dosage, then `NULL` |
+| `iso_name`       | infected `iso_name` of convalescent patients |        | If the `event` field is not `infection`, it should be `NULL` |
+| `vaccine_name`   | vaccine name from the `vaccine_name` column in the [`vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed. |        | if the event is not an immunization, it should be `NULL` |
 | `severity`       |   Hospitalized or Non-Hospitalized          |        |               |
 
-The `subject_history.iso_name` field is for recording the infected variants. It's different with `iso_name` in `rx_potency` or `rx_isolate_pairs` which records the control and test variants/mutations in neutralization testing. Most of the time the publication only provides the Pango name or WHO name of the infection, you can find `B.1.1.7 full genome`, `B.1.617.2 full genome` in the `isolates` table, and use them in `subject_history.iso_name`. In rare case, the GISAID ID is available, you can use the GISAID virus name in `subject_history.iso_name` field. **Note:** `iso_name` will be `NULL` for all events that are **not** `infection`.
+The `subject_history.iso_name` field is for recording the infected variants. It's different from `iso_name` in `rx_potency` or `rx_isolate_pairs` which records the control and test variants/mutations in neutralization testing. Most of the time the publication only provides the Pango name or WHO name of the infection, you can find `B.1.1.7 full genome`, `B.1.617.2 full genome` in the `isolates` table, and use them in `subject_history.iso_name`. In rare case, the GISAID ID is available for the specific anonymous patient, you can use the GISAID virus name in `subject_history.iso_name` field. **Note:** `iso_name` will be `NULL` for all events that are **not** `infection`.
 
 
 Example: [`tables/subject_history/haveri21b-pth.csv`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history/haveri21b-pth.csv)
@@ -296,35 +294,39 @@ Example: [`tables/subject_history/haveri21b-pth.csv`](/hivdb/covid-drdb-payload/
 | Haveri21b | Beta_BNT     | 1st dose isolation | ~              | 2021-09-19 | Finland             | NULL                | NULL         | NULL     |
 ```
 
-For `event`s that represent a dose (here with values `1st dose`, `2nd dose`, `3rd dose`), a vaccine must be specified in the `vaccine_name` column and must be a value from the `vaccine_name` column in the [`tables/vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table (in this case, all vaccines were `BNT162b2`). **Note:** for `event` values containing `isolation`, leave `NULL` in the `vaccine_name` column.
+For `event`s that represent the immunization (`1st dose`, `2nd dose`, `3rd dose`), the `vaccine_name` column must be specified (in this case, all vaccines were `BNT162b2`). **Note:** for `event` values containing `isolation`, leave `NULL` in the `vaccine_name` column.
 
-For `event`s that represent the collection of plasma (always represented with values containing `isolation`, in this case `3rd dose isolation`, `isolation`, and `1st dose isolation`), the `event_date` for each `subject_name` will be used for the `collection_date` column in the `rx_plasma` table (see [3.5 `tables/rx_plasma/`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#35-tablesrx_plasmaref_name-plasmacsv) section). **Note:** for `infection` events, the isolation event will be simply `isolation`, but for isolations following a dose the isolation event will specify the dose along with `isolation`.
+For `event`s that represent the extraction of plasma (always represented with values containing `isolation`, in this case `3rd dose isolation`, `isolation`, and `1st dose isolation`), the `event_date` for each `subject_name` will be used for the `collection_date` column in the `rx_plasma` table. **Note:** for `infection` events, the coresponding isolation/extraction event will be simply `isolation`, but for extractions following immunizations the `event` will specify the dose along with `isolation` (`1st dose isolation`, `2nd dose isolation`).
 
 
 ### 3.2.2 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
 
-Whereas the [`subject_history`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv) table lists the events that take place for groups of patients (represented by `subject_name`), the `plasma` table relates the test plasma samples to the subject meta-info.
+Whereas the [`subject_history`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv) table lists the infection and immunization history for groups of patients (abstracted by `subject_name`), the `rx_plasma` table relates the test plasma samples to the subject meta-info.
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
 | **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
 | **`rx_name`**          | point-level identifier within each `subject_name` | Please use underscore to seperate words |               |
-| **`subject_name`**     |  | Please use underscore to seperate words |               |
+| **`subject_name`**     | subject identifier represents an individual or a group of people share the same history | Please use underscore to seperate words |               |
 | `collection_date`  |             | `YYYY-MM-DD` |               |
 | `cumulative_group` | Please copy `subject_name` value here_ | Please use underscore to seperate words |               |
 
-The `rx_name` is a freetext field. Here are some suggestions about naming the `rx_name`
+The `rx_name` is a free-text field. Here are some suggestions about naming the `rx_name`
 
-- `CP` for convalescent plasma, you may also include the infection variant name if known (e.g. `WT`, `Alpha`, and `Beta`)
-- A shorthand for the vaccine name if known e.g. `BNT` for `BNT162b2`)
-- A time duration (in [`dejnirattisai22-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/dejnirattisai22-plasma.csv), day 28 is represented by `d28` and month 6 by `mo6`, etc.)
-- A figure letter/number (in [`lechmere21-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/lechmere21-plasma.csv), figure 2A is represented by `2A` and figure 3B by `3B`, etc.)
+- `CP` for convalescent plasma, you may also include the infection variant name if known (e.g. `CP_WT`, `CP_Alpha`, `CP_Beta`)
+- A shorthand of vaccine name for vaccinee plasma after immunization (e.g. `BNT` for `BNT162b2`)
+- Suffix with time duration (in [`dejnirattisai22-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/dejnirattisai22-plasma.csv), day 28 is represented by `d28` and month 6 by `mo6`, etc.)
+- Suffix with figure letter/number (in [`lechmere21-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/lechmere21-plasma.csv), figure 2A is represented by `2A` and figure 3B by `3B`, etc.)
 
-For each plasma record, the `collection_date` field should match the date of corresponding `-isolation` event in `subject_history.
+**NOTE:** a valid entry in the `plasma` table must represent each (`rx_name` - `subject_name`) pair **only once**. If you find duplicates, that could be
+
+- the `rx_name` is used to represent different plasma samples, you can use suffixes to distinguish them
+- the `rx_name` is used to represent same plasma sample from different sectionso of the publication, you may add section name in the `rx_name` to distinguish them
+
+
+For each plasma entry, the `collection_date` field should match the date of corresponding `-isolation` event in `subject_history`.
 - If the plasma is convalescent plasma, it should match the date of `isolation` event
 - If the plasma is `1st dose` vaccinee plasma, it should match the date of `1st dose isolation` event. You can apply this rule for other `xxx dose`.
-
-**NOTE:** a valid entry in the `plasma` table must represent each (`rx_name` - `subject_name`) pair **only once**. If you find duplicates, try distinguishing the groups of data by adjusting the `rx_name` to reflect their differences.
 
 Example: [`tables/rx_plasma/haveri21b-plasma.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma/haveri21b-plasma.csv)
 ```
@@ -359,11 +361,11 @@ Example: [`tables/rx_plasma/haveri21b-plasma.csv`](/hivdb/covid-drdb-payload/blo
 | Haveri21b | Beta_BNT_1dose_30   | Beta_BNT     | 2021-09-19      | Beta_BNT         |
 ```
 
-In the event that _individual points_ are available, each `subject_name` group relates to a set of _individual points_, each with a distinct `rx_name` value. In this example, the `WT_BNT` group specified `subject_name` column represents a set of 63 data points (likely representing 63 different plasma isolation/collection events) in the `rx_name` column, all beginning with `CP_WT_` and ending with their enumeration (`1`, `2`, ... `63`). In other words, these all belong to the same `subject_name`, implying that they all have the same `event`s that are listed in the `subject_history` table; take note of the `2020-09-20` value in the `collection_date` column that corresponds with the `event_date` for the `isolation` `event` for the `WT_BNT` `subject_name` group in the `subject_history` table.
+In the case that _individual points_ are available, each `subject_name` corresponds to a set of _individual points_, each with a distinct `rx_name` value. In this example, the `WT_BNT` group specified `subject_name` column represents a set of 63 data points (likely representing 63 different plasma isolation/collection events) in the `rx_name` column, all beginning with `CP_WT_` and ending with their enumeration (`1`, `2`, ... `63`). In other words, these all belong to the same `subject_name`, implying that they all have the same `event`s that are listed in the `subject_history` table; take note of the `2020-09-20` value in the `collection_date` column that corresponds with the `event_date` for the `isolation` `event` for the `WT_BNT` `subject_name` group in the `subject_history` table.
 
-Notice also that the `WT_BNT` `subject_name` group also correspond to a set of 63 points in the `rx_name` column, all beginning with `WT_BNT_1dose_` and ending with their enumeration (`1`, `2`, ... `63`). This set of `WT_BNT_1dose_` values under `rx_name` differ from their `CP_WT_` counterparts, as noted by their differing `collection_date`s (`2020-09-20` and `2021-04-19`, respectively). These `WT_BNT_1dose_` points correspond with the `1st dose isolation` `event` in the `subject_history` table. In summary, **to represent multiple `isolation` `event`s for a `subject_name` group, use distinct `rx_name` labels.**
+Notice also that the `WT_BNT` `subject_name` also corresponds to a set of 63 points in the `rx_name` column, all beginning with `WT_BNT_1dose_` and ending with their enumeration (`1`, `2`, ... `63`). This set of `WT_BNT_1dose_` values under `rx_name` differ from their `CP_WT_` counterparts, as noted by their differing `collection_date`s (`2020-09-20` and `2021-04-19`, respectively). These `WT_BNT_1dose_` points correspond with the `1st dose isolation` `event` in the `subject_history` table. In summary, **to represent multiple `isolation` `event`s for a `subject_name` group, use distinct `rx_name` labels.**
 
-In the event that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
+In the case that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
 
 ### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
@@ -424,20 +426,20 @@ Example: [`tables/rx_potency/haveri21b-pot.csv`](/hivdb/covid-drdb-payload/blob/
 | Haveri21b | Beta_BNT_1dose_30   | hCoV-19/Finland/THL-202126660/2021 | Figure 4 | Virus isolate | NT50         | 2       | 1                | 4096                | 4                   | NULL         | 2022-01-28 |
 ```
 
-Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _paired point_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7`s or `8`s under the `cumulative_count`, whereas **all _paired point_ data points will be represented by a `1` under the `cumulative_count` column**.
+Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _paired point_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7` or `8` under the `cumulative_count`, whereas **all _paired point_ data points will be represented by a `1` under the `cumulative_count` column**.
 
-You may round each potency value to integers.
+You may round each potency value to integer.
 
 ### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
-This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with `D614G` mutations.
+This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
 
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| `ref_name`         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| `control_iso_name` | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `iso_name`         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
 Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/haveri21b-pair.csv)
 
