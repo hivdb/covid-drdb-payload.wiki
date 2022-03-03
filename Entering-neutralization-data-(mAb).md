@@ -328,7 +328,7 @@ Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/bl
 | 854 | Tixagevimab       | TIX               | EUA          | NULL         | AstraZeneca                              | CP             | 6        | TRUE       | 2021-02-02 |
 | ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
                  
-                 
+(Number column added to emphasize relative locations of each table entry)                 
 
 ```
 
@@ -352,14 +352,14 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 ```
 | ref_name | rx_name             | ab_name     |
 | -------- | ------------------- | ----------- |
-| Chen21   | COV2-2196           | Tixagevimab | 1102
-| Chen21   | COV2-2130           | Cilgavimab  | 673
+| Chen21   | COV2-2196           | Tixagevimab |
+| Chen21   | COV2-2130           | Cilgavimab  |
 | Chen21   | COV2-2196+COV2-2130 | Tixagevimab |
 | Chen21   | COV2-2196+COV2-2130 | Cilgavimab  |
-| Chen21   | COV2-2072           | COV2-2072   | 576
-| Chen21   | COV2-2050           | COV2-2050   | 573
-| Chen21   | COV2-3025           | COV2-3025   | 
-| Chen21   | COV2-2381           | COV2-2381   | 586
+| Chen21   | COV2-2072           | COV2-2072   |
+| Chen21   | COV2-2050           | COV2-2050   |
+| Chen21   | COV2-3025           | COV2-3025   |
+| Chen21   | COV2-2381           | COV2-2381   |
 | Chen21   | 1B07                | 1B07        |
 | Chen21   | COVOX-384           | COVOX-384   |
 | Chen21   | COVOX-40            | COVOX-40    |
