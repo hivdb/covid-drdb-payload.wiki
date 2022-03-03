@@ -14,7 +14,7 @@ The process for contributing to the database:
     - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#312-tablesisolatescsv)
     - [3.1.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#313-tablesisolate_mutationscsv)
   - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#32-create-new-tables)
-    - [3.2.1 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#321-tablessubject_historyref_name-pthcsv)
+    - [3.2.1 `tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#35-tablesrx_antibodiesref_name-mabcsv)
 4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-4-submitting-data)
 
 
