@@ -231,4 +231,47 @@ and for the `Haveri21b` examples recorded below:
 ## Create new tables ##
 The following tables are created for each paper. 
 
+### 3.5 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
+
+For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies). The naming convention is `<refid>-mab.csv` (e.g. `bloom21-mab.csv`), all lowercase. Template CSV [`templates/rx_antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_antibodies.csv) can be copy & paste to the destination and further edited:
+
+| Column               | Description                      | Required      |
+|----------------------|----------------------------------|---------------|
+| `ref_name`           | The RefID of the study           | Yes           |
+| `rx_name`            | A unique name within the study scope. Should be the mAb name used by the author (synonyms is encouraged to be left as is in `rx_name`). A combination of mAbs should be concatenated using the symbol "+".                        | Yes           |
+| `ab_name`            | Name of the mAb. All valid mAbs can be found out from [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv). **Synonyms should be convert to prime name** following the [`tables/antibody_synonyms.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv) table. Can be multiple rows for a combination of mAbs. | Yes |
+
+If the antibody doesn't exist in [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv), you can add it. Avoid using Excel to open the `antibodies.csv` file, it may distort some antibody names such as `2-17`.
+
+Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_antibodies/chen21-mab.csv)
+
+```
+| ref_name | rx_name             | ab_name     |
+| -------- | ------------------- | ----------- |
+| Chen21   | COV2-2196           | Tixagevimab |
+| Chen21   | COV2-2130           | Cilgavimab  |
+| Chen21   | COV2-2196+COV2-2130 | Tixagevimab |
+| Chen21   | COV2-2196+COV2-2130 | Cilgavimab  |
+| Chen21   | COV2-2072           | COV2-2072   |
+| Chen21   | COV2-2050           | COV2-2050   |
+| Chen21   | COV2-3025           | COV2-3025   |
+| Chen21   | COV2-2381           | COV2-2381   |
+| Chen21   | 1B07                | 1B07        |
+| Chen21   | COVOX-384           | COVOX-384   |
+| Chen21   | COVOX-40            | COVOX-40    |
+| Chen21   | S2E12               | S2E12       |
+| Chen21   | S2H58               | S2H58       |
+| Chen21   | S2X259              | S2X259      |
+| Chen21   | S309 + S2E12        | Sotrovimab  |
+| Chen21   | S309 + S2E12        | S2E12       |
+| Chen21   | S309                | Sotrovimab  |
+| Chen21   | Vir-7831            | Sotrovimab  |
+| Chen21   | SARS2-3             | SARS2-3     |
+| Chen21   | SARS2-10            | SARS2-10    |
+| Chen21   | SARS2-31            | SARS2-31    |
+| Chen21   | SARS2-44            | SARS2-44    |
+| Chen21   | COV2-2676           | COV2-2676   |
+| Chen21   | COV2-2489           | COV2-2489   |
+```
+
 # Step 4: Submitting data #
