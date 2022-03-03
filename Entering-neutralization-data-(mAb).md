@@ -84,7 +84,7 @@ In sigmoid figures, please pay attention to the titer at 50% neutralization. If 
 # Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
-Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
+Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
 
 The primary key or joint primariy keys of a table are highlighted in bold font face.
 
@@ -112,10 +112,10 @@ Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/art
 | Du20       | 10.1016/j.cell.2020.09.035  | NULL | "Du, S"       | 2020 | 2020-09-03 | 2021-07-07   |
 | Weisblum20 | 10.7554/elife.61312         | NULL | "Weisblum, Y" | 2020 | 2020-11-04 | NULL         |
 | ...        | ...                         | ...  | ...           | ...  | ...        | ...          |
-| Haveri21b  | 10.1101/2021.12.22.21268273 | NULL | "Haveri, A"   | 2021 | 2022-01-28 | NULL         |
+| Chen21     | 10.1038/s41591-021-01294-w  | NULL | "Chen, RE"    | 2021 | 2021-02-19 | 2021-06-27   |
 ```
 
-Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second paper collected in 2021.
+Entry for `Chen21` added to end of `articles.csv` on 2022-02-19, and its entry has last been updated on 2021-06-27
 
 ### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
@@ -138,22 +138,35 @@ If the variants/mutations are not available in the `isolates.csv` table, you sho
 Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
 ```
-|      | iso_name                           | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
-| ---- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
-| 2    | Unknown variant                    | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 5    | S:69del+70del+453F+614G+692V+1229I | B.1.1.298       | FALSE         | NULL      | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 7    | B.1.1.7 full genome                | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 807  | hCoV-19/Finland/1/2020             | B               | FALSE         | 407079    | MT020781.2   | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 954  | hCoV-19/Finland/THL-202102301/2021 | Alpha           | FALSE         | 2590786   | NULL         | TRUE       |
-| 955  | hCoV-19/Finland/THL-202117309/2021 | Delta           | FALSE         | 2557176   | NULL         | TRUE       |
-| 956  | hCoV-19/Finland/THL-202101018/2021 | Beta            | FALSE         | 3471851   | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
+|     | iso_name                              | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
+| --- | ------------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
+| 2   | Unknown variant                       | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 7   | B.1.1.7 full genome                   | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 140 | P.1 Spike                             | Gamma           | FALSE         | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 340 | S:417N+484K+501Y+614G                 | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 341 | S:417N+484K+501Y+683G                 | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 342 | S:417N+501Y                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 343 | S:417N+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 489 | S:484K+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 490 | S:484K+614G+1176F                     | Zeta            | TRUE          | NULL      | NULL         | TRUE       |
+| 491 | WA1+S:484K+614G                       | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 492 | S:484K+683G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 493 | S:484K+501Y+614G                      | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 551 | S:501Y+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 574 | S:614G                                | B.1             | TRUE          | NULL      | NULL         | TRUE       |
+| 575 | WA1+S:614G                            | B.1             | TRUE          | NULL      | NULL         | TRUE       |
+| 576 | S:614G+681R                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| 577 | S:614G+681H                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 615 | S:69del+70del+501Y+614G               | NULL            | TRUE          | NULL      | NULL         | TRUE       |
+| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
+| 848 | B.1.351 Spike:-18F+241del-244del-246I | Beta            | FALSE         | NULL      | NULL         | TRUE       |
 
 (Number column added to emphasize relative locations of each table entry)
 
@@ -161,16 +174,29 @@ Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/iso
 
 `Unknown variant` is a special `iso_name` when none of mutation list, variant name is avaialble in the publication.
 
-Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
+Some entries have an `iso_name` that is the mutation list itself as shown here with `S:417N+484K+501Y+614G`.
 
 Other entries are the reference mutations of a variant such as `B.1.1.7 full genome`.
 
-For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s:
-- `hCoV-19/Finland/1/2020` (_B_ variant),
-- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant)
-- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant)
-- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
-- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
+For the `Chen21` examples detailed below, this paper added the following  `iso_name`s:
+- `B.1.1.7 full genome` (_Alpha_ variant)
+- `P.1 Spike` (_Gamma_ variant)
+- `S:417N+484K+501Y+614G` (_Unspecified_ variant)
+- `S:417N+484K+501Y+683G` (_Unspecified_ variant)
+- `S:417N+501Y` (_Unspecified_ variant)
+- `S:417N+614G` (_Unspecified_ variant)
+- `S:484K+614G` (_Unspecified_ variant)
+- `S:484K+614G+1176F` (_Zeta_ variant)
+- `WA1+S:484K+614G` (_Unspecified_ variant)
+- `S:484K+683G` (_Unspecified_ variant)
+- `S:484K+501Y+614G` (_Unspecified_ variant)
+- `S:501Y+614G` (_Unspecified_ variant)
+- `S:614G` (_B.1_ variant)
+- `WA1+S:614G` (_B.1_ variant)
+- `S:614G+681R` (_Unspecified_ variant)
+- `S:614G+681H` (_Unspecified_ variant)
+- `S:69del+70del+501Y+614G` (_Unspecified_ variant)
+- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant)
 
 ### 3.1.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
@@ -190,39 +216,88 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you also ne
 
 Sample: [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 ```
-|      | iso_name                           | gene  | position | amino_acid | count | total |
-| ---- | ---------------------------------- | ----  | -------- | ---------- | ----- | ----- |
-| 18   | S:69del+70del+453F+614G+692V+1229I | S     |69        | del        | NULL  | NULL  |
-| 19   | S:69del+70del+453F+614G+692V+1229I | S     |70        | del        | NULL  | NULL  |
-| 20   | S:69del+70del+453F+614G+692V+1229I | S     |453       | F          | NULL  | NULL  |
-| 21   | S:69del+70del+453F+614G+692V+1229I | S     |614       | G          | NULL  | NULL  |
-| 22   | S:69del+70del+453F+614G+692V+1229I | S     |692       | V          | NULL  | NULL  |
-| 23   | S:69del+70del+453F+614G+692V+1229I | S     |1229      | I          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 37   | B.1.1.7 full genome                | N     | 3        | L          | NULL  | NULL  |
-| 38   | B.1.1.7 full genome                | N     | 235      | F          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 61   | B.1.1.7 full genome                | N     | 204      | R          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 4223 | hCoV-19/Finland/1/2020             | S     | 49       | Y          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 5736 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 183      | I          | NULL  | NULL  |
-| 5737 | hCoV-19/Finland/THL-202102301/2021 | PLpro | 890      | D          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 5761 | hCoV-19/Finland/THL-202102301/2021 | N     | 235      | F          | NULL  | NULL  |
-| 5762 | hCoV-19/Finland/THL-202117309/2021 | nsp2  | 215      | I          | NULL  | NULL  |
-| 5763 | hCoV-19/Finland/THL-202117309/2021 | PLpro | 488      | S          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 5793 | hCoV-19/Finland/THL-202117309/2021 | N     | 377      | Y          | NULL  | NULL  |
-| 5794 | hCoV-19/Finland/THL-202101018/2021 | nsp2  | 85       | I          | NULL  | NULL  |
-| 5795 | hCoV-19/Finland/THL-202101018/2021 | PLpro | 837      | N          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 5811 | hCoV-19/Finland/THL-202101018/2021 | N     | 205      | I          | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 9853 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 38       | R          | NULL  | NULL  |
-| 9854 | hCoV-19/Finland/THL-202126660/2021 | PLpro | 1265     | del        | NULL  | NULL  |
-| ...  | ...                                | ...   | ...      | ...        | ...   | ...   |
-| 9911 | hCoV-19/Finland/THL-202126660/2021 | N     | 204      | R          | NULL  | NULL  |
+|      | iso_name                              | gene  | position | amino_acid | count | total |
+| ---- | ------------------------------------- | ----  | -------- | ---------- | ----- | ----- |
+| 18   | S:69del+70del+453F+614G+692V+1229I    | S     | 69       | del        | NULL  | NULL  |
+| 19   | S:69del+70del+453F+614G+692V+1229I    | S     | 70       | del        | NULL  | NULL  |
+| 20   | S:69del+70del+453F+614G+692V+1229I    | S     | 453      | F          | NULL  | NULL  |
+| 21   | S:69del+70del+453F+614G+692V+1229I    | S     | 614      | G          | NULL  | NULL  |
+| 22   | S:69del+70del+453F+614G+692V+1229I    | S     | 692      | V          | NULL  | NULL  |
+| 23   | S:69del+70del+453F+614G+692V+1229I    | S     | 1229     | I          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 37   | B.1.1.7 full genome                   | N     | 3        | L          | NULL  | NULL  |
+| 38   | B.1.1.7 full genome                   | N     | 235      | F          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 61   | B.1.1.7 full genome                   | N     | 204      | R          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 1510 | P.1 Spike                             | S     | 18       | F          | NULL  | NULL  |
+| 1511 | P.1 Spike                             | S     | 20       | N          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 1521 | P.1 Spike                             | S     | 1176     | F          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 2096 | S:417N+484K+501Y+614G                 | S     | 417      | N          | NULL  | NULL  |
+| 2097 | S:417N+484K+501Y+614G                 | S     | 484      | K          | NULL  | NULL  |
+| 2098 | S:417N+484K+501Y+614G                 | S     | 501      | Y          | NULL  | NULL  |
+| 2099 | S:417N+484K+501Y+614G                 | S     | 614      | G          | NULL  | NULL  |
+| 2101 | S:417N+484K+501Y+683G                 | S     | 417      | N          | NULL  | NULL  |
+| 2102 | S:417N+484K+501Y+683G                 | S     | 484      | K          | NULL  | NULL  |
+| 2103 | S:417N+484K+501Y+683G                 | S     | 501      | Y          | NULL  | NULL  |
+| 2104 | S:417N+484K+501Y+683G                 | S     | 683      | G          | NULL  | NULL  |
+| 2105 | S:417N+484K+614G                      | S     | 484      | K          | NULL  | NULL  |
+| 2106 | S:417N+484K+614G                      | S     | 614      | G          | NULL  | NULL  |
+| 2107 | S:417N+501Y                           | S     | 417      | N          | NULL  | NULL  |
+| 2108 | S:417N+501Y                           | S     | 501      | Y          | NULL  | NULL  |
+| 2109 | S:417N+501Y+614G                      | S     | 417      | N          | NULL  | NULL  |
+| 2110 | S:417N+501Y+614G                      | S     | 501      | Y          | NULL  | NULL  |
+| 2111 | S:417N+501Y+614G                      | S     | 614      | G          | NULL  | NULL  |
+| 2112 | S:417N+614G                           | S     | 417      | N          | NULL  | NULL  |
+| 2113 | S:417N+614G                           | S     | 614      | G          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |                          
+| 2324 | S:484K+614G                           | S     | 484      | K          | NULL  | NULL  |
+| 2325 | S:484K+614G                           | S     | 614      | G          | NULL  | NULL  |
+| 2326 | S:484K+614G+1176F                     | S     | 484      | K          | NULL  | NULL  |
+| 2327 | S:484K+614G+1176F                     | S     | 614      | G          | NULL  | NULL  |
+| 2328 | S:484K+614G+1176F                     | S     | 1176     | F          | NULL  | NULL  |
+| 2329 | WA1+S:484K+614G                       | S     | 484      | K          | NULL  | NULL  |
+| 2330 | WA1+S:484K+614G                       | S     | 614      | G          | NULL  | NULL  |
+| 2331 | WA1+S:484K+614G                       | ORF8  | 84       | S          | NULL  | NULL  |
+| 2332 | S:484K+683G                           | S     | 484      | K          | NULL  | NULL  |
+| 2333 | S:484K+683G                           | S     | 683      | G          | NULL  | NULL  |
+| 2334 | S:484K+501Y+614G                      | S     | 484      | K          | NULL  | NULL  |
+| 2335 | S:484K+501Y+614G                      | S     | 501      | Y          | NULL  | NULL  |
+| 2336 | S:484K+501Y+614G                      | S     | 614      | G          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 2417 | S:501Y+614G                           | S     | 501      | Y          | NULL  | NULL  |
+| 2418 | S:501Y+614G                           | S     | 614      | G          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 2446 | S:614G                                | S     | 614      | G          | NULL  | NULL  |
+| 2447 | WA1+S:614G                            | S     | 614      | G          | NULL  | NULL  |
+| 2448 | WA1+S:614G                            | ORF8  | 84       | S          | NULL  | NULL  |
+| 2449 | S:614G+681R                           | S     | 614      | G          | NULL  | NULL  |
+| 2450 | S:614G+681R                           | S     | 681      | R          | NULL  | NULL  |
+| 2451 | S:614G+681H                           | S     | 614      | G          | NULL  | NULL  |
+| 2452 | S:614G+681H                           | S     | 681      | H          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 2542 | S:69del+70del+501Y+614G               | S     | 69       | del        | NULL  | NULL  |
+| 2543 | S:69del+70del+501Y+614G               | S     | 70       | del        | NULL  | NULL  |
+| 2544 | S:69del+70del+501Y+614G               | S     | 501      | Y          | NULL  | NULL  |
+| 2545 | S:69del+70del+501Y+614G               | S     | 614      | G          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
+| 4410 | B.1.351 Spike:-18F+241del-244del-246I | S     | 80       | A          | NULL  | NULL  |
+| 4411 | B.1.351 Spike:-18F+241del-244del-246I | S     | 241      | del        | NULL  | NULL  |
+| 4412 | B.1.351 Spike:-18F+241del-244del-246I | S     | 242      | del        | NULL  | NULL  |
+| 4413 | B.1.351 Spike:-18F+241del-244del-246I | S     | 243      | del        | NULL  | NULL  |
+| 4414 | B.1.351 Spike:-18F+241del-244del-246I | S     | 417      | N          | NULL  | NULL  |
+| 4415 | B.1.351 Spike:-18F+241del-244del-246I | S     | 484      | K          | NULL  | NULL  |
+| 4416 | B.1.351 Spike:-18F+241del-244del-246I | S     | 501      | Y          | NULL  | NULL  |
+| 4417 | B.1.351 Spike:-18F+241del-244del-246I | S     | 614      | G          | NULL  | NULL  |
+| 4418 | B.1.351 Spike:-18F+241del-244del-246I | S     | 701      | V          | NULL  | NULL  |
+| 37 | B.1.1.7 full genome                     | N     | 3        | L          | NULL  | NULL  |
+| 38 | B.1.1.7 full genome                     | N     | 235      | F          | NULL  | NULL  |
+| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |                    
+| 61 | B.1.1.7 full genome                     | N     | 204      | R          | NULL  | NULL  |
+
+
 
 (Number column added to aid in counting mutations, see below)
 ```
@@ -230,14 +305,26 @@ Sample: [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/t
 
 Mutation lists for `iso_name`s:
 - `S:69del+70del+453F+614G+692V+1229I` (_B.1.1.298_ variant, complete list of 7 mutations, note that the mutations listed reflect the `iso_name`)
-- `B.1.1.7 full genome` (_Alpha_ variant reference mutations)
 
-For the `Haveri21b` examples recorded below:
-- `hCoV-19/Finland/1/2020` (_B_ variant, complete list of 1 mutation)
-- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant, 26 mutations)
-- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant, 32 mutations)
-- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, 18 mutations)
-- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, 59 mutations)
+For the `Chen21` examples recorded below:
+- `B.1.1.7 full genome` (_Alpha_ variant, 25 mutations)
+- `P.1 Spike` (_Gamma_ variant, 12 mutations)
+- `S:417N+484K+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
+- `S:417N+484K+501Y+683G` (_Unspecified_ variant, complete list of 4 mutations)
+- `S:417N+501Y` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:417N+614G` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:484K+614G` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:484K+614G+1176F` (_Zeta_ variant, complete list of 3 mutations)
+- `WA1+S:484K+614G` (_Unspecified_ variant, complete list of  mutations)
+- `S:484K+683G` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:484K+501Y+614G` (_Unspecified_ variant, complete list of 3 mutations)
+- `S:501Y+614G` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:614G` (_B.1_ variant, complete list of 1 mutations)
+- `WA1+S:614G` (_B.1_ variant, complete list of 2 mutations)
+- `S:614G+681R` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:614G+681H` (_Unspecified_ variant, complete list of 2 mutations)
+- `S:69del+70del+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
+- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant 9 mutations)
 
 ### 3.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
 
@@ -334,6 +421,39 @@ Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/bl
 
 ## Create new tables ##
 The following tables are created for each paper. 
+
+### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+
+This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
+
+
+| Column name        | Description | Format | Default Value |
+| ------------------ | ----------- | ------ | ------------- |
+| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+
+Example: [`tables/ref_isolate_pairs/chen21-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/chen21-pair.csv)
+
+```
+
+| ref_name | control_iso_name | iso_name                |
+| -------- | ---------------- | ----------------------- |
+| Chen21   | S:614G           | S:417N+614G             |
+| Chen21   | S:614G           | S:484K+614G             |
+| Chen21   | S:614G           | S:501Y+614G             |
+| Chen21   | S:614G           | S:614G+681H             |
+| Chen21   | S:614G           | S:69del+70del+501Y+614G |
+| Chen21   | S:614G           | S:484K+501Y+614G        |
+| Chen21   | S:614G           | B.1.1.7 full genome     |
+| Chen21   | S:614G           | S:417N+484K+501Y+614G   |
+| Chen21   | S:614G           | B.1.351 Spike           |
+| Chen21   | S:614G           | P.1 Spike               |
+
+
+```
+
+In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), and is the comparison against `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant), `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant), `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant), and `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant).
 
 ### 3.5 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
 
