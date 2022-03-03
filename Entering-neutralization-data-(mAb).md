@@ -450,10 +450,26 @@ Example: [`tables/ref_isolate_pairs/chen21-pair.csv`](/hivdb/covid-drdb-payload/
 | Chen21   | S:614G           | B.1.351 Spike           |
 | Chen21   | S:614G           | P.1 Spike               |
 
-
 ```
 
-In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), and is the comparison against `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant), `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant), `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant), and `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant).
+In this example, the control isolate is `S:614G` (_B.1_ variant), and is the comparison against:
+- `B.1.1.7 full genome` (_Alpha_ variant),
+- `P.1 Spike` (_Gamma_ variant),
+- `S:417N+484K+501Y+614G` (_Unspecified_ variant),
+- `S:417N+484K+501Y+683G` (_Unspecified_ variant),
+- `S:417N+501Y` (_Unspecified_ variant),
+- `S:417N+614G` (_Unspecified_ variant),
+- `S:484K+614G` (_Unspecified_ variant),
+- `S:484K+614G+1176F` (_Zeta_ variant),
+- `WA1+S:484K+614G` (_Unspecified_ variant),
+- `S:484K+683G` (_Unspecified_ variant),
+- `S:484K+501Y+614G` (_Unspecified_ variant),
+- `S:501Y+614G` (_Unspecified_ variant),
+- `WA1+S:614G` (_B.1_ variant),
+- `S:614G+681R` (_Unspecified_ variant),
+- `S:614G+681H` (_Unspecified_ variant),
+- `S:69del+70del+501Y+614G` (_Unspecified_ variant),
+- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
 
 ### 3.5 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
 
