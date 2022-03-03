@@ -39,7 +39,7 @@ The following section describes the information you should look for when reading
 
 In the publication, you can find the information in `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
-# Step 2: Extracting neutralization data #
+# Step 2: Extracting mAb data #
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
@@ -239,6 +239,98 @@ For the `Haveri21b` examples recorded below:
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, 18 mutations)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, 59 mutations)
 
+### 3.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
+
+| Column name         | Description | Format | Default Value |
+| ------------------- | ----------- | ------ | ------------- |
+| `ab_name`           |             |        |               |
+| `abbreviation_name` |             |        |               |
+| `availability`      |             |        |               |
+| `mature_month`      |             |        |               |
+| `institute`         |             |        |               |
+| `origin`            |             |        |               |
+| `priority`          |             |        |               |
+| `visibility`        |             |        |               |
+| `date_added`        | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
+
+Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
+
+```
+|     | ab_name           | abbreviation_name | availability | mature_month | institute                                | origin         | priority | visibility | date_added |
+| --- | ----------------- | ----------------- | -----------  | ------------ | ---------------------------------------- | -------------- | -------- | ---------- | ---------- |
+| 2   | 0304-3H3          | NULL              | NULL         | NULL         | Beijing Institute of Biotechnology       | CP             | 5000     | FALSE      | 2021-04-27 |
+| 3   | 1-20              | NULL              | NULL         | NULL         | Columbia University                      | CP             | 1000     | FALSE      | 2021-01-27 |
+| 4   | 1-57              | NULL              | NULL         | NULL         | Columbia University                      | CP             | 1000     | FALSE      | 2021-01-27 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 22  | 1B07              | NULL              | NULL         | NULL         | Washington University School of Medicine | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 321 | COV2-2050         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 322 | COV2-2050-LALA-PG | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-04-27 |
+| 323 | COV2-2064         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 324 | COV2-2072         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
+| 325 | COV2-2082         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 326 | COV2-2094         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 327 | COV2-2096         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-03-25 |
+| 328 | COV2-2098         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 329 | COV2-2103         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 330 | COV2-2113         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 331 | COV2-2165         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 332 | COV2-2268         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 333 | COV2-2308         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 334 | COV2-2381         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
+| 335 | COV2-2389         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 336 | COV2-2391         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 337 | COV2-2479         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 338 | COV2-2489         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
+| 339 | COV2-2490         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-08-19 |
+| 340 | COV2-2499         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
+| 341 | COV2-2504         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 342 | COV2-2514         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 343 | COV2-2531         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-10-20 |
+| 344 | COV2-2539         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 345 | COV2-2589         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 346 | COV2-2676         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 358 | COV2-3025         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 382 | COVOX-384         | NULL              | NULL         | NULL         | University of Oxford                     | CP             | 1000     | FALSE      | 2021-02-19 |
+| 383 | COVOX-40          | NULL              | NULL         | NULL         | University of Oxford                     | CP             | 1000     | FALSE      | 2021-02-19 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 423 | Cilgavimab        | CIL               | EUA          | NULL         | AstraZeneca                              | CP             | 5        | TRUE       | 2021-02-02 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 749 | S2E12             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-01-27 |
+| 750 | S2E13             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
+| 751 | S2E16             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
+| 752 | S2E23             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
+| 753 | S2H13             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-04-15 |
+| 754 | S2H14             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
+| 755 | S2H19             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
+| 756 | S2H58             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 789 | S2X259            | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 821 | SARS2-10          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
+| 822 | SARS2-16          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 823 | SARS2-19          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 824 | SARS2-21          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 825 | SARS2-22          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 826 | SARS2-23          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 827 | SARS2-3           | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
+| 828 | SARS2-31          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 829 | SARS2-32          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 830 | SARS2-34          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
+| 831 | SARS2-38          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 1000     | FALSE      | 2021-01-27 |
+| 832 | SARS2-44          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+| 851 | Sotrovimab        | SOT               | EUA          | NULL         | Vir Biotechnol                           | SARS-CoV CP    | 7        | TRUE       | 2021-01-27 |
+| 852 | TAU-2230          | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
+| 853 | TY027             | NULL              | Phase 3      | NULL         | Tychan Pte. Ltd                          | NULL           | 73       | FALSE      | 2022-02-16 |
+| 854 | Tixagevimab       | TIX               | EUA          | NULL         | AstraZeneca                              | CP             | 6        | TRUE       | 2021-02-02 |
+| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
+                 
+                 
+
+```
 
 ## Create new tables ##
 The following tables are created for each paper. 
@@ -260,14 +352,14 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 ```
 | ref_name | rx_name             | ab_name     |
 | -------- | ------------------- | ----------- |
-| Chen21   | COV2-2196           | Tixagevimab |
-| Chen21   | COV2-2130           | Cilgavimab  |
+| Chen21   | COV2-2196           | Tixagevimab | 1102
+| Chen21   | COV2-2130           | Cilgavimab  | 673
 | Chen21   | COV2-2196+COV2-2130 | Tixagevimab |
 | Chen21   | COV2-2196+COV2-2130 | Cilgavimab  |
-| Chen21   | COV2-2072           | COV2-2072   |
-| Chen21   | COV2-2050           | COV2-2050   |
-| Chen21   | COV2-3025           | COV2-3025   |
-| Chen21   | COV2-2381           | COV2-2381   |
+| Chen21   | COV2-2072           | COV2-2072   | 576
+| Chen21   | COV2-2050           | COV2-2050   | 573
+| Chen21   | COV2-3025           | COV2-3025   | 
+| Chen21   | COV2-2381           | COV2-2381   | 586
 | Chen21   | 1B07                | 1B07        |
 | Chen21   | COVOX-384           | COVOX-384   |
 | Chen21   | COVOX-40            | COVOX-40    |
