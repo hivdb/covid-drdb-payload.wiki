@@ -57,7 +57,23 @@ Neutralization potency data are represented in different ways among papers. Here
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
-Although the representation can be different, the key information is the same:
+## 2.2 Granularity
+In general, there are four levels of granularity for potency data. To summarize them:
+
+| Aggregation  \  Pairing  | Yes | No |
+|--------------------------|-----|----|
+| No                       | I   | II |
+| Yes                      | III | IV |
+
+The "aggregation" means if the potency data (in this case, most likely to be titer of CP or VP) is aggregated from multiple tests. A common case of aggregated potency data is the study only provides a geometric mean of neutralization titers of plasmas from a group of vaccinated persons. In this case, we are not able to enter non-aggregated data.
+
+The "pairing" means if there are "lines" connected to the results of the control virus (usually D614G, Wuhan, or WA1) and experimental virus (e.g. Delta, Omicron, E484K, etc) when multiple tests against the same virus pairs are available. If the data is non-aggregated but unpaired, we can still have the distribution of the titer but not the fold.
+
+The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred over level III.
+
+Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
+
+The key information is:
 
 - `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
 - subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
