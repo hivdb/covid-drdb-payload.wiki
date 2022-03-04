@@ -1,6 +1,6 @@
 ## Entering neutralization data
 
-- [Entering neutralization data (main)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(main))
+- [Entering neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
 - [Entering neutralization data (mAb)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb))
 - [Entering neutralization data (plasma)](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma))
 - [Entering selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
