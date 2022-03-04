@@ -1,6 +1,6 @@
 # Intro #
 
-Some research publications contain neutralization potency data against monoclonal antibodies (mAb). The most important data is about the mAbs in clinical trials, Emergency Use Authorization (EUA).
+Some research publications contain neutralization potency data against monoclonal antibodies (mAb). The most important data is about the mAbs in clinical trials or Emergency Use Authorization (EUA).
 
 The process for contributing to the database:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-1-reading-and-annotating-for-specific-information)
