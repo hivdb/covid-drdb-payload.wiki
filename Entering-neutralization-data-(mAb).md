@@ -42,41 +42,31 @@ In the publication, you can find the information in the `Abstract` section, `Met
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
 1. table with plasma id and variant/mutation names
-2. sigmoid curve of each plasma
-3. neutralization titer figure with paired points
-4. neutralization titer figure with unpaired points
-5. neutralization titer figure with only average value(geomean, mean, etc), in this case we call it `aggregate data`
-6. neutralization titer value from text
-7. neutralization titer fold change value
+2. dose responsive curve
+3. neutralization concentration value from text
+4. neutralization concentration fold change value
 
-Although the representation can be different, the key information is the same:
+The key information is the same:
 
 - `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
-- subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
-   - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
+- mAb name
 - assay (virus isolate or pseudovirus)
 - the lower test threshold and upper test threshold
 
-If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table, the fold change will be calculated by program. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
+If the paper reported IC50 value, it should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provided fold change compared with control, it should be stored in the `rx_fold` table.
 
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require toe enter the data with finer granularity.
+Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
 ## 2.1 A note on embedded figures ##
-The format that each figure is rendered will be a rasterized image or a vectorized image.
+The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
-In the case of vectorized images, you can extract the neutralization data using image  editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
+In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
-In the case of rasterized image, you can also __use image editors to mark the points and determine the coordination of each data point__.
+In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-## 2.2 neutralization titer figure with paired points ###
-
-Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
-
-Some pulications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently we don't store it.
-
-## 2.3 Sigmoid 'S-Curve' figures ##
+## 2.2 Dose responsive curve ##
 In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
