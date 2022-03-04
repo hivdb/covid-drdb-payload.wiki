@@ -30,11 +30,9 @@ The following section describes the information you should look for when reading
     - `year` of publication
 - `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
     - please check the control and test `isolate` or `mutation`
-- immunization or infection history of the subject
-    - Vaccine name, vaccination dosage, estimate date of immunization, or days between each dose and between immunization and plasma extraction
-    - Infected variants, disease severity, estimate date of infection, or days between infection and plasma extraction
-    - `location` by country
-- Neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
+- names of mAbs
+    - mAbs which have many names we will use one as the main name, others as synonym names. You can find the list in [`tables/antibody_synonyms`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv)
+- neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
 
 In the publication, you can find the information in `Abstract` section, `Method` section, `Result` section, or supplementary content.
