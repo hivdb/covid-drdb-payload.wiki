@@ -31,7 +31,7 @@ The following section describes the information you should look for when reading
 - `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
     - please check the control and test `isolate` or `mutation`
 - names of mAbs
-    - mAbs which have many names we will use one as the main name, others as synonym names. You can find the list in [`tables/antibody_synonyms`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv)
+    - mAbs which have many names we will use one as the main name, others as synonym names. You can find the list in [`tables/antibody_synonyms`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv).
 - neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
 - Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
 
