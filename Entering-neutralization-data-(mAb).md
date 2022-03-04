@@ -66,7 +66,7 @@ In the case of vectorized images, you can extract the neutralization data using 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
 ## 2.2 Dose-responsive curve ##
-In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
+In dose-responsive curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
