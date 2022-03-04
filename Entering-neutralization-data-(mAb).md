@@ -136,29 +136,18 @@ Each neutralization result should be linked to an **isolate**. Each **isolate** 
 
 If mutations can be found from multiple sources of the above, the smaller source number is preferred (GISAID/GenBank > Author > Consensus).
 
-To add the isolate to our database, editing [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) file and appending a new row with following columns:
-
-| Column               | Description                                 | Required                           |
-|----------------------|---------------------------------------------|------------------------------------|
-| `iso_name`           | Isolate name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules-1))                                           | Yes                                |
-| `var_name`           | Variant name                                | No (use `NULL` when not assigned)  |
-| `site_directed`      | `TRUE` for virus with single mutation created from lab, else `FALSE` | YES       |
-| `gisaid_id`          | GISAID ID **without** the prefix `EPI_ISL_` | No (use `NULL` when not available) |
-| `genbank_accn`       | GenBank accession                           | No (use `NULL` when not available) |
-| `expandable`         | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses | Yes                   |
-
 Both the [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables have the `iso_name` column, which is used to specify the variants/mutations of SARS-CoV-2 tested in the paper.
 
 If the variants/mutations are not available in the `isolates.csv` table, you should add it along with its mutation list in the `isolate_mutations.csv` table.
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
-| **`iso_name`**      | isolate name |        | |
-| `var_name`      | variant name |        | `NULL` |
-| `site_directed` | if it's site directed mutation the value is `TRUE`, else it's `FALSE` |        | |
-| `gisaid_id`     | GISAID ID | digits after `GIS_ISL_` | `NULL` |
+| **`iso_name`**      | Isolate name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules-1)) |        | |
+| `var_name`      | Variant name |        | `NULL` |
+| `site_directed` | `TRUE` for virus with single mutation created from lab, else `FALSE` |        | |
+| `gisaid_id`     | GISAID ID **without** the prefix `EPI_ISL_` | | `NULL` |
 | `genbank_accn`  | Genbank accession number |        | `NULL` |
-| `expandable`    | _Placeholder, use default value_            |        | `TRUE` |
+| `expandable`    | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses            |        | `TRUE` |
 
 
 Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
@@ -243,23 +232,14 @@ If you are adding a new isolate(s) to the `isolates.csv` table, then you also ne
 
 To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) and appending one row per each mutation with following columns:
 
-| Column               | Description                                           | Required                           |
-|----------------------|-------------------------------------------------------|------------------------------------|
-| `iso_name`           | Isolate name                                          | Yes                                |
-| `gene`               | Gene name (see [SARS-CoV-2 genome / gene position conversion table # column 4](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table)) | Yes        |
-| `position`           | Amino acid position within a gene                     | Yes                                |
-| `amino_acid`         | One character amino acid. Mixtures with two AAs may be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, and `stop` for stop codon | Yes                                |
-| `count`              | Number of AA reads (rarely used)                      | No (use `NULL` when not available) |
-| `total`              | Number of position reads (rarely used)                | No (use `NULL` when not available) |
-
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
 | **`iso_name`**      | isolate name |        |               |
-| `gene`          | gene name can be found [here](/hivdb/covid-drdb-payload/blob/master/tables/genes.csv)            |        |               |
-| `position`      | relative position within the gene            |        |               |
-| `amino_acid`    | amino acid mutation, one letter format            |        |               |
-| `count`         |             |        | `NULL` |
-| `total`         |             |        | `NULL` |
+| `gene`          | Gene name (see [SARS-CoV-2 genome / gene position conversion table # column 4](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table))            |        |               |
+| `position`      | Amino acid position within a gene           |        |               |
+| `amino_acid`    | One character amino acid. Mixtures with two AAs may be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, and `stop` for stop codon            |        |               |
+| `count`         | Number of AA reads (rarely used)              |        | `NULL` |
+| `total`         | Number of position reads (rarely used)            |        | `NULL` |
 
 
 Sample: [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
