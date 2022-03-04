@@ -125,7 +125,24 @@ Entry for `Chen21` added to end of `articles.csv` on 2022-02-19, and its entry h
 
 ### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
 
-> The detailed method of entering `isolates` and `isolate_mutations` can be found in [Method: Variants, isolates and mutations](/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
+Each neutralization result should be linked to an **isolate**. Each **isolate** should include one or more **mutations**. Each **isolate** can be assigned to a **variant**. Another Wiki page has described the naming convention: [Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations). To add the isolates and mutations to our database, you should first find out what the mutations are:
+
+- Source 1: **GISAID/GenBank**. Many neutralization papers provide GISAID/GenBank accession/name for the viruses used in their studies. You can find out the full length sequences and use our program to extract mutation lists: https://covdb.stanford.edu/sierra/sars2/by-sequences/.
+- Source 2: **Author**. Some papers provide the full list of mutations for the viruses. This is our alternative source of the mutation lists if the GISAID/GenBank accessions are not available from the paper. [You may need to convert the gene and position to the DRDB acceptable gene and position](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table).
+- Source 3: **Consensus**. Some reports only mention the name of the variants or PANGO lineages. We had to use the consensus mutations from Outbreak.info. You may reuse the isolates named "XXX full genome" or "XXX Spike" if they have been created.
+
+If mutations can be found from multiple sources of the above, the smaller source number is preferred (GISAID/GenBank > Author > Consensus).
+
+To add the isolate to our database, editing [`tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) file and appending a new row with following columns:
+
+| Column               | Description                                 | Required                           |
+|----------------------|---------------------------------------------|------------------------------------|
+| `iso_name`           | Isolate name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules-1))                                           | Yes                                |
+| `var_name`           | Variant name                                | No (use `NULL` when not assigned)  |
+| `site_directed`      | `TRUE` for virus with single mutation created from lab, else `FALSE` | YES       |
+| `gisaid_id`          | GISAID ID **without** the prefix `EPI_ISL_` | No (use `NULL` when not available) |
+| `genbank_accn`       | GenBank accession                           | No (use `NULL` when not available) |
+| `expandable`         | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses | Yes                   |
 
 Both the [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables have the `iso_name` column, which is used to specify the variants/mutations of SARS-CoV-2 tested in the paper.
 
@@ -204,11 +221,33 @@ For the `Chen21` examples detailed below, this paper added the following  `iso_n
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant)
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant)
 
-### 3.1.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv) ###
+
+If you added a new variant that doesn't exist in [`tables/variants.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/variants.csv), editing `tables/variants.csv` and appending a new row with following columns:
+
+| Column               | Description                                                           | Required |
+|----------------------|-----------------------------------------------------------------------|----------|
+| `var_name`           | Variant name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules))                                                                       | Yes      |
+| `as_wildtype`        | `TRUE` if this variant should be treated as a wild type; else `FALSE` | Yes      |
+| `consensus_availability` | Auto-generated column, always put `FALSE` when adding new items   | Yes      |
+
+
+### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
 
 If you are adding a new isolate(s) to the `isolates.csv` table, then you also need to add the mutation list into the `isolate_mutations.csv` table.
+
+To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) and appending one row per each mutation with following columns:
+
+| Column               | Description                                           | Required                           |
+|----------------------|-------------------------------------------------------|------------------------------------|
+| `iso_name`           | Isolate name                                          | Yes                                |
+| `gene`               | Gene name (see [SARS-CoV-2 genome / gene position conversion table # column 4](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table)) | Yes        |
+| `position`           | Amino acid position within a gene                     | Yes                                |
+| `amino_acid`         | One character amino acid. Mixtures with two AAs may be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, and `stop` for stop codon | Yes                                |
+| `count`              | Number of AA reads (rarely used)                      | No (use `NULL` when not available) |
+| `total`              | Number of position reads (rarely used)                | No (use `NULL` when not available) |
 
 | Column name     | Description | Format | Default Value |
 | --------------- | ----------- | ------ | ------------- |
