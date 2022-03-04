@@ -408,59 +408,9 @@ Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/bl
 
 ```
 
-## Create new tables ##
-The following tables are created for each paper. 
+## 3.2 Create new tables ##
 
-### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
-
-This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
-
-
-| Column name        | Description | Format | Default Value |
-| ------------------ | ----------- | ------ | ------------- |
-| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-
-Example: [`tables/ref_isolate_pairs/chen21-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/chen21-pair.csv)
-
-```
-
-| ref_name | control_iso_name | iso_name                |
-| -------- | ---------------- | ----------------------- |
-| Chen21   | S:614G           | S:417N+614G             |
-| Chen21   | S:614G           | S:484K+614G             |
-| Chen21   | S:614G           | S:501Y+614G             |
-| Chen21   | S:614G           | S:614G+681H             |
-| Chen21   | S:614G           | S:69del+70del+501Y+614G |
-| Chen21   | S:614G           | S:484K+501Y+614G        |
-| Chen21   | S:614G           | B.1.1.7 full genome     |
-| Chen21   | S:614G           | S:417N+484K+501Y+614G   |
-| Chen21   | S:614G           | B.1.351 Spike           |
-| Chen21   | S:614G           | P.1 Spike               |
-
-```
-
-In this example, the control isolate is `S:614G` (_B.1_ variant), and is the comparison against:
-- `B.1.1.7 full genome` (_Alpha_ variant),
-- `P.1 Spike` (_Gamma_ variant),
-- `S:417N+484K+501Y+614G` (_Unspecified_ variant),
-- `S:417N+484K+501Y+683G` (_Unspecified_ variant),
-- `S:417N+501Y` (_Unspecified_ variant),
-- `S:417N+614G` (_Unspecified_ variant),
-- `S:484K+614G` (_Unspecified_ variant),
-- `S:484K+614G+1176F` (_Zeta_ variant),
-- `WA1+S:484K+614G` (_Unspecified_ variant),
-- `S:484K+683G` (_Unspecified_ variant),
-- `S:484K+501Y+614G` (_Unspecified_ variant),
-- `S:501Y+614G` (_Unspecified_ variant),
-- `WA1+S:614G` (_B.1_ variant),
-- `S:614G+681R` (_Unspecified_ variant),
-- `S:614G+681H` (_Unspecified_ variant),
-- `S:69del+70del+501Y+614G` (_Unspecified_ variant),
-- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
-
-### 3.5 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
+### 3.2.1 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
 
 For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies). The naming convention is `<refid>-mab.csv` (e.g. `bloom21-mab.csv`), all lowercase. Template CSV [`templates/rx_antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_antibodies.csv) can be copy & paste to the destination and further edited:
 
@@ -520,6 +470,8 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 | `potency_unit`        |  |               | `NULL`
 | `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |       
 
+The following tables are created for each paper. 
+
 ### 3.2.3 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
 This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
@@ -531,4 +483,41 @@ This table records which variants/mutations is the _control_, and which variants
 | **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
+Example: [`tables/ref_isolate_pairs/chen21-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/chen21-pair.csv)
+
+```
+
+| ref_name | control_iso_name | iso_name                |
+| -------- | ---------------- | ----------------------- |
+| Chen21   | S:614G           | S:417N+614G             |
+| Chen21   | S:614G           | S:484K+614G             |
+| Chen21   | S:614G           | S:501Y+614G             |
+| Chen21   | S:614G           | S:614G+681H             |
+| Chen21   | S:614G           | S:69del+70del+501Y+614G |
+| Chen21   | S:614G           | S:484K+501Y+614G        |
+| Chen21   | S:614G           | B.1.1.7 full genome     |
+| Chen21   | S:614G           | S:417N+484K+501Y+614G   |
+| Chen21   | S:614G           | B.1.351 Spike           |
+| Chen21   | S:614G           | P.1 Spike               |
+
+```
+
+In this example, the control isolate is `S:614G` (_B.1_ variant), and is the comparison against:
+- `B.1.1.7 full genome` (_Alpha_ variant),
+- `P.1 Spike` (_Gamma_ variant),
+- `S:417N+484K+501Y+614G` (_Unspecified_ variant),
+- `S:417N+484K+501Y+683G` (_Unspecified_ variant),
+- `S:417N+501Y` (_Unspecified_ variant),
+- `S:417N+614G` (_Unspecified_ variant),
+- `S:484K+614G` (_Unspecified_ variant),
+- `S:484K+614G+1176F` (_Zeta_ variant),
+- `WA1+S:484K+614G` (_Unspecified_ variant),
+- `S:484K+683G` (_Unspecified_ variant),
+- `S:484K+501Y+614G` (_Unspecified_ variant),
+- `S:501Y+614G` (_Unspecified_ variant),
+- `WA1+S:614G` (_B.1_ variant),
+- `S:614G+681R` (_Unspecified_ variant),
+- `S:614G+681H` (_Unspecified_ variant),
+- `S:69del+70del+501Y+614G` (_Unspecified_ variant),
+- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
 # Step 4: Submitting data #
