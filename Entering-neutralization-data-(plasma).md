@@ -1,6 +1,6 @@
 # Intro #
 
-Some research publications contain neutralization titer data on **plasma or serum**. The plasma samples can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database, and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolate), lower test threshold, etc.
+Some research publications contain neutralization titer data on **plasma or serum**. The plasma samples can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolate), lower test threshold, etc.
 
 The process for contributing to the database:
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
@@ -43,17 +43,17 @@ The following section describes the information you should look for when reading
     - the lower test threshold and upper test threshold
 - Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
 
-In the publication, you can find the information in `Abstract` section, `Method` section, `Result` section, or supplementary content.
+In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 # Step 2: Extracting neutralization data #
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
 1. table with plasma id and variant/mutation names
-2. sigmoid curve of each plasma
+2. dose-responsive curve of each plasma
 3. neutralization titer figure with paired points
 4. neutralization titer figure with unpaired points
-5. neutralization titer figure with only average value(geomean, mean, etc), in this case we call it `aggregate data`
+5. neutralization titer figure with only average value(geomean, mean, etc), in this case, we call it `aggregate data`
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
@@ -67,22 +67,22 @@ Although the representation can be different, the key information is the same:
 
 If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table, the fold change will be calculated by program. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
 
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require toe enter the data with finer granularity.
+Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
 ## 2.1 A note on embedded figures ##
-The format that each figure is rendered will be a rasterized image or a vectorized image.
+The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
-In the case of vectorized images, you can extract the neutralization data using image  editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
+In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
-In the case of rasterized image, you can also __use image editors to mark the points and determine the coordination of each data point__.
+In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
 ## 2.2 neutralization titer figure with paired points ###
 
 Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
-Some pulications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently we don't store it.
+Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently, we don't store it.
 
 ## 2.3 Dose response curve ##
 In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
@@ -92,7 +92,7 @@ In order to contribute the collected information to the database, the data must 
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
 
-The primary key or joint primariy keys of a table are highlighted in bold font face.
+The primary key or joint primary keys of a table are highlighted in a bold font face.
 
 ## 3.1 Update existing tables ##
 ### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
