@@ -7,7 +7,7 @@ The process for contributing to the database:
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
   - [2.1 A note on embedded figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-a-note-on-embedded-figures)
   - [2.2 neutralization titer figure with paired points](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#22-neutralization-titer-figure-with-paired-points)
-  - [2.3 Sigmoid 'S-Curve' figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-sigmoid-s-curve-figures)
+  - [2.3 Dose response curve](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-sigmoid-s-curve-figures)
 3. [Formatting data and entering into database](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-formatting-data-and-entering-into-database)
   - [3.1 Update existing tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-update-existing-tables)
     - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#311-tablesarticlescsv)
@@ -84,7 +84,7 @@ Most commonly, publications use lines to `link/pair` points if the data are from
 
 Some pulications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently we don't store it.
 
-## 2.3 Sigmoid 'S-Curve' figures ##
+## 2.3 Dose response curve ##
 In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
