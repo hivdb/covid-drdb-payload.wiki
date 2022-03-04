@@ -265,7 +265,7 @@ The following tables are created for each paper.
 | `location`       | Country of event |        |               |
 | `iso_name`       | infected `iso_name` of convalescent patients |        | If the `event` field is not `infection`, it should be `NULL` |
 | `vaccine_name`   | vaccine name from the `vaccine_name` column in the [`vaccines.csv`](/hivdb/covid-drdb-payload/blob/master/tables/vaccines.csv) table are allowed. |        | if the event is not an immunization, it should be `NULL` |
-| `severity`       |   Hospitalized or Non-Hospitalized          |        |               |
+| `severity`       |   Hospitalized or Non-Hospitalized          |        |    default `NULL`           |
 
 The `subject_history.iso_name` field is for recording the infected variants. It's different from `iso_name` in `rx_potency` or `rx_isolate_pairs` which records the control and test variants/mutations in neutralization testing. Most of the time the publication only provides the Pango name or WHO name of the infection, you can find `B.1.1.7 full genome`, `B.1.617.2 full genome` in the `isolates` table, and use them in `subject_history.iso_name`. In rare case, the GISAID ID is available for the specific anonymous patient, you can use the GISAID virus name in `subject_history.iso_name` field. **Note:** `iso_name` will be `NULL` for all events that are **not** `infection`.
 
