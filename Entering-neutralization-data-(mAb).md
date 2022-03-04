@@ -41,8 +41,8 @@ In the publication, you can find the information in the `Abstract` section, `Met
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
-1. table with plasma id and variant/mutation names
-2. dose responsive curve
+1. table with mAbs and corresponding IC50 values
+2. dose-responsive curve
 3. neutralization concentration value from text
 4. neutralization concentration fold change value
 
@@ -66,15 +66,15 @@ In the case of vectorized images, you can extract the neutralization data using 
 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-## 2.2 Dose responsive curve ##
+## 2.2 Dose-responsive curve ##
 In sigmoid figures, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
-Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
+Below lists all the existing tables that you need to update or new tables you need to create. We provide you with the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
 
-The primary key or joint primariy keys of a table are highlighted in bold font face.
+The primary key or joint primary keys of a table are highlighted in a bold font face.
 
 ## 3.1 Update existing tables ##
 ### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
