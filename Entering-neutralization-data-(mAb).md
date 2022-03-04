@@ -108,6 +108,9 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 
 > If you are using Microsoft Excel, you need to covert all date columns to format "YYYY-MM-DD" and save the CSV files in "CSV UTF-8 (Comma Delimited)" format.
 
+[References.docx]: https://office365stanford-my.sharepoint.com/:x:/g/personal/philiptz_stanford_edu/EWUA2O46j6dPqByWwTpfqIABcUMKVcqrkYNKwSiOPd6c_g?e=mW064T
+
+
 Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
 ```
