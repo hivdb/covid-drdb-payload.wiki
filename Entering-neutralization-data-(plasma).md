@@ -7,7 +7,7 @@ The process for contributing to the database:
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
   - [2.1 A note on embedded figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-a-note-on-embedded-figures)
   - [2.2 neutralization titer figure with paired points](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#22-neutralization-titer-figure-with-paired-points)
-  - [2.3 Dose response curve](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-sigmoid-s-curve-figures)
+  - [2.3 Dose response curve](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-dose-response-curve)
 3. [Formatting data and entering into database](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-formatting-data-and-entering-into-database)
   - [3.1 Update existing tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-update-existing-tables)
     - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#311-tablesarticlescsv)
