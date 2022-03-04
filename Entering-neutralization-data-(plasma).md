@@ -97,16 +97,32 @@ The primary key or joint primary keys of a table are highlighted in a bold font 
 ## 3.1 Update existing tables ##
 ### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
-| Column name   | Description | Format | Default Value |
-| ------------- | ----------- | ------ | ------------- |
-| **`ref_name`**    | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` |               |
-| `doi`         | _Digital Object Identifier_ |       |               |
-| `url`         |  use this field if DOI is unavailable     |        | `NULL` |
-| `first_author`|  first author's name | `"<author surname>, <first letter of author forename>"` |               |
-| `year`        | year of publication | `YYYY` |               |
-| `date_added`  | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
-| `date_updated`| the date when the entry of this paper had been modified      | `YYYY-MM-DD` | `NULL`      |
+A unique reference ID (RefID) is assigned to each study. A full list of assigned RefID and the study identifiers can be found [here][References.docx]. **To add a new study, you can use a temporary RefID following this format**:
 
+```
+<Last name of first author><Two digit year>[Suffix to avoid conflicts]
+```
+
+> For examples, Diamond21 stands for a study published in 2021 and the last name of its first author is "Diamond". Li21c stands for a study published in 2021, the last name of the first author is "Li", and it is the third paper of the year 2021 we added has "Li" as its first author's last name. However, we don't append "a" to a RefID, means we don't use "Li21a" - the name should be "Li21".
+>
+> For study published by organizations without knowing the name of first author, we use the organization name. E.g. FDA21, WHO21, etc.
+>
+> Note: always search the [reference list][References.docx] for conflicts before you coined a RefID. The RefID will become permanent and added to the reference list once we accepted your pull request.
+
+Once you have a temporary RefID, you can add the reference item to [`tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/articles.csv). Open the CSV file using a text editor or a spreadsheet editor such as Microsoft Excel. A new row with following seven columns should be added with the information of the new study:
+
+
+| Column name   | Description | Format | Default Value | Required?                                              |
+| ------------- | ----------- | ------ | ------------- |--------------------------------------------------------|
+| **`ref_name`**| RefID       |               | | Yes |
+| `doi`         | DOI identifier, start with "10." |       |               | Yes for most peer-reviewed and MedRxiv/BioRxiv studies  |
+| `url`         |  URL/Link     |        | `NULL` | Yes if DOI is not available  |
+| `first_author`|  First author's name |  `Last, Initials (no dots)` |               |  Yes    |
+| `year`        | Year of publication | `YYYY` |               | Yes |
+| `date_added`  | Date when this study is added | `YYYY-MM-DD` |               | Yes |
+| `date_updated`| Date when this study is updated      | `YYYY-MM-DD` | `NULL`      | |
+
+> If you are using Microsoft Excel, you need to covert all date columns to format "YYYY-MM-DD" and save the CSV files in "CSV UTF-8 (Comma Delimited)" format.
 
 Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
