@@ -322,11 +322,13 @@ For the `Chen21` examples recorded below:
 | ------------------- | ----------- | ------ | ------------- |
 | `ab_name`           | mAb main name            |        |               |
 | `abbreviation_name` |             |        | default `NULL`              |
-| `availability`      | phase of clinical trial or approve by which countries            |        | default `NULL`              |
+| `availability`      | Please see [Steps for updating an mAb's availability and priority
+](https://github.com/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)     |        | default `NULL`              |
 | `mature_month`      |             |        | default `NULL`              |
 | `institute`         |             |        | default `NULL`              |
 | `origin`            |             |        | default `NULL`              |
-| `priority`          |             |        | default `NULL`              |
+| `priority`          | Please see [Steps for updating an mAb's availability and priority
+](https://github.com/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)             |        | default `NULL`              |
 | `visibility`        |             |        | default `FALSE`              |
 | `date_added`        | the date when this entry has been submitted to the database | `YYYY-MM-DD` |               |
 
