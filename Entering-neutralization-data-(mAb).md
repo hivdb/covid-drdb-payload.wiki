@@ -33,9 +33,9 @@ The following section describes the information you should look for when reading
 - names of mAbs
     - mAbs which have many names we will use one as the main name, others as synonym names. You can find the list in [`tables/antibody_synonyms`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv).
 - neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
-- Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
+- Neutralizing `potency`, the most important data is `50% neutralization concentration (IC50)`, we also record IC80, IC90 data if available.
 
-In the publication, you can find the information in `Abstract` section, `Method` section, `Result` section, or supplementary content.
+In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 # Step 2: Extracting mAb data #
 
