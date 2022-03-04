@@ -98,7 +98,7 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 
 | Column name   | Description | Format | Default Value | Required?                                              |
 | ------------- | ----------- | ------ | ------------- |--------------------------------------------------------|
-| **`ref_name`**| RefID       |               | Yes |
+| **`ref_name`**| RefID       |               | | Yes |
 | `doi`         | DOI identifier, start with "10." |       |               | Yes for most peer-reviewed and MedRxiv/BioRxiv studies  |
 | `url`         |  URL/Link     |        | `NULL` | Yes if DOI is not available  |
 | `first_author`|  First author's name |  `Last, Initials (no dots)` |               |  Yes    |
