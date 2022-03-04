@@ -12,6 +12,7 @@ The process for contributing to the database:
     - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#311-tablesarticlescsv)
     - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#312-tablesisolatescsv)
     - [3.1.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#313-tablesisolate_mutationscsv)
+    - 3.1.4 [`tables/antibodies.csv`]()
   - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#32-create-new-tables)
     - [3.2.1 `tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#321-tablesrx_antibodiesref_name-mabcsv)
     - [3.2.2 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#322-tablesrx_potencyref_name-potcsv)
@@ -315,19 +316,19 @@ For the `Chen21` examples recorded below:
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant 9 mutations)
 
-### 3.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
+### 3.1.4 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
 
 | Column name         | Description | Format | Default Value |
 | ------------------- | ----------- | ------ | ------------- |
-| `ab_name`           |             |        |               |
-| `abbreviation_name` |             |        |               |
-| `availability`      |             |        |               |
-| `mature_month`      |             |        |               |
-| `institute`         |             |        |               |
-| `origin`            |             |        |               |
-| `priority`          |             |        |               |
-| `visibility`        |             |        |               |
-| `date_added`        | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
+| `ab_name`           | mAb main name            |        |               |
+| `abbreviation_name` |             |        | default `NULL`              |
+| `availability`      | phase of clinical trial or approve by which countries            |        | default `NULL`              |
+| `mature_month`      |             |        | default `NULL`              |
+| `institute`         |             |        | default `NULL`              |
+| `origin`            |             |        | default `NULL`              |
+| `priority`          |             |        | default `NULL`              |
+| `visibility`        |             |        | default `FALSE`              |
+| `date_added`        | the date when this entry has been submitted to the database | `YYYY-MM-DD` |               |
 
 Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
 
