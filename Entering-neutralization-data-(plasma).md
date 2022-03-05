@@ -415,6 +415,9 @@ In the case that data for _aggregates of points_ is collected (i.e a mean or med
 
 ### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
 
+The potency CSV file is required for level I to III data. It should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency). The naming convention is `<refid>-pot.csv` (e.g. `bloom21-pot.csv`), all lowercase. Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
+
+
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
 | **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
@@ -422,12 +425,12 @@ In the case that data for _aggregates of points_ is collected (i.e a mean or med
 | **`iso_name`**            | the isolate that is tested against the plasma of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
 | **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
-| **`potency_type`**        | NT50, NT80, NT90, etc   |        |               |
+| **`potency_type`**        | NT50, NT80, NT90, A full list of the enum can be found from the [schema](https://github.com/hivdb/covid-drdb/blob/master/schema.dbml).   |        |               |
 | `potency`             | neutralization titer            |        |               |
 | `cumulative_count`    | Number of data points share the same potency result. If this is an individual point, then `1`, otherwise it's the group size |        |               |
 | `potency_upper_limit` | Upper limit of neutralization assay test | `integer` |               |
-| `potency_lower_limit` | Lower limit of neutralization test threshold            | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
-| `potency_unit`        |  |               | `NULL`
+| `potency_lower_limit` | Lower limit of neutralization assay test | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
+| `potency_unit`        | The unit of the potency value |               | `NULL`
 | `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
 
 Example: [`tables/rx_potency/haveri21b-pot.csv`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency/haveri21b-pot.csv)
@@ -478,12 +481,16 @@ You may round each potency value to integer.
 
 ### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
 
+The isolate pairing CSV file is required for level I to III data. It should be created under folder [`tables/ref_isolate_pairs`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/ref_isolate_pairs). The naming convention is `<refid>-pair.csv` (e.g. `bloom21-pair.csv`), all lowercase. Template CSV [`templates/ref_isolate_pairs.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/ref_isolate_pairs.csv) can be copy & paste to the destination and further edited:
+
 This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
+
+In general, an `rx_potency` item should either refer to a control isolate or an experimental isolate listed in this table.
 
 
 | Column name        | Description | Format | Default Value |
 | ------------------ | ----------- | ------ | ------------- |
-| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
+| **`ref_name`**         | The RefID of the study | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
 | **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
