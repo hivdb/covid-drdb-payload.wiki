@@ -3,16 +3,17 @@
 Some research publications contain neutralization potency data against monoclonal antibodies (mAb). The most important data is about the mAbs in clinical trials or Emergency Use Authorization (EUA).
 
 The process for contributing to the database:
-1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-1-reading-and-annotating-for-specific-information)
-2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-2-extracting-neutralization-data)
-  - [2.1 A note on embedded figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#21-a-note-on-embedded-figures)
-  - [2.2 Dose-responsive curve](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#22-dose-responsive-curve)
-3. [Formatting data and entering into database](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-3-formatting-data-and-entering-into-database)
-  - [3.1 Update existing tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#31-update-existing-tables)
-    - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#311-tablesarticlescsv)
-    - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#312-tablesisolatescsv)
-    - [3.1.3 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#313-tablesisolate_mutationscsv)
-    - [3.1.4 `tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#314-tablesantibodiescsv)
+1. [Reading and annotating for specific information](#step-1-reading-and-annotating-for-specific-information)
+2. [Extracting neutralization data](#step-2-extracting-mab-data)
+  - [2.1 A note on embedded figures](#21-a-note-on-embedded-figures)
+  - [2.2 Dose-responsive curve](#22-dose-responsive-curve)
+3. [Formatting data and entering into database](#step-3-formatting-data-and-entering-into-database)
+  - [3.1 Update existing tables](#31-update-existing-tables)
+    - [3.1.1 `tables/articles.csv`](#311-tablesarticlescsv)
+    - [3.1.2 `tables/isolates.csv`](#312-tablesisolatescsv)
+    - [3.1.3 `tables/isolate_mutations.csv`](#313-tablesvariantscsv)
+    - [3.1.4 `tables/isolate_mutations.csv`](#314-tablesisolate_mutationscsv)
+    - [3.1.5 `tables/antibodies.csv`](#315-tablesantibodiescsv)
   - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#32-create-new-tables)
     - [3.2.1 `tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#321-tablesrx_antibodiesref_name-mabcsv)
     - [3.2.2 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#322-tablesrx_potencyref_name-potcsv)
@@ -354,7 +355,7 @@ For the `Chen21` examples recorded below:
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant 9 mutations)
 
-### 3.1.4 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
+### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
 
 | Column name         | Description | Format | Default Value |
 | ------------------- | ----------- | ------ | ------------- |
@@ -559,4 +560,7 @@ In this example, the control isolate is `S:614G` (_B.1_ variant), and is the com
 - `S:614G+681H` (_Unspecified_ variant),
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant),
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
+
 # Step 4: Submitting data #
+
+Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
