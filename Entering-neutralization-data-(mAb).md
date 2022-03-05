@@ -499,7 +499,7 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 | --------------------  | ----------- | ------ | ------------- |
 | **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
 | **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | Please use underscore to seperate words |               |
-| **`iso_name`**            | the isolate that is tested against the plasma of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+| **`iso_name`**            | the isolate that is tested against the mAb of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
 | **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
 | **`potency_type`**        | NT50, NT80, NT90, etc   |        |               |
@@ -507,7 +507,7 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 | `cumulative_count`    | Number of data points share the same potency result. If this is an individual point, then `1`, otherwise it's the group size |        |               |
 | `potency_upper_limit` | Upper limit of neutralization assay test | `integer` |               |
 | `potency_lower_limit` | Lower limit of neutralization test threshold            | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
-| `potency_unit`        |  |               | `NULL`
+| `potency_unit`        | most of time it's `ng/ml` |               | 
 | `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |       
 
 The following tables are created for each paper. 
