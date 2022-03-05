@@ -47,6 +47,8 @@ In the publication, you can find the information in the `Abstract` section, `Met
 
 # Step 2: Extracting neutralization data #
 
+## 2.1 Common data sources
+
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
 1. table with plasma id and variant/mutation names
@@ -56,6 +58,17 @@ Neutralization potency data are represented in different ways among papers. Here
 5. neutralization titer figure with only average value(geomean, mean, etc), in this case, we call it `aggregate data`
 6. neutralization titer value from text
 7. neutralization titer fold change value
+
+## 2.2.1 Source files
+
+Some journals such as _Nature_ also publish the source data of each figure. Authors sometimes also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
+
+## 2.2.2 Figures
+Most of the papers provide figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
+
+## 2.2.3 Summary tables
+Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
+
 
 The key information is:
 
@@ -84,17 +97,6 @@ The "pairing" means if there are "lines" connected to the results of the control
 The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred over level III.
 
 Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
-
-## 2.2 Common data sources
-## 2.2.1 Source files
-
-Certain journal such as _Nature_ also publish the source data of each figure. Authors sometime also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
-
-## 2.2.2 Figures
-Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
-
-## 2.2.3 Summary tables
-Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
 
 ## 2.2 A note on embedded figures ##
 The format in which each figure is rendered will be a rasterized image or a vectorized image.
