@@ -59,18 +59,18 @@ Neutralization potency data are represented in different ways among papers. Here
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
-## 2.2.1 Source files
+## 2.1.1 Source data files
 
 Some journals such as _Nature_ also publish the source data of each figure. Authors sometimes also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
 
-## 2.2.2 Figures
+## 2.1.2 Figures
 Most of the papers provide figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
 
-## 2.2.3 Summary tables
+## 2.1.3 Summary tables
 Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
 
 
-The key information is:
+The key information you should pay attention to is:
 
 - `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
 - subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
@@ -82,7 +82,7 @@ Some papers may repeatedly report the same data using different representations.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
-## 2.2 Granularity
+## 2.1.4 Granularity
 In general, there are four levels of granularity for potency data. To summarize them:
 
 | Aggregation  \  Pairing  | Yes | No |
@@ -111,7 +111,7 @@ Most commonly, publications use lines to `link/pair` points if the data are from
 
 Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently, we don't store it.
 
-## 2.3 Dose-response curve ##
+## 2.4 Dose-response curve ##
 In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
