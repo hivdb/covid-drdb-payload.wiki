@@ -57,6 +57,18 @@ Neutralization potency data are represented in different ways among papers. Here
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
+The key information is:
+
+- `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
+- subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
+   - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
+- assay (virus isolate or pseudovirus)
+- the lower test threshold and upper test threshold
+
+Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
+
+Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
+
 ## 2.2 Granularity
 In general, there are four levels of granularity for potency data. To summarize them:
 
@@ -72,20 +84,6 @@ The "pairing" means if there are "lines" connected to the results of the control
 The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred over level III.
 
 Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
-
-The key information is:
-
-- `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
-- subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
-   - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
-- assay (virus isolate or pseudovirus)
-- the lower test threshold and upper test threshold
-
-If the paper reported plasma neutralization titer, it should be stored in the `rx_potency` table, the fold change will be calculated by program. If the paper only provided fold change compared with control, it should be stored in `rx_fold` table.
-
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
-
-Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
 ## 2.2 Common data sources
 ## 2.2.1 Source files
