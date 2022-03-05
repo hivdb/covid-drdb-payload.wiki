@@ -230,6 +230,20 @@ For the `Haveri21b` examples detailed below, this paper added the following  `is
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
+### 3.1.4 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv) ###
+
+Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
+
+If you are adding a new isolate(s) to the `isolates.csv` table, then you also need to add the mutation list into the `isolate_mutations.csv` table.
+
+To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) and appending one row per each mutation with following columns:
+
+| Column               | Description                                                           | Required |
+|----------------------|-----------------------------------------------------------------------|----------|
+| `var_name`           | Variant name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules))                                                                       | Yes      |
+| `as_wildtype`        | `TRUE` if this variant should be treated as a wild type; else `FALSE` | Yes      |
+| `consensus_availability` | Auto-generated column, always put `FALSE` when adding new items   | Yes      |
+
 ### 3.1.3 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
 
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
