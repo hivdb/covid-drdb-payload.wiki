@@ -534,4 +534,4 @@ In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), 
 
 # Step 4: Submitting data #
 
-Please see how to submit the data [here](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(main))
+Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
