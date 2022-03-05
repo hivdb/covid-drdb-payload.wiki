@@ -87,21 +87,32 @@ Some papers may repeatedly report the same data using different representations.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
-## 2.1 A note on embedded figures ##
+## 2.2 Common data sources
+## 2.2.1 Source files
+
+Certain journal such as _Nature_ also publish the source data of each figure. Authors sometime also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
+
+## 2.2.2 Figures
+Most paper provides figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
+
+## 2.2.3 Summary tables
+Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
+
+## 2.2 A note on embedded figures ##
 The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
 In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-## 2.2 neutralization titer figure with paired points ###
+## 2.3 neutralization titer figure with paired points ###
 
 Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
 Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently, we don't store it.
 
 ## 2.3 Dose-response curve ##
-In dose-reponse curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
+In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
 # Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
