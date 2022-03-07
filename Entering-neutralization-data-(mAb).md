@@ -11,7 +11,7 @@ The process for contributing to the database:
   - [3.1 Update existing tables](#31-update-existing-tables)
     - [3.1.1 `tables/articles.csv`](#311-tablesarticlescsv)
     - [3.1.2 `tables/isolates.csv`](#312-tablesisolatescsv)
-    - [3.1.3 `tables/isolate_mutations.csv`](#313-tablesvariantscsv)
+    - [3.1.3 `tables/variants.csv`](#313-tablesvariantscsv)
     - [3.1.4 `tables/isolate_mutations.csv`](#314-tablesisolate_mutationscsv)
     - [3.1.5 `tables/antibodies.csv`](#315-tablesantibodiescsv)
   - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#32-create-new-tables)
