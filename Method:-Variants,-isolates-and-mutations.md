@@ -124,6 +124,8 @@ Noted nsp3 is `PLpro`, nsp5 is `_3CLpro` (an underscore is added before the "3" 
 
 ### SARS-CoV-2 genome / gene position conversion table
 
+**Apr 5, 2022 Update: ** The recent update in [hivdb/covid-drdb@854f1d6](https://github.com/hivdb/covid-drdb/commit/854f1d6fa20618ec3604117fda8a9e21e2fc80cb) supported automatic conversion of gene and position in isolate_mutations CSVs by `autofill` command.
+
 The reference is Wuhan-Hu-1. Pay extra attention to unmatched synonym/refAA. Check NA position if necessary. [Open an issue](https://github.com/hivdb/covid-drdb-payload/issues/new) if you have questions or experienced difficulties.
 
 | Genome NA position | Synonyms               | Alt AA position  | Acceptable gene    | AA position    |
