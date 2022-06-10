@@ -103,14 +103,14 @@ The level I (no aggregation paired data) granularity provides the most detailed 
 
 Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
 
-### 2.2 A note on embedded figures ##
+### 2.2 A note on embedded figures
 The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
 In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-### 2.3 neutralization titer figure with paired points ###
+### 2.3 neutralization titer figure with paired points
 
 Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
@@ -119,7 +119,7 @@ Some publications may overlay the paired points data with a [box-plot](https://e
 ### 2.4 Dose-response curve
 In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
-## Step 3: Formatting data and entering into database #
+## Step 3: Formatting data and entering into database
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
@@ -128,7 +128,7 @@ The primary key or joint primary keys of a table are highlighted in a bold font 
 
 ### 3.1 Update existing tables
 
-#### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+#### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
 A unique reference ID (RefID) is assigned to each study. A full list of assigned RefID and the study identifiers can be found [here][References.docx]. **To add a new study, you can use a temporary RefID following this format**:
 
@@ -175,7 +175,7 @@ Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/art
 
 Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second paper collected in 2021.
 
-### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+#### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
 Each neutralization result should be linked to an **isolate**. Each **isolate** should include one or more **mutations**. Each **isolate** can be assigned to a **variant**. Another Wiki page has described the naming convention: [Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations). To add the isolates and mutations to our database, you should first find out what the mutations are:
 
@@ -236,7 +236,7 @@ For the `Haveri21b` examples detailed below, this paper added the following  `is
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
-### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv) ###
+#### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
 
@@ -250,7 +250,7 @@ To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`]
 | `as_wildtype`        | `TRUE` if this variant should be treated as a wild type; else `FALSE` | Yes      |
 | `consensus_availability` | Auto-generated column, always put `FALSE` when adding new items   | Yes      |
 
-### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+#### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
 
@@ -317,7 +317,7 @@ For the `Haveri21b` examples recorded below:
 - `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant, 18 mutations)
 - `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant, 59 mutations)
 
-## 3.2 Create new tables ##
+### 3.2 Create new tables
 The following tables are created for each paper.
 
 - the `subject_name` represents an individual or a group of people share the same infection or immunization history (e.g `CP_WT`, `CP_alpha`, etc.).
@@ -325,7 +325,7 @@ The following tables are created for each paper.
 - if the `subject_name` represents a group of people, then the `rx_name` should have suffix like `_1`, `_2` to distinguish plasmas from different people in the same group. (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.).
 - if it's not possible to distinguish a group of people, then all plasma can share same `rx_name`. In this condition, the `rx_name` can be the same as `subject_name`.
 
-### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv ###
+#### 3.2.1 [`tables/subject_history/`](/hivdb/covid-drdb-payload/blob/master/tables/subject_history){ref_name}-pth.csv
 
 | Column name      | Description | Format | Default Value |
 | ---------------- | ----------- | ------ | ------------- |
@@ -376,7 +376,7 @@ For `event`s that represent the extraction of plasma (always represented with va
 What if the paper didn't mention any date or month? For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was on Jan 1st, 2021. The second shot was 1 month later, the third shot was about 6 months after the second shot. For convalescent plasma, if the patient was infected by the original variant or B.1 variant, the estimated date could be before Sep 30th, 2020. For the Alpha variant and Beta variant, it's about Jan 2021. For the Delta variant, it's about July 2021. For the Omicron variant, it's about Jan 2022. The goal is to record the date as accurately as possible if we can find any information from the paper like days between two shots, days after infection, month of vaccination, etc. 
 
 
-### 3.2.2 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv ###
+#### 3.2.2 [`tables/rx_plasma/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_plasma){ref_name}-plasma.csv
 
 Whereas the [`subject_history`](/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#34-tablessubject_historyref_name-pthcsv) table lists the infection and immunization history for groups of patients (abstracted by `subject_name`), the `rx_plasma` table relates the test plasma samples to the subject meta-info.
 
@@ -444,7 +444,7 @@ Notice also that the `WT_BNT` `subject_name` also corresponds to a set of 63 poi
 
 In the case that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
 
-### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
+#### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
 
 The potency CSV file is required for level I to III data. It should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency). The naming convention is `<refid>-pot.csv` (e.g. `bloom21-pot.csv`), all lowercase. Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
 
@@ -510,7 +510,7 @@ Note that the first rows (represented by `Table 1` under the `section` column) r
 
 You may round each potency value to integer.
 
-### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+#### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
 
 The isolate pairing CSV file is required for level I to III data. It should be created under folder [`tables/ref_isolate_pairs`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/ref_isolate_pairs). The naming convention is `<refid>-pair.csv` (e.g. `bloom21-pair.csv`), all lowercase. Template CSV [`templates/ref_isolate_pairs.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/ref_isolate_pairs.csv) can be copy & paste to the destination and further edited:
 
@@ -538,6 +538,6 @@ Example: [`tables/ref_isolate_pairs/haveri21b-pair.csv`](/hivdb/covid-drdb-paylo
 
 In this example, the control isolate is `hCoV-19/Finland/1/2020` (_B_ variant), and is the comparison against `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant), `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant), `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant), and `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant).
 
-# Step 4: Submitting data #
+## Step 4: Submit data
 
 Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
