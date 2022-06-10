@@ -1,6 +1,4 @@
-# Intro #
-
-# Intro #
+## Intro
 
 We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
 
@@ -31,7 +29,7 @@ Please see below the guidelines about how to contribute to the database.
 If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
 
 
-# Step 1: Reading and annotating for specific information #
+## Step 1: Reading and annotating for specific information
 The following section describes the information you should look for when reading a paper.
 
 - basic information of the paper
@@ -52,9 +50,9 @@ The following section describes the information you should look for when reading
 
 In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
-# Step 2: Extracting neutralization data #
+## Step 2: Extracting neutralization data
 
-## 2.1 Common data sources
+### 2.1 Common data sources
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
@@ -66,14 +64,14 @@ Neutralization potency data are represented in different ways among papers. Here
 6. neutralization titer value from text
 7. neutralization titer fold change value
 
-## 2.1.1 Source data files
+#### 2.1.1 Source data files
 
 Some journals such as _Nature_ also publish the source data of each figure. Authors sometimes also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
 
-## 2.1.2 Figures
+#### 2.1.2 Figures
 Most of the papers provide figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
 
-## 2.1.3 Summary tables
+#### 2.1.3 Summary tables
 Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
 
 
@@ -89,7 +87,7 @@ Some papers may repeatedly report the same data using different representations.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
-## 2.1.4 Granularity
+#### 2.1.4 Granularity
 In general, there are four levels of granularity for potency data. To summarize them:
 
 | Aggregation  \  Pairing  | Yes | No |
@@ -105,31 +103,32 @@ The level I (no aggregation paired data) granularity provides the most detailed 
 
 Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
 
-## 2.2 A note on embedded figures ##
+### 2.2 A note on embedded figures ##
 The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
 In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-## 2.3 neutralization titer figure with paired points ###
+### 2.3 neutralization titer figure with paired points ###
 
 Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
 
 Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently, we don't store it.
 
-## 2.4 Dose-response curve ##
+### 2.4 Dose-response curve
 In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
-# Step 3: Formatting data and entering into database #
+## Step 3: Formatting data and entering into database #
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
 
 The primary key or joint primary keys of a table are highlighted in a bold font face.
 
-## 3.1 Update existing tables ##
-### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+### 3.1 Update existing tables
+
+#### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
 
 A unique reference ID (RefID) is assigned to each study. A full list of assigned RefID and the study identifiers can be found [here][References.docx]. **To add a new study, you can use a temporary RefID following this format**:
 
