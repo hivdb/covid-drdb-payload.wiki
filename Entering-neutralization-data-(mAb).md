@@ -1,8 +1,10 @@
 # Intro #
 
-Some research publications contain neutralization potency data against monoclonal antibodies (mAb). The most important data is about the mAbs in clinical trials or Emergency Use Authorization (EUA).
+We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
 
-The process for contributing to the database:
+For mAbs, the most important drugs are the mAbs in clinical trials or Emergency Use Authorization (EUA). 
+
+Please see below the guidelines about how to contribute to the database.
 1. [Reading and annotating for specific information](#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](#step-2-extracting-mab-data)
   - [2.1 A note on embedded figures](#21-a-note-on-embedded-figures)
