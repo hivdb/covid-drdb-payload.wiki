@@ -1,8 +1,13 @@
 # Intro #
 
-Some research publications contain neutralization titer data on **plasma or serum**. The plasma samples can be extracted after COVID-19 infection or after several doses of immunization. Key information and metadata related to plasma neutralization titer are required by the database and would be used for future analysis. The subject history for example contains the infection variant, the vaccine being used, the dosage, disease severity, the date, etc. The test variant or site-directed mutation information contains the mutation list, the variant Pango name or WHO name, etc. The potency information contains virus assay type (pseudovirus or virus isolate), lower test threshold, etc.
+# Intro #
 
-The process for contributing to the database:
+We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
+
+For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or after immunization with any kind of vaccine. The neutralization titers are the most important data. Other metadata are also required because they would affect the titer of plasma neutralization. The subject history for example contains **infection variant**, **vaccine**, **dosage**, **disease severity**, **age**, **infection or immunization date**, etc.
+
+Please see below the guidelines about how to contribute to the database.
+
 1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
   - [2.1 Common data sources](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-common-data-sources)
