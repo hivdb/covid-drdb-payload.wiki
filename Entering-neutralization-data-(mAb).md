@@ -14,11 +14,11 @@ The process for contributing to the database:
     - [3.1.3 `tables/variants.csv`](#313-tablesvariantscsv)
     - [3.1.4 `tables/isolate_mutations.csv`](#314-tablesisolate_mutationscsv)
     - [3.1.5 `tables/antibodies.csv`](#315-tablesantibodiescsv)
-  - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#32-create-new-tables)
-    - [3.2.1 `tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#321-tablesrx_antibodiesref_name-mabcsv)
-    - [3.2.2 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#322-tablesrx_potencyref_name-potcsv)
-    - [3.2.3 `tables/ref_isolate_pairs/` ](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#323-tablesref_isolate_pairsref_name-paircsv)
-4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb)#step-4-submitting-data)
+  - [3.2 Create specific tables for the publication](#32-create-specific-tables-for-the-publication)
+    - [3.2.1 `tables/rx_antibodies/`](#321-tablesrx_antibodiesref_name-mabcsv)
+    - [3.2.2 `tables/rx_potency/`](#322-tablesrx_potencyref_name-potcsv)
+    - [3.2.3 `tables/ref_isolate_pairs/` ](#323-tablesref_isolate_pairsref_name-paircsv)
+4. [Submitting data](#step-4-submitting-data)
 
 
 If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
@@ -448,7 +448,7 @@ Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/bl
 
 ```
 
-## 3.2 Create new tables ##
+## 3.2 Create specific tables for the publication ##
 
 ### 3.2.1 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
 
