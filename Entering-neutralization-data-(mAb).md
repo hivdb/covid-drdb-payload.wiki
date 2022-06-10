@@ -1,10 +1,11 @@
-# Intro #
+## Intro
 
 We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
 
 For mAbs, the most important drugs are the mAbs in clinical trials or Emergency Use Authorization (EUA). 
 
 Please see below the guidelines about how to contribute to the database.
+
 1. [Reading and annotating for specific information](#step-1-reading-and-annotating-for-specific-information)
 2. [Extracting neutralization data](#step-2-extracting-mab-data)
   - [2.1 A note on embedded figures](#21-a-note-on-embedded-figures)
@@ -26,7 +27,7 @@ Please see below the guidelines about how to contribute to the database.
 If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
 
 
-# Step 1: Reading and annotating for specific information #
+## Step 1: Reading and annotating for specific information
 The following section describes the information you should look for when reading a paper.
 
 - basic information of the paper
@@ -42,7 +43,7 @@ The following section describes the information you should look for when reading
 
 In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
-# Step 2: Extracting mAb data #
+## Step 2: Extracting mAb data
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
@@ -64,25 +65,26 @@ Some papers may repeatedly report the same data using different representations.
 
 Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
 
-## 2.1 A note on embedded figures ##
+### 2.1 A note on embedded figures
 The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
 In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
 
 In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
 
-## 2.2 Dose-responsive curve ##
+### 2.2 Dose-responsive curve
 In dose-responsive curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
-# Step 3: Formatting data and entering into database #
+## Step 3: Formatting data and entering into database
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you with the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
 
 The primary key or joint primary keys of a table are highlighted in a bold font face.
 
-## 3.1 Update existing tables ##
-### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv) ###
+### 3.1 Update existing tables 
+
+#### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
 A unique reference ID (RefID) is assigned to each study. A full list of assigned RefID and the study identifiers can be found [here][References.docx]. **To add a new study, you can use a temporary RefID following this format**:
 
@@ -129,7 +131,7 @@ Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/art
 
 Entry for `Chen21` added to end of `articles.csv` on 2022-02-19, and its entry has last been updated on 2021-06-27
 
-### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) ###
+#### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
 Each neutralization result should be linked to an **isolate**. Each **isolate** should include one or more **mutations**. Each **isolate** can be assigned to a **variant**. Another Wiki page has described the naming convention: [Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations). To add the isolates and mutations to our database, you should first find out what the mutations are:
 
@@ -216,7 +218,7 @@ For the `Chen21` examples detailed below, this paper added the following  `iso_n
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant)
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant)
 
-### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv) ###
+#### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
 If you added a new variant that doesn't exist in [`tables/variants.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/variants.csv), editing `tables/variants.csv` and appending a new row with following columns:
 
@@ -227,7 +229,7 @@ If you added a new variant that doesn't exist in [`tables/variants.csv`](https:/
 | `consensus_availability` | Auto-generated column, always put `FALSE` when adding new items   | Yes      |
 
 
-### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) ###
+#### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 
 Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
 
@@ -357,7 +359,7 @@ For the `Chen21` examples recorded below:
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant 9 mutations)
 
-### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) ###
+#### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
 
 | Column name         | Description | Format | Default Value |
 | ------------------- | ----------- | ------ | ------------- |
@@ -450,9 +452,9 @@ Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/bl
 
 ```
 
-## 3.2 Create specific tables for the publication ##
+### 3.2 Create specific tables for the publication
 
-### 3.2.1 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv ###
+#### 3.2.1 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv
 
 For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies). The naming convention is `<refid>-mab.csv` (e.g. `bloom21-mab.csv`), all lowercase. Template CSV [`templates/rx_antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_antibodies.csv) can be copy & paste to the destination and further edited:
 
@@ -495,7 +497,7 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 | Chen21   | COV2-2489           | COV2-2489   |
 ```
 
-### 3.2.2 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv ###
+#### 3.2.2 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
 
 | Column name           | Description | Format | Default Value |
 | --------------------  | ----------- | ------ | ------------- |
@@ -514,7 +516,7 @@ Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-
 
 The following tables are created for each paper. 
 
-### 3.2.3 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv ###
+#### 3.2.3 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
 
 This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
 
@@ -563,6 +565,6 @@ In this example, the control isolate is `S:614G` (_B.1_ variant), and is the com
 - `S:69del+70del+501Y+614G` (_Unspecified_ variant),
 - `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
 
-# Step 4: Submitting data #
+## Step 4: Submit data
 
 Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
