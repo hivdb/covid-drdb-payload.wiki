@@ -2,6 +2,16 @@
 
 We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
 
+**The pipeline of entering data**:
+
+1. Read the paper
+2. Extract key data points, and organize them in several Excel tables with correct table headers
+3. Format the table to fit the database, and update the corresponding meta data, run the CI tool to check data consistency
+4. Create pull request for approval
+5. Merge data to the main branch
+
+----
+
 For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or after immunization with any kind of vaccine. The neutralization titers are the most important data. Other metadata are also required because they would affect the titer of plasma neutralization. The subject history for example contains **infection variant**, **vaccine**, **dosage**, **disease severity**, **age**, **infection or immunization date**, etc.
 
 Please see below the guidelines about how to contribute to the database.
