@@ -21,26 +21,25 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
     - [3.2.4 `ref_isolate_pairs` ]()
 4. [Submit data]()
 
-
-If you have any issues or questions, please [create a new issue](https://github.com/hivdb/covid-drdb-payload/issues/new/choose).
-
-
 ## Read the paper and annotate key information
 
-Please pay attention to the information below:
+Please pay attention to the information below in `Abstract`, `Methods and materials`, `Result`, or supplementary content:
 
-- basic information of the paper
-    - first author's name
-    - [`doi`](https://en.wikipedia.org/wiki/Digital_object_identifier), for publications without DOI, please provide URL
-    - `year` of publication
-- names of mAbs
-    - mAbs which have many names we will use one as the main name, others as synonym names.
-- Neutralizing `potency`, the most important data is `50% neutralization concentration (IC50)`, we also record IC80, IC90 data if available.
-- `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
-    - please check the control and test `isolate` or `mutation`
-- neutralization assay: live virus or pseudovirus
+- Paper metadata
+  - first author's name
+  - [`DOI`](https://en.wikipedia.org/wiki/Digital_object_identifier), for publications without DOI, please provide the URL
+  - `year` of publication
+- mAb metadata
+  - name or synonyms
+  - PDB files, epitope
+  - clinical trial stages
+- Neutralizing potency
+  - the most important data is `50% neutralization concentration (IC50)`
+  - we also record IC80, IC90... etc if available
+- Neutralization assay
+  - Variants and mutations of SARS-CoV-2 used in the assay
+  - assay type, for example `live virus`, `pseudovirus` 
 
-In a publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
 ## Extract neutralization data
 
@@ -251,3 +250,8 @@ This table records which variants/mutations is the _control_, and which variants
 ## Step 4: Submit data
 
 Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
+
+
+***
+
+If you have any issues or questions, please [create a new issue](https://github.com/hivdb/covid-drdb-payload/issues/new/choose).
