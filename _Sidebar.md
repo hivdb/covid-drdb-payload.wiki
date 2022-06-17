@@ -4,7 +4,7 @@
 - [Enter neutralization data (plasma)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(plasma))
 - [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
 - [Enter selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
-- [Record Variants, isolates and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates-and-mutations)
+- [Record Variants, isolates, and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations)
 - [Name a new article, RefID](/hivdb/covid-drdb-payload/wiki/Name-a-new-article,-RefID)
 
 ## Data analysis
