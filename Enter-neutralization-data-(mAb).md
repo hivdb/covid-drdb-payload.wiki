@@ -104,10 +104,7 @@ About create a new RefID, please read [here](/hivdb/covid-drdb-payload/wiki/Name
 
 #### [`isolates`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
-The concept of `isolates` in the database is for variants and mutations. Each neutralization data should link to an **isolate**. Each **isolate name** represents a list of **mutations** and an **isolate** may belongs to a **variant**. 
-
-Please see [Record Variants, isolates, and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations) for more details.
-
+The concept of `isolates` in the database is for variants and mutations. Each neutralization data should link to an **isolate**. Each **isolate name** represents a list of **mutations** and an **isolate** may belongs to a **variant**. Please see [Record Variants, isolates, and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations) for more details.
 
 To add the isolates and mutations to our database, you should first find out what the mutations are:
 
