@@ -166,12 +166,46 @@ The `isolate_mutations` table stores a list of mutations for each `isolate` in t
 | total        |                                                                                                                                                                                                           | `NULL` |         |         |
 
 
+### [Neutralization potency tables]
 
-### 3.2 Create specific tables for the publication
+#### [`rx_potency`](/hivdb/covid-drdb-payload/tree/master/tables/rx_potency)
 
-#### 3.2.1 [`tables/rx_antibodies/`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies){ref_name}-mab.csv
+| Column name         | Description                                                                                                                       | Format | Default      | Comment |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------|--------------|---------|
+| ref_name            | RefID                                                                                                                             |        |              |         |
+| rx_name             | mAb name in the study, a combination of mAbs should be concatenated using the symbol "+"                                          |        |              |         |
+| iso_name            | iso_name of tested virus, the name should be in `isolates` table                                                                  |        |              |         |
+| section             | Figure, table, supplementary content or paragraph number from where the data are extracted                                        |        |              |         |
+| assay_name          | Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table |        |              |         |
+| potency_type        | IC50, IC80, etc                                                                                                                   |        |              |         |
+| potency             | Neutralization data                                                                                                               |        |              |         |
+| cumulative_count    | number of data points share the same value                                                                                        |        |              |         |
+| potency_upper_limit | ULOQ (upper limit of quantification)                                                                                              |        |              |         |
+| potency_lower_limit | LLOQ (lower limit of quantification)                                                                                              |        |              |         |
+| potency_unit        |                                                                                                                                   |        | `ng/ml`      |         |
+| date_added          |                                                                                                                                   |        | `YYYY-MM-DD` |         | 
 
-For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies). The naming convention is `<refid>-mab.csv` (e.g. `bloom21-mab.csv`), all lowercase. Template CSV [`templates/rx_antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_antibodies.csv) can be copy & paste to the destination and further edited:
+
+
+#### [`rx_fold`](/hivdb/covid-drdb-payload/tree/master/tables/rx_fold)
+
+| Column name      | Description                                                                                                                       | Format       | Default | Comment |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ref_name         | RefID                                                                                                                             |              |         |         |
+| rx_name          | mAb name in the study, a combination of mAbs should be concatenated using the symbol "+"                                          |              |         |         |
+| control_iso_name | iso_name of control virus, the name should be in `isolates` table                                                                 |              |         |         |
+| iso_name         | iso_name of test virus, the name should be in `isolates` table                                                                    |              |         |         |
+| section          | Figure, table, supplementary content or paragraph number from where the data are extracted                                        |              |         |         |
+| assay_name       | Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table |              |         |         |
+| potency_type     | IC50, IC80, etc                                                                                                                   |              |         |         |
+| fold_cmp         | IF control IC50 > ULOQ then use ">", else use "="                                                                                 |              |         |         |
+| fold             | Fold change (test IC50 / control IC50)                                                                                            |              |         |         |
+| resistance_level |                                                                                                                                   | `NULL`       |         |         |
+| ineffective      |                                                                                                                                   | `NULL`       |         |         |
+| cumulative_count | number of data points share the same value                                                                                        |              |         |         |
+| date_added       |                                                                                                                                   | `YYYY-MM-DD` |         |         |
+
+#### [`rx_fold`](/hivdb/covid-drdb-payload/tree/master/tables/rx_fold)
 
 | Column               | Description                      | Required      |
 |----------------------|----------------------------------|---------------|
@@ -180,27 +214,6 @@ For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](htt
 | `ab_name`            | Name of the mAb. All valid mAbs can be found out from [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv). **Synonyms should be convert to prime name** following the [`tables/antibody_synonyms.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv) table. Can be multiple rows for a combination of mAbs. | Yes |
 
 If the antibody doesn't exist in [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv), you can add it. Avoid using Excel to open the `antibodies.csv` file, it may distort some antibody names such as `2-17`.
-
-
-
-#### 3.2.2 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
-
-| Column name           | Description | Format | Default Value |
-| --------------------  | ----------- | ------ | ------------- |
-| **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | Please use underscore to seperate words |               |
-| **`iso_name`**            | the isolate that is tested against the mAb of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
-| **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
-| **`potency_type`**        | NT50, NT80, NT90, etc   |        |               |
-| `potency`             | neutralization titer            |        |               |
-| `cumulative_count`    | Number of data points share the same potency result. If this is an individual point, then `1`, otherwise it's the group size |        |               |
-| `potency_upper_limit` | Upper limit of neutralization assay test | `integer` |               |
-| `potency_lower_limit` | Lower limit of neutralization test threshold            | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
-| `potency_unit`        | most of time it's `ng/ml` |               | 
-| `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |       
-
-The following tables are created for each paper. 
 
 #### 3.2.3 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
 
