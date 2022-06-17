@@ -102,6 +102,22 @@ About create a new RefID, please read [here](/hivdb/covid-drdb-payload/wiki/Name
 | date_added   |             | `YYYY-MM-DD`                  |         |                                               |
 | date_updated |             | `YYYY-MM-DD`                  | NULL    |                                               |
 
+
+#### [`antibodies.csv`](/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
+
+| Column name       | Description                                                                                                                                               | Format       | Default | Comment |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ab_name           | mAb main name                                                                                                                                             |              |         |         |
+| abbreviation_name |                                                                                                                                                           |              | `NULL`  |         |
+| availability      | Please see  [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority) |              | `NULL`  |         |
+| mature_month      |                                                                                                                                                           |              | `NULL`  |         |
+| institute         |                                                                                                                                                           |              | `NULL`  |         |
+| origin            |                                                                                                                                                           |              | `NULL`  |         |
+| priority          | Please see [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)  |              | 5000    |         |
+| visibility        |                                                                                                                                                           |              | `NULL`  |         |
+| date_added        | the date the antibody is entered                                                                                                                          | `YYYY-MM-DD` |         |         |
+
+
 #### [`isolates`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
 The [`isolates.d`](/hivdb/covid-drdb-payload/tree/master/tables/isolates.d) is for organizing isolates by studies. All files in this folder will be merged in to [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) file.
@@ -148,21 +164,6 @@ The `isolate_mutations` table stores a list of mutations for each `isolate` in t
 | amino_acid   | Single letter amino acid. Mixtures with two AAs should be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, `stop` for stop codon.           |        |         |         |
 | count        |                                                                                                                                                                                                           | `NULL` |         |         |
 | total        |                                                                                                                                                                                                           | `NULL` |         |         |
-
-
-#### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
-
-| Column name         | Description | Format | Default Value |
-| ------------------- | ----------- | ------ | ------------- |
-| `ab_name`           | mAb main name            |        |               |
-| `abbreviation_name` |             |        | default `NULL`              |
-| `availability`      | Please see [Steps for updating an mAb's availability and priority](https://github.com/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)     |        | default `NULL`              |
-| `mature_month`      |             |        | default `NULL`              |
-| `institute`         |             |        | default `NULL`              |
-| `origin`            |             |        | default `NULL`              |
-| `priority`          | Please see [Steps for updating an mAb's availability and priority](https://github.com/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)    |        | default `NULL`              |
-| `visibility`        |             |        | default `FALSE`              |
-| `date_added`        | the date when this entry has been submitted to the database | `YYYY-MM-DD` |               |
 
 
 
