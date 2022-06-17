@@ -13,8 +13,8 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
     - [3.1.1 `articles`]()
     - [3.1.2 `antibodies`]()
     - [3.1.3 `isolates`]()
-    - [3.1.4 `variants`]()
-    - [3.1.5 `isolate_mutations`]()
+    - [3.1.4 `isolate_mutations`]()
+    - [3.1.5 `variants`]()
   - [3.2 Neutralization potency tables]()
     - [3.2.1 `rx_potency`]()
     - [3.2.2 `rx_fold`]()
@@ -92,55 +92,40 @@ In this section, we describe each table and its columns. The primary key or join
 
 About create a new RefID, please read [here](/hivdb/covid-drdb-payload/wiki/Name-a-new-article,-RefID)
 
-| Column name    | Description | Format                        | Default | Comment                                       |
-|----------------|-------------|-------------------------------|---------|-----------------------------------------------|
-| **`ref_name`** | RefID       |                               |         |                                               |
-| `doi`          | DOI         |                               |         |                                               |
-| `url`          |             |                               |         | Provide URL if the reference doesn't have DOI |
-| `first_author` |             | `Surname, Initials (no dots)` | NULL    |                                               |
-| `year`         |             | `YYYY`                        |         |                                               |
-| `date_added`   |             | `YYYY-MM-DD`                  |         |                                               |
-| `date_updated` |             | `YYYY-MM-DD`                  | NULL    |                                               |
+| Column name  | Description | Format                        | Default | Comment                                       |
+|--------------|-------------|-------------------------------|---------|-----------------------------------------------|
+| **ref_name** | RefID       |                               |         |                                               |
+| doi          | DOI         |                               |         |                                               |
+| url          |             |                               |         | Provide URL if the reference doesn't have DOI |
+| first_author |             | `Surname, Initials (no dots)` | NULL    |                                               |
+| year         |             | `YYYY`                        |         |                                               |
+| date_added   |             | `YYYY-MM-DD`                  |         |                                               |
+| date_updated |             | `YYYY-MM-DD`                  | NULL    |                                               |
 
 #### [`isolates`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
-The concept of `isolates` in the database is for variants and mutations. Each neutralization data should link to an **isolate**. Each **isolate name** represents a list of **mutations** and an **isolate** may belongs to a **variant**. Please see [Record Variants, isolates, and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations) for more details.
+The [`isolates.d`](/hivdb/covid-drdb-payload/tree/master/tables/isolates.d) is for organizing isolates by studies. All files in this folder will be merged in to [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) file.
 
-To add the isolates and mutations to our database, you should first find out what the mutations are:
+The concept of `isolates` in the database is for recording variants and mutations. Each neutralization data should link to an **isolate**. Each **isolate name** represents a list of **mutations** and an **isolate** may belongs to a **variant**. Please see [Record Variants, isolates, and mutations](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations) for more details.
 
-- Source 1: **GISAID/GenBank**. Many neutralization papers provide GISAID/GenBank accession/name for the viruses used in their studies. You can find out the full length sequences and use our program to extract mutation lists: https://covdb.stanford.edu/sierra/sars2/by-sequences/.
-- Source 2: **Author**. Some papers provide the full list of mutations for the viruses. This is our alternative source of the mutation lists if the GISAID/GenBank accessions are not available from the paper. [You may need to convert the gene and position to the DRDB acceptable gene and position](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table).
-- Source 3: **Consensus**. Some reports only mention the name of the variants or PANGO lineages. We had to use the consensus mutations from Outbreak.info. You may reuse the isolates named "XXX full genome" or "XXX Spike" if they have been created.
+Please find the `isolate` and `mutations` from the paper in the orders below:
 
-If mutations can be found from multiple sources of the above, the smaller source number is preferred (GISAID/GenBank > Author > Consensus).
+1. **GISAID/GenBank**. Please find the sequence by GISAID ID or GISAID name, then download the FASTA file, and upload it into [SARS-CoV-2 Sequence Analysis program](https://covdb.stanford.edu/sierra/sars2/by-sequences/). You can download the mutation list by selecting `Spreadsheets (CSV) > Mutation list`, you can find the PANGOLIN name by clicking the button "Analyze".
+2. **Mutation list in paper**. Some papers provide the full list of mutations for the viruses. This is our alternative source of the mutation lists if the GISAID/GenBank accessions are not available from the paper. [You need to convert the genes and positions to the database format](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations).
+3. **Consensus**. If the paper only reports the name of the variants or PANGOLIN names. Please find the corresponding isolate in `isolates` table and use "[PANGOLIN NAME] full genome" for authentic virus assay or "[PANGOLIN NAME] Spike" for pseudovirus assay.
 
-Both the [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency) and the [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs) tables have the `iso_name` column, which is used to specify the variants/mutations of SARS-CoV-2 tested in the paper.
-
-If the variants/mutations are not available in the `isolates.csv` table, you should add it along with its mutation list in the `isolate_mutations.csv` table.
-
-| Column name     | Description | Format | Default Value |
-| --------------- | ----------- | ------ | ------------- |
-| **`iso_name`**      | Isolate name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules-1)) |        | |
-| `var_name`      | Variant name |        | `NULL` |
-| `site_directed` | `TRUE` for virus with single mutation created from lab, else `FALSE` |        | |
-| `gisaid_id`     | GISAID ID **without** the prefix `EPI_ISL_` | | `NULL` |
-| `genbank_accn`  | Genbank accession number |        | `NULL` |
-| `expandable`    | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses            |        | `TRUE` |
+| Column name  | Description                                 | Format | Default | Comment                                                            |
+|--------------|---------------------------------------------|--------|---------|--------------------------------------------------------------------|
+| **iso_name** |                                             |        |         |                                                                    |
+| var_name     |                                             |        | `NULL`  | Please see `variants` table.                                       |
+| site_directed|                                             |        |         | `TRUE` for virus with single mutation created in lab, else `FALSE` |
+| gisaid_id    | GISAID ID **without** the prefix `EPI_ISL_` |        | `NULL`  |                                                                    |
+| genbank_accn | Genbank accession number                    |        | `NULL`  |                                                                    |
+| sra_accn     | SRA accession number                        |        | `NULL`  |                                                                    |
+| expandable   |                                             |        |         | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses           |
 
 
-Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
-
-`Unknown variant` is a special `iso_name` when none of mutation list, variant name is avaialble in the publication.
-
-Some entries have an `iso_name` that is the mutation list itself as shown here with `S:417N+484K+501Y+614G`.
-
-Other entries are the reference mutations of a variant such as `B.1.1.7 full genome`.
-
-
-
-#### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
-
-If you added a new variant that doesn't exist in [`tables/variants.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/variants.csv), editing `tables/variants.csv` and appending a new row with following columns:
+#### [`variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
 | Column               | Description                                                           | Required |
 |----------------------|-----------------------------------------------------------------------|----------|
