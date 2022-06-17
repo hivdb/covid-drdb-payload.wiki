@@ -127,11 +127,11 @@ Please find the `isolate` and `mutations` from the paper in the orders below:
 
 #### [`variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
-| Column               | Description                                                           | Required |
-|----------------------|-----------------------------------------------------------------------|----------|
-| `var_name`           | Variant name ([naming rule](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#naming-rules))                                                                       | Yes      |
-| `as_wildtype`        | `TRUE` if this variant should be treated as a wild type; else `FALSE` | Yes      |
-| `consensus_availability` | Auto-generated column, always put `FALSE` when adding new items   | Yes      |
+| Column name            | Description                                                                                                       | Format | Default | Comment |
+|------------------------|-------------------------------------------------------------------------------------------------------------------|--------|---------|---------|
+| var_name               | Variant name ([naming rule](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations#naming-rules) |        |         |         |
+| as_wildtype            | `TRUE` if this variant should be treated as a wild type; else `FALSE`                                             |        |         |         |
+| consensus_availability |                                                                                                                   |        | `FALSE` |         |
 
 
 #### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
