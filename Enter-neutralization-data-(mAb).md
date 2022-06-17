@@ -129,7 +129,7 @@ Please find the `isolate` and `mutations` from the paper in the orders below:
 
 | Column name            | Description                                                                                                       | Format | Default | Comment |
 |------------------------|-------------------------------------------------------------------------------------------------------------------|--------|---------|---------|
-| var_name               | Variant name ([naming rule](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations#naming-rules) |        |         |         |
+| var_name               | Variant name ([naming rules](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations#naming-rules)) |        |         |         |
 | as_wildtype            | `TRUE` if this variant should be treated as a wild type; else `FALSE`                                             |        |         |         |
 | consensus_availability |                                                                                                                   |        | `FALSE` |         |
 
