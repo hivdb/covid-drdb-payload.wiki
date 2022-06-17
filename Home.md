@@ -23,3 +23,13 @@ Because of the heterogeneity of data, we provide different documents to explain 
 
 - [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
 
+### Suggest tools
+
+- Please use PDF readers to view the paper
+- You may use Adobe Illustrator to extract data from figures
+- You may convert PDF to word to get data from PDF tables
+- Please use Excel to format data
+  - use Excel to open CSV files
+  - convert all dates to the "YYYY-MM-DD" format
+  - Excel may convert names with `-` to dates, please convert them to text by prefix `'`
+  - save the CSV files in "CSV UTF-8 (Comma Delimited)" format
