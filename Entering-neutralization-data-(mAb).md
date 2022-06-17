@@ -5,6 +5,7 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
 
 1. [Read the paper and annotate key information]()
 2. [Extract neutralization data]()
+  - [2.1 Heterogeneous data represetation]()
   - [2.1 A note on embedded figures]()
   - [2.2 Dose-responsive curve]()
 3. [Format data]()
@@ -43,21 +44,26 @@ Please pay attention to the information below in `Abstract`, `Methods and materi
 
 ## Extract neutralization data
 
-Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
+### Heterogeneous data represetation
 
-1. table with mAbs and corresponding IC50 values
-2. dose-responsive curve
-3. neutralization concentration value from text
-4. neutralization concentration fold change value
+Different papers are using different methods to represent the neutralization data. Some of them are easy for extracting, others need more work. Also, some papers don't provide IC50 data but fold change only. The IC50 data are considered finer than fold change data.
+
+Here is a list of different representations:
+
+- Table of mAbs, IC50, and variants
+- Dose-responsive curve of mAb and variants
+- IC50 value from the body text
+- IC50 fold change between control and test variants
 
 The key information is the same:
 
-- `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
-- mAb name
-- assay (virus isolate or pseudovirus)
-- the lower test threshold and upper test threshold
+- mAb or treatment name
+- control and test variants and their mutations
+- neutralization assay type
+- IC50, or IC80, IC90
+- ULOQ (upper limit of quantification)
 
-If the paper reported IC50 value, it should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provided fold change compared with control, it should be stored in the `rx_fold` table.
+If the paper reports IC50 data, they should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provides fold changes, they should be stored in the `rx_fold` table.
 
 Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
 
