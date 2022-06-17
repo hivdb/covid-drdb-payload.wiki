@@ -6,7 +6,7 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
 1. [Read the paper and annotate key information]()
 2. [Extract neutralization data]()
   - [2.1 Heterogeneous data represetation]()
-  - [2.1 A note on embedded figures]()
+  - [2.1 A note on figures]()
   - [2.2 Dose-responsive curve]()
 3. [Format data]()
   - [3.1 Metadata tables]()
@@ -41,7 +41,6 @@ Please pay attention to the information below in `Abstract`, `Methods and materi
   - Variants and mutations of SARS-CoV-2 used in the assay
   - assay type, for example `live virus`, `pseudovirus` 
 
-
 ## Extract neutralization data
 
 ### Heterogeneous data represetation
@@ -51,11 +50,12 @@ Different papers are using different methods to represent the neutralization dat
 Here is a list of different representations:
 
 - Table of mAbs, IC50, and variants
+- Figure of mAbs, IC50, and variants for comparing different mAbs
 - Dose-responsive curve of mAb and variants
 - IC50 value from the body text
 - IC50 fold change between control and test variants
 
-The key information is the same:
+Despite different representations, the key information is the same:
 
 - mAb or treatment name
 - control and test variants and their mutations
@@ -63,23 +63,24 @@ The key information is the same:
 - IC50, or IC80, IC90
 - ULOQ (upper limit of quantification)
 
-If the paper reports IC50 data, they should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provides fold changes, they should be stored in the `rx_fold` table.
+Comment: If the paper reports IC50 data, they should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provides fold changes, they should be stored in the `rx_fold` table.
 
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
+Comment: Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
 
-Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
+### A note on figures
 
-### 2.1 A note on embedded figures
-The format in which each figure is rendered will be a rasterized image or a vectorized image.
+Given the variety of data-processing and data-visualization programs available to researchers, the figures in papers differ in their style. The format of a figure can be rasterized or vectorized, which results in the need for data extraction techniques particular to each paper.
 
-In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
+For rasterized figures, you can extract data using image editors (Adobe Illustrator, Adobe Photoshop). First, mark the points and measure the x-y coordinates. Second, use a formula to calculate actually IC50 values. You can also use the same method to get ULOQ from the figure if provided.
 
-In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
+For vectorized figures, you can use the same method as rasterized figures. You can also find individual pars of each point in the `layers` panel, which will save you time to measure the x-y coordinates. You can also write scripts for image editors to measure and calculate data automatically.
 
-### 2.2 Dose-responsive curve
-In dose-responsive curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
-## Step 3: Formatting data and entering into database
+### Dose-responsive curve
+
+Please pay attention to the value at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means the neutralization was not detected in the assay, please use ULOQ as the neutralization potency data.
+
+## Formatting data and entering into database
 In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
 
 Below lists all the existing tables that you need to update or new tables you need to create. We provide you with the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
