@@ -3,7 +3,7 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
 
 ## Steps
 
-1. [Read the paper and annotate key information]
+1. [Read the paper and annotate key information]()
 2. [Extract neutralization data]()
   - [2.1 A note on embedded figures](#21-a-note-on-embedded-figures)
   - [2.2 Dose-responsive curve](#22-dose-responsive-curve)
