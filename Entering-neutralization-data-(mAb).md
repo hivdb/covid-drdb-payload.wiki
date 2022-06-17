@@ -1,26 +1,13 @@
 ## Intro
+For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clinical trials or under Emergency Use Authorization (EUA).
 
-We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
+## Steps
 
-**The pipeline of entering data**:
-
-1. Read the paper
-2. Extract key data points, and organize them in several Excel tables with correct table headers
-3. Format the table to fit the database, and update the corresponding meta data, run the CI tool to check data consistency
-4. Create pull request for approval
-5. Merge data to the main branch
-
-----
-
-For mAbs, the most important drugs are the mAbs in clinical trials or Emergency Use Authorization (EUA). 
-
-Please see below the guidelines about how to contribute to the database.
-
-1. [Reading and annotating for specific information](#step-1-reading-and-annotating-for-specific-information)
-2. [Extracting neutralization data](#step-2-extracting-mab-data)
+1. [Read the paper and annotate key information]
+2. [Extract neutralization data]()
   - [2.1 A note on embedded figures](#21-a-note-on-embedded-figures)
   - [2.2 Dose-responsive curve](#22-dose-responsive-curve)
-3. [Formatting data and entering into database](#step-3-formatting-data-and-entering-into-database)
+3. [Format data and entering into database](#step-3-formatting-data-and-entering-into-database)
   - [3.1 Update existing tables](#31-update-existing-tables)
     - [3.1.1 `tables/articles.csv`](#311-tablesarticlescsv)
     - [3.1.2 `tables/isolates.csv`](#312-tablesisolatescsv)
@@ -34,26 +21,27 @@ Please see below the guidelines about how to contribute to the database.
 4. [Submitting data](#step-4-submitting-data)
 
 
-If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
+If you have any issues or questions, please [create a new issue](https://github.com/hivdb/covid-drdb-payload/issues/new/choose).
 
 
-## Step 1: Reading and annotating for specific information
-The following section describes the information you should look for when reading a paper.
+## Read the paper and annotate key information
+
+Please pay attention to the information below:
 
 - basic information of the paper
     - first author's name
-    - `doi`, the Digital Object Identifier, for publications without DOI, please provide URL
+    - [`doi`](https://en.wikipedia.org/wiki/Digital_object_identifier), for publications without DOI, please provide URL
     - `year` of publication
+- names of mAbs
+    - mAbs which have many names we will use one as the main name, others as synonym names.
+- Neutralizing `potency`, the most important data is `50% neutralization concentration (IC50)`, we also record IC80, IC90 data if available.
 - `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
     - please check the control and test `isolate` or `mutation`
-- names of mAbs
-    - mAbs which have many names we will use one as the main name, others as synonym names. You can find the list in [`tables/antibody_synonyms`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv).
-- neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table
-- Neutralizing `potency`, the most important data is `50% neutralization concentration (IC50)`, we also record IC80, IC90 data if available.
+- neutralization assay: live virus or pseudovirus
 
-In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
+In a publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
 
-## Step 2: Extracting mAb data
+## Extract neutralization data
 
 Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
 
@@ -128,17 +116,6 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 
 Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
-```
-| ref_name   | doi                         | url  | first_author  | year | date_added | date_updated |
-| ---------- | --------------------------- | ---- | ------------- | ---- | ---------- | ------------ |
-| Baum20     | 10.1126/science.abd0831     | NULL | "Baum, A"     | 2020 | 2020-06-23 | 2021-07-14   |
-| Liu20e     | 10.1038/s41586-020-2571-7   | NULL | "Liu, L"      | 2020 | 2020-07-09 | NULL         |
-| Du20       | 10.1016/j.cell.2020.09.035  | NULL | "Du, S"       | 2020 | 2020-09-03 | 2021-07-07   |
-| Weisblum20 | 10.7554/elife.61312         | NULL | "Weisblum, Y" | 2020 | 2020-11-04 | NULL         |
-| ...        | ...                         | ...  | ...           | ...  | ...        | ...          |
-| Chen21     | 10.1038/s41591-021-01294-w  | NULL | "Chen, RE"    | 2021 | 2021-02-19 | 2021-06-27   |
-```
-
 Entry for `Chen21` added to end of `articles.csv` on 2022-02-19, and its entry has last been updated on 2021-06-27
 
 #### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
@@ -167,66 +144,13 @@ If the variants/mutations are not available in the `isolates.csv` table, you sho
 
 Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
-```
-|     | iso_name                              | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
-| --- | ------------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
-| 2   | Unknown variant                       | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 7   | B.1.1.7 full genome                   | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 140 | P.1 Spike                             | Gamma           | FALSE         | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 340 | S:417N+484K+501Y+614G                 | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 341 | S:417N+484K+501Y+683G                 | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 342 | S:417N+501Y                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 343 | S:417N+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 489 | S:484K+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 490 | S:484K+614G+1176F                     | Zeta            | TRUE          | NULL      | NULL         | TRUE       |
-| 491 | WA1+S:484K+614G                       | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 492 | S:484K+683G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 493 | S:484K+501Y+614G                      | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 551 | S:501Y+614G                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 574 | S:614G                                | B.1             | TRUE          | NULL      | NULL         | TRUE       |
-| 575 | WA1+S:614G                            | B.1             | TRUE          | NULL      | NULL         | TRUE       |
-| 576 | S:614G+681R                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| 577 | S:614G+681H                           | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 615 | S:69del+70del+501Y+614G               | NULL            | TRUE          | NULL      | NULL         | TRUE       |
-| ... | ...                                   | ...             | ...           | ...       | ...          | ...        |
-| 848 | B.1.351 Spike:-18F+241del-244del-246I | Beta            | FALSE         | NULL      | NULL         | TRUE       |
-
-(Number column added to emphasize relative locations of each table entry)
-
-```
-
 `Unknown variant` is a special `iso_name` when none of mutation list, variant name is avaialble in the publication.
 
 Some entries have an `iso_name` that is the mutation list itself as shown here with `S:417N+484K+501Y+614G`.
 
 Other entries are the reference mutations of a variant such as `B.1.1.7 full genome`.
 
-For the `Chen21` examples detailed below, this paper added the following  `iso_name`s:
-- `B.1.1.7 full genome` (_Alpha_ variant)
-- `P.1 Spike` (_Gamma_ variant)
-- `S:417N+484K+501Y+614G` (_Unspecified_ variant)
-- `S:417N+484K+501Y+683G` (_Unspecified_ variant)
-- `S:417N+501Y` (_Unspecified_ variant)
-- `S:417N+614G` (_Unspecified_ variant)
-- `S:484K+614G` (_Unspecified_ variant)
-- `S:484K+614G+1176F` (_Zeta_ variant)
-- `WA1+S:484K+614G` (_Unspecified_ variant)
-- `S:484K+683G` (_Unspecified_ variant)
-- `S:484K+501Y+614G` (_Unspecified_ variant)
-- `S:501Y+614G` (_Unspecified_ variant)
-- `S:614G` (_B.1_ variant)
-- `WA1+S:614G` (_B.1_ variant)
-- `S:614G+681R` (_Unspecified_ variant)
-- `S:614G+681H` (_Unspecified_ variant)
-- `S:69del+70del+501Y+614G` (_Unspecified_ variant)
-- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant)
+
 
 #### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
@@ -257,117 +181,8 @@ To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`]
 | `total`         | Number of position reads (rarely used)            |        | `NULL` |
 
 
-Sample: [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
-```
-|      | iso_name                              | gene  | position | amino_acid | count | total |
-| ---- | ------------------------------------- | ----  | -------- | ---------- | ----- | ----- |
-| 18   | S:69del+70del+453F+614G+692V+1229I    | S     | 69       | del        | NULL  | NULL  |
-| 19   | S:69del+70del+453F+614G+692V+1229I    | S     | 70       | del        | NULL  | NULL  |
-| 20   | S:69del+70del+453F+614G+692V+1229I    | S     | 453      | F          | NULL  | NULL  |
-| 21   | S:69del+70del+453F+614G+692V+1229I    | S     | 614      | G          | NULL  | NULL  |
-| 22   | S:69del+70del+453F+614G+692V+1229I    | S     | 692      | V          | NULL  | NULL  |
-| 23   | S:69del+70del+453F+614G+692V+1229I    | S     | 1229     | I          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 37   | B.1.1.7 full genome                   | N     | 3        | L          | NULL  | NULL  |
-| 38   | B.1.1.7 full genome                   | N     | 235      | F          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 61   | B.1.1.7 full genome                   | N     | 204      | R          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 1510 | P.1 Spike                             | S     | 18       | F          | NULL  | NULL  |
-| 1511 | P.1 Spike                             | S     | 20       | N          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 1521 | P.1 Spike                             | S     | 1176     | F          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 2096 | S:417N+484K+501Y+614G                 | S     | 417      | N          | NULL  | NULL  |
-| 2097 | S:417N+484K+501Y+614G                 | S     | 484      | K          | NULL  | NULL  |
-| 2098 | S:417N+484K+501Y+614G                 | S     | 501      | Y          | NULL  | NULL  |
-| 2099 | S:417N+484K+501Y+614G                 | S     | 614      | G          | NULL  | NULL  |
-| 2101 | S:417N+484K+501Y+683G                 | S     | 417      | N          | NULL  | NULL  |
-| 2102 | S:417N+484K+501Y+683G                 | S     | 484      | K          | NULL  | NULL  |
-| 2103 | S:417N+484K+501Y+683G                 | S     | 501      | Y          | NULL  | NULL  |
-| 2104 | S:417N+484K+501Y+683G                 | S     | 683      | G          | NULL  | NULL  |
-| 2105 | S:417N+484K+614G                      | S     | 484      | K          | NULL  | NULL  |
-| 2106 | S:417N+484K+614G                      | S     | 614      | G          | NULL  | NULL  |
-| 2107 | S:417N+501Y                           | S     | 417      | N          | NULL  | NULL  |
-| 2108 | S:417N+501Y                           | S     | 501      | Y          | NULL  | NULL  |
-| 2109 | S:417N+501Y+614G                      | S     | 417      | N          | NULL  | NULL  |
-| 2110 | S:417N+501Y+614G                      | S     | 501      | Y          | NULL  | NULL  |
-| 2111 | S:417N+501Y+614G                      | S     | 614      | G          | NULL  | NULL  |
-| 2112 | S:417N+614G                           | S     | 417      | N          | NULL  | NULL  |
-| 2113 | S:417N+614G                           | S     | 614      | G          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |                          
-| 2324 | S:484K+614G                           | S     | 484      | K          | NULL  | NULL  |
-| 2325 | S:484K+614G                           | S     | 614      | G          | NULL  | NULL  |
-| 2326 | S:484K+614G+1176F                     | S     | 484      | K          | NULL  | NULL  |
-| 2327 | S:484K+614G+1176F                     | S     | 614      | G          | NULL  | NULL  |
-| 2328 | S:484K+614G+1176F                     | S     | 1176     | F          | NULL  | NULL  |
-| 2329 | WA1+S:484K+614G                       | S     | 484      | K          | NULL  | NULL  |
-| 2330 | WA1+S:484K+614G                       | S     | 614      | G          | NULL  | NULL  |
-| 2331 | WA1+S:484K+614G                       | ORF8  | 84       | S          | NULL  | NULL  |
-| 2332 | S:484K+683G                           | S     | 484      | K          | NULL  | NULL  |
-| 2333 | S:484K+683G                           | S     | 683      | G          | NULL  | NULL  |
-| 2334 | S:484K+501Y+614G                      | S     | 484      | K          | NULL  | NULL  |
-| 2335 | S:484K+501Y+614G                      | S     | 501      | Y          | NULL  | NULL  |
-| 2336 | S:484K+501Y+614G                      | S     | 614      | G          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 2417 | S:501Y+614G                           | S     | 501      | Y          | NULL  | NULL  |
-| 2418 | S:501Y+614G                           | S     | 614      | G          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 2446 | S:614G                                | S     | 614      | G          | NULL  | NULL  |
-| 2447 | WA1+S:614G                            | S     | 614      | G          | NULL  | NULL  |
-| 2448 | WA1+S:614G                            | ORF8  | 84       | S          | NULL  | NULL  |
-| 2449 | S:614G+681R                           | S     | 614      | G          | NULL  | NULL  |
-| 2450 | S:614G+681R                           | S     | 681      | R          | NULL  | NULL  |
-| 2451 | S:614G+681H                           | S     | 614      | G          | NULL  | NULL  |
-| 2452 | S:614G+681H                           | S     | 681      | H          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 2542 | S:69del+70del+501Y+614G               | S     | 69       | del        | NULL  | NULL  |
-| 2543 | S:69del+70del+501Y+614G               | S     | 70       | del        | NULL  | NULL  |
-| 2544 | S:69del+70del+501Y+614G               | S     | 501      | Y          | NULL  | NULL  |
-| 2545 | S:69del+70del+501Y+614G               | S     | 614      | G          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |
-| 4410 | B.1.351 Spike:-18F+241del-244del-246I | S     | 80       | A          | NULL  | NULL  |
-| 4411 | B.1.351 Spike:-18F+241del-244del-246I | S     | 241      | del        | NULL  | NULL  |
-| 4412 | B.1.351 Spike:-18F+241del-244del-246I | S     | 242      | del        | NULL  | NULL  |
-| 4413 | B.1.351 Spike:-18F+241del-244del-246I | S     | 243      | del        | NULL  | NULL  |
-| 4414 | B.1.351 Spike:-18F+241del-244del-246I | S     | 417      | N          | NULL  | NULL  |
-| 4415 | B.1.351 Spike:-18F+241del-244del-246I | S     | 484      | K          | NULL  | NULL  |
-| 4416 | B.1.351 Spike:-18F+241del-244del-246I | S     | 501      | Y          | NULL  | NULL  |
-| 4417 | B.1.351 Spike:-18F+241del-244del-246I | S     | 614      | G          | NULL  | NULL  |
-| 4418 | B.1.351 Spike:-18F+241del-244del-246I | S     | 701      | V          | NULL  | NULL  |
-| 37 | B.1.1.7 full genome                     | N     | 3        | L          | NULL  | NULL  |
-| 38 | B.1.1.7 full genome                     | N     | 235      | F          | NULL  | NULL  |
-| ...  | ...                                   | ...   | ...      | ...        | ...   | ...   |                    
-| 61 | B.1.1.7 full genome                     | N     | 204      | R          | NULL  | NULL  |
 
 
-
-(Number column added to aid in counting mutations, see below)
-```
-
-
-Mutation lists for `iso_name`s:
-- `S:69del+70del+453F+614G+692V+1229I` (_B.1.1.298_ variant, complete list of 7 mutations, note that the mutations listed reflect the `iso_name`)
-
-For the `Chen21` examples recorded below:
-- `B.1.1.7 full genome` (_Alpha_ variant, 25 mutations)
-- `P.1 Spike` (_Gamma_ variant, 12 mutations)
-- `S:417N+484K+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
-- `S:417N+484K+501Y+683G` (_Unspecified_ variant, complete list of 4 mutations)
-- `S:417N+501Y` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:417N+614G` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:484K+614G` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:484K+614G+1176F` (_Zeta_ variant, complete list of 3 mutations)
-- `WA1+S:484K+614G` (_Unspecified_ variant, complete list of  mutations)
-- `S:484K+683G` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:484K+501Y+614G` (_Unspecified_ variant, complete list of 3 mutations)
-- `S:501Y+614G` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:614G` (_B.1_ variant, complete list of 1 mutations)
-- `WA1+S:614G` (_B.1_ variant, complete list of 2 mutations)
-- `S:614G+681R` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:614G+681H` (_Unspecified_ variant, complete list of 2 mutations)
-- `S:69del+70del+501Y+614G` (_Unspecified_ variant, complete list of 4 mutations)
-- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant 9 mutations)
 
 #### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
 
@@ -383,84 +198,7 @@ For the `Chen21` examples recorded below:
 | `visibility`        |             |        | default `FALSE`              |
 | `date_added`        | the date when this entry has been submitted to the database | `YYYY-MM-DD` |               |
 
-Sample: [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
 
-```
-|     | ab_name           | abbreviation_name | availability | mature_month | institute                                | origin         | priority | visibility | date_added |
-| --- | ----------------- | ----------------- | -----------  | ------------ | ---------------------------------------- | -------------- | -------- | ---------- | ---------- |
-| 2   | 0304-3H3          | NULL              | NULL         | NULL         | Beijing Institute of Biotechnology       | CP             | 5000     | FALSE      | 2021-04-27 |
-| 3   | 1-20              | NULL              | NULL         | NULL         | Columbia University                      | CP             | 1000     | FALSE      | 2021-01-27 |
-| 4   | 1-57              | NULL              | NULL         | NULL         | Columbia University                      | CP             | 1000     | FALSE      | 2021-01-27 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 22  | 1B07              | NULL              | NULL         | NULL         | Washington University School of Medicine | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 321 | COV2-2050         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 322 | COV2-2050-LALA-PG | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-04-27 |
-| 323 | COV2-2064         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 324 | COV2-2072         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
-| 325 | COV2-2082         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 326 | COV2-2094         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 327 | COV2-2096         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-03-25 |
-| 328 | COV2-2098         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 329 | COV2-2103         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 330 | COV2-2113         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 331 | COV2-2165         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 332 | COV2-2268         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 333 | COV2-2308         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 334 | COV2-2381         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
-| 335 | COV2-2389         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 336 | COV2-2391         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 337 | COV2-2479         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 338 | COV2-2489         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
-| 339 | COV2-2490         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-08-19 |
-| 340 | COV2-2499         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-01-27 |
-| 341 | COV2-2504         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 342 | COV2-2514         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 343 | COV2-2531         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-10-20 |
-| 344 | COV2-2539         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 345 | COV2-2589         | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 346 | COV2-2676         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 358 | COV2-3025         | NULL              | NULL         | NULL         | Vanderbilt University Medical Center     | CP             | 5000     | FALSE      | 2021-02-19 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 382 | COVOX-384         | NULL              | NULL         | NULL         | University of Oxford                     | CP             | 1000     | FALSE      | 2021-02-19 |
-| 383 | COVOX-40          | NULL              | NULL         | NULL         | University of Oxford                     | CP             | 1000     | FALSE      | 2021-02-19 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 423 | Cilgavimab        | CIL               | EUA          | NULL         | AstraZeneca                              | CP             | 5        | TRUE       | 2021-02-02 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 749 | S2E12             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-01-27 |
-| 750 | S2E13             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
-| 751 | S2E16             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
-| 752 | S2E23             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 5000     | FALSE      | 2021-02-08 |
-| 753 | S2H13             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-04-15 |
-| 754 | S2H14             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
-| 755 | S2H19             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
-| 756 | S2H58             | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 789 | S2X259            | NULL              | NULL         | NULL         | University of Washington                 | CP             | 1000     | FALSE      | 2021-02-08 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 821 | SARS2-10          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
-| 822 | SARS2-16          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 823 | SARS2-19          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 824 | SARS2-21          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 825 | SARS2-22          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 826 | SARS2-23          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 827 | SARS2-3           | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
-| 828 | SARS2-31          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 829 | SARS2-32          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 830 | SARS2-34          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-01-27 |
-| 831 | SARS2-38          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 1000     | FALSE      | 2021-01-27 |
-| 832 | SARS2-44          | NULL              | NULL         | NULL         | Washington University                    | Immunized mice | 5000     | FALSE      | 2021-02-19 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-| 851 | Sotrovimab        | SOT               | EUA          | NULL         | Vir Biotechnol                           | SARS-CoV CP    | 7        | TRUE       | 2021-01-27 |
-| 852 | TAU-2230          | NULL              | NULL         | NULL         | NULL                                     | CP             | 1000     | FALSE      | 2022-02-24 |
-| 853 | TY027             | NULL              | Phase 3      | NULL         | Tychan Pte. Ltd                          | NULL           | 73       | FALSE      | 2022-02-16 |
-| 854 | Tixagevimab       | TIX               | EUA          | NULL         | AstraZeneca                              | CP             | 6        | TRUE       | 2021-02-02 |
-| ... | ...               | ...               | ...          | ...          | ...                                      | ...            | ...      | ...        | ...        |
-                 
-(Number column added to emphasize relative locations of each table entry)                 
-
-```
 
 ### 3.2 Create specific tables for the publication
 
@@ -476,36 +214,7 @@ For mAbs, a CSV file should be created under folder [`tables/rx_antibodies`](htt
 
 If the antibody doesn't exist in [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv), you can add it. Avoid using Excel to open the `antibodies.csv` file, it may distort some antibody names such as `2-17`.
 
-Example: [`tables/rx_antibodies/chen21-mab.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/rx_antibodies/chen21-mab.csv)
 
-```
-| ref_name | rx_name             | ab_name     |
-| -------- | ------------------- | ----------- |
-| Chen21   | COV2-2196           | Tixagevimab |
-| Chen21   | COV2-2130           | Cilgavimab  |
-| Chen21   | COV2-2196+COV2-2130 | Tixagevimab |
-| Chen21   | COV2-2196+COV2-2130 | Cilgavimab  |
-| Chen21   | COV2-2072           | COV2-2072   |
-| Chen21   | COV2-2050           | COV2-2050   |
-| Chen21   | COV2-3025           | COV2-3025   |
-| Chen21   | COV2-2381           | COV2-2381   |
-| Chen21   | 1B07                | 1B07        |
-| Chen21   | COVOX-384           | COVOX-384   |
-| Chen21   | COVOX-40            | COVOX-40    |
-| Chen21   | S2E12               | S2E12       |
-| Chen21   | S2H58               | S2H58       |
-| Chen21   | S2X259              | S2X259      |
-| Chen21   | S309 + S2E12        | Sotrovimab  |
-| Chen21   | S309 + S2E12        | S2E12       |
-| Chen21   | S309                | Sotrovimab  |
-| Chen21   | Vir-7831            | Sotrovimab  |
-| Chen21   | SARS2-3             | SARS2-3     |
-| Chen21   | SARS2-10            | SARS2-10    |
-| Chen21   | SARS2-31            | SARS2-31    |
-| Chen21   | SARS2-44            | SARS2-44    |
-| Chen21   | COV2-2676           | COV2-2676   |
-| Chen21   | COV2-2489           | COV2-2489   |
-```
 
 #### 3.2.2 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
 
@@ -537,43 +246,6 @@ This table records which variants/mutations is the _control_, and which variants
 | **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 | **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
-Example: [`tables/ref_isolate_pairs/chen21-pair.csv`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs/chen21-pair.csv)
-
-```
-
-| ref_name | control_iso_name | iso_name                |
-| -------- | ---------------- | ----------------------- |
-| Chen21   | S:614G           | S:417N+614G             |
-| Chen21   | S:614G           | S:484K+614G             |
-| Chen21   | S:614G           | S:501Y+614G             |
-| Chen21   | S:614G           | S:614G+681H             |
-| Chen21   | S:614G           | S:69del+70del+501Y+614G |
-| Chen21   | S:614G           | S:484K+501Y+614G        |
-| Chen21   | S:614G           | B.1.1.7 full genome     |
-| Chen21   | S:614G           | S:417N+484K+501Y+614G   |
-| Chen21   | S:614G           | B.1.351 Spike           |
-| Chen21   | S:614G           | P.1 Spike               |
-
-```
-
-In this example, the control isolate is `S:614G` (_B.1_ variant), and is the comparison against:
-- `B.1.1.7 full genome` (_Alpha_ variant),
-- `P.1 Spike` (_Gamma_ variant),
-- `S:417N+484K+501Y+614G` (_Unspecified_ variant),
-- `S:417N+484K+501Y+683G` (_Unspecified_ variant),
-- `S:417N+501Y` (_Unspecified_ variant),
-- `S:417N+614G` (_Unspecified_ variant),
-- `S:484K+614G` (_Unspecified_ variant),
-- `S:484K+614G+1176F` (_Zeta_ variant),
-- `WA1+S:484K+614G` (_Unspecified_ variant),
-- `S:484K+683G` (_Unspecified_ variant),
-- `S:484K+501Y+614G` (_Unspecified_ variant),
-- `S:501Y+614G` (_Unspecified_ variant),
-- `WA1+S:614G` (_B.1_ variant),
-- `S:614G+681R` (_Unspecified_ variant),
-- `S:614G+681H` (_Unspecified_ variant),
-- `S:69del+70del+501Y+614G` (_Unspecified_ variant),
-- `B.1.351 Spike:-18F+241del-244del-246I` (_Beta_ variant),
 
 ## Step 4: Submit data
 
