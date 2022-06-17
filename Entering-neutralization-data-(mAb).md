@@ -80,16 +80,15 @@ For vectorized figures, you can use the same method as rasterized figures. You c
 
 Please pay attention to the value at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means the neutralization was not detected in the assay, please use ULOQ as the neutralization potency data.
 
-## Formatting data and entering into database
-In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
+## Format data
 
-Below lists all the existing tables that you need to update or new tables you need to create. We provide you with the description and format of each fields and also an example. All examples show the entry for the study `Chen21`, so that you may see a complete example as they relate through all the tables.
+Please use this Excel template specifically for mAb to format the data.
 
-The primary key or joint primary keys of a table are highlighted in a bold font face.
+In this section, we describe each table and its columns. The primary key or joint primary keys of a table are highlighted in bold.
 
-### 3.1 Update existing tables 
+### Metadata tables
 
-#### 3.1.1 [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
+#### [`articles`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
 
 A unique reference ID (RefID) is assigned to each study. A full list of assigned RefID and the study identifiers can be found [here][References.docx]. **To add a new study, you can use a temporary RefID following this format**:
 
