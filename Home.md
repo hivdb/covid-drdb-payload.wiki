@@ -15,12 +15,11 @@ Because of the complexity of entering data, we can divide them into two main ste
 
 Because of the heterogeneity of data, we provide different documents to explain them separately.
 
-- [Entering neutralization data (mAb)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(mAb))
-- [Entering neutralization data (plasma)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma))
-- [Entering selection data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
-- [Method: Variants, isolates and mutations](https://github.com/hivdb/covid-drdb-payload/wiki/Method:-Variants,-isolates-and-mutations)
+- [Enter neutralization data (mAb)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(mAb))
+- [Enter neutralization data (plasma)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(plasma))
+- [Enter selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
 
 ### Database
 
-- [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
+- [Entering neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
 
