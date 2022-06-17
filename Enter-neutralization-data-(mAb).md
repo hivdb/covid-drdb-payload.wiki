@@ -125,7 +125,7 @@ Please find the `isolate` and `mutations` from the paper in the orders below:
 | expandable   |                                             |        |         | `TRUE` for most case; `FALSE` for non-SARS-CoV-2 viruses           |
 
 
-#### [`variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
+#### [`variants`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
 | Column name            | Description                                                                                                       | Format | Default | Comment |
 |------------------------|-------------------------------------------------------------------------------------------------------------------|--------|---------|---------|
@@ -134,25 +134,20 @@ Please find the `isolate` and `mutations` from the paper in the orders below:
 | consensus_availability |                                                                                                                   |        | `FALSE` |         |
 
 
-#### 3.1.4 [`tables/isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
+#### [`isolate_mutations`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv)
 
-Each isolate listed in the `isolates.csv` table has a list of mutations that are recorded in the `isolate_mutations.csv` table.
+The [`isolate_mutations.d`](/hivdb/covid-drdb-payload/tree/master/tables/isolate_mutations.d) is for organizing isolate mutations by studies. All files in this folder will be merged in to [`isolate_mutations.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) file.
 
-If you are adding a new isolate(s) to the `isolates.csv` table, then you also need to add the mutation list into the `isolate_mutations.csv` table.
+The `isolate_mutations` table stores a list of mutations for each `isolate` in the `isolates` table. If you are adding a new isolate to the `isolates.csv` table, then you should add the mutation list to the `isolate_mutations` table.
 
-To add the mutation list of an isolate, editing [`tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/isolate_mutations.csv) and appending one row per each mutation with following columns:
-
-| Column name     | Description | Format | Default Value |
-| --------------- | ----------- | ------ | ------------- |
-| **`iso_name`**      | isolate name |        |               |
-| `gene`          | Gene name (see [SARS-CoV-2 genome / gene position conversion table # column 4](https://github.com/hivdb/covid-drdb-payload/wiki/Variants,-isolates-and-mutations#sars-cov-2-genome--gene-position-conversion-table))            |        |               |
-| `position`      | Amino acid position within a gene           |        |               |
-| `amino_acid`    | One character amino acid. Mixtures with two AAs may be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, and `stop` for stop codon            |        |               |
-| `count`         | Number of AA reads (rarely used)              |        | `NULL` |
-| `total`         | Number of position reads (rarely used)            |        | `NULL` |
-
-
-
+| Column name  | Description                                                                                                                                                                                               | Format | Default | Comment |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|---------|---------|
+| **iso_name** | isolate name                                                                                                                                                                                              |        |         |         |
+| gene         | Gene name (see [SARS-CoV-2 genome / gene position conversion table # column 4](/hivdb/covid-drdb-payload/wiki/Record-Variants,-isolates,-and-mutations#sars-cov-2-genome--gene-position-conversion-table) |        |         |         |
+| position     | Amino acid position                                                                                                                                                                                       |        |         |         |
+| amino_acid   | Single letter amino acid. Mixtures with two AAs should be input as two rows. Mixtures with three or more should not be entered. `ins` for insertion, `del` for deletion, `stop` for stop codon.           |        |         |         |
+| count        |                                                                                                                                                                                                           | `NULL` |         |         |
+| total        |                                                                                                                                                                                                           | `NULL` |         |         |
 
 
 #### 3.1.5 [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
