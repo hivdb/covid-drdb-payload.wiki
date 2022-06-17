@@ -22,4 +22,5 @@ Because of the heterogeneity of data, we provide different documents to explain 
 
 ### Database
 
+- [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
 
