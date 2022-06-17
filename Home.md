@@ -1,4 +1,4 @@
-We're curating a database containing the drug resistance data of SARS-CoV-2. The data are extracted from publications and include treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
+We're curating a database containing the drug resistance data of SARS-CoV-2. The data are extracted from publications (most of time are papers) and include treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
 
 This document is about how to contribute to the database, how to enter data, and how we manage the database.
 
