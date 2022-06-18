@@ -10,6 +10,8 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
   - [2.2 Dose-responsive curve](#dose-responsive-curve)
 3. [Format data](#format-data)
   - [3.1 Metadata tables](#metadata-tables)
+    - [3.1.1 common tables](#common-tables)
+    - [3.1.2 `antibodies`](#antibodies)
   - [3.2 Neutralization potency tables](#neutralization-potency-tables)
     - [3.2.1 `rx_potency`](#rx_potency)
     - [3.2.2 `rx_fold`](#rx_fold)
@@ -83,7 +85,26 @@ In this section, we describe each table and its columns. The primary key or join
 
 ### Metadata tables
 
+### Common tables
+
 Please read [Enter neutralization data (metadata tables)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(metadata-tables))
+
+### [`antibodies`](/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
+
+| Column name       | Description                                                                                                                                               | Format       | Default | Comment |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ab_name           | mAb main name                                                                                                                                             |              |         |         |
+| abbreviation_name |                                                                                                                                                           |              | `NULL`  |         |
+| availability      | Please see  [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority) |              | `NULL`  |         |
+| mature_month      |                                                                                                                                                           |              | `NULL`  |         |
+| institute         |                                                                                                                                                           |              | `NULL`  |         |
+| origin            |                                                                                                                                                           |              | `NULL`  |         |
+| priority          | Please see [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)  |              | 5000    |         |
+| visibility        |                                                                                                                                                           |              | `NULL`  |         |
+| date_added        | the date the antibody is entered                                                                                                                          | `YYYY-MM-DD` |         |         |
+
+
+
 
 ### Neutralization potency tables
 
