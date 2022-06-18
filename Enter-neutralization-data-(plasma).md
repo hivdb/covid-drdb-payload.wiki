@@ -11,7 +11,7 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
 3. [Format data](#format-data)
   - [3.1 Metadata tables](#metadata-tables)
     - [3.1.1 common tables](#common-tables)
-    - [3.1.2 `vaccines`]()#vaccines)
+    - [3.1.2 `vaccines`](#vaccines)
   - [3.2 Neutralization potency tables](#neutralization-potency-tables)
     - [3.2.1 `rx_potency`](#rx_potency)
     - [3.2.2 `rx_fold`](#rx_fold)
