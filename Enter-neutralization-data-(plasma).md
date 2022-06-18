@@ -1,45 +1,29 @@
-## Intro
+For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or after immunization with any kind of vaccine. The neutralization titers are the most important data. Other metadata are also required because they reflect the subject conditions of plasma neutralization. The subject history for example contains **infection variant**, **vaccine**, **dosage**, **disease severity**, **age**, **infection or immunization date**, etc.
 
-We're curating a database about the drug resistance of SARS-CoV-2 by extracting and organizing data from publications. The database includes treatments of monoclonal antibodies (mAb), plasmas (convalescent and vaccinee plasma), and other antiviral drugs.
+## Steps
 
-**The pipeline of entering data**:
+1. [Read the paper and annotate key information](#step-1-reading-and-annotating-for-specific-information)
+2. [Extract neutralization data](#step-2-extracting-neutralization-data)
+  - [2.1 Data sources](#21-common-data-sources)
+  - [2.2 A note on figures](#22-a-note-on-embedded-figures)
+  - [2.3 neutralization titer figure with paired points](#23-neutralization-titer-figure-with-paired-points)
+  - [2.4 Dose-response curve](#24-dose-response-curve)
+3. [Format data](#format-data)
+  - [3.1 Metadata tables](#metadata-tables)
+    - [`articles`]()
+    - [`isolates`]()
+    - [`variants`]()
+    - [`isolate_mutations`]()
+    - [`vaccines`]()
+  - [3.2 Neutralization potency tables](#32-create-new-tables)
+    - [3.2.1 `tables/subject_history/`](#321-tablessubject_historyref_name-pthcsv)
+    - [3.2.2 `tables/rx_plasma/`](#322-tablesrx_plasmaref_name-plasmacsv)
+    - [3.2.3 `tables/rx_potency/`](#323-tablesrx_potencyref_name-potcsv)
+    - [3.2.4 `tables/ref_isolate_pairs/`](#324-tablesref_isolate_pairsref_name-paircsv)
+4. [Submitting data](#step-4-submitting-data)
 
-1. Read the paper
-2. Extract key data points, and organize them in several Excel tables with correct table headers
-3. Format the table to fit the database, and update the corresponding meta data, run the CI tool to check data consistency
-4. Create pull request for approval
-5. Merge data to the main branch
+## Read the paper and annotate key information
 
-----
-
-For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or after immunization with any kind of vaccine. The neutralization titers are the most important data. Other metadata are also required because they would affect the titer of plasma neutralization. The subject history for example contains **infection variant**, **vaccine**, **dosage**, **disease severity**, **age**, **infection or immunization date**, etc.
-
-Please see below the guidelines about how to contribute to the database.
-
-1. [Reading and annotating for specific information](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-1-reading-and-annotating-for-specific-information)
-2. [Extracting neutralization data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-2-extracting-neutralization-data)
-  - [2.1 Common data sources](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#21-common-data-sources)
-  - [2.2 A note on embedded figures](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#22-a-note-on-embedded-figures)
-  - [2.3 neutralization titer figure with paired points](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#23-neutralization-titer-figure-with-paired-points)
-  - [2.4 Dose-response curve](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#24-dose-response-curve)
-3. [Formatting data and entering into database](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-3-formatting-data-and-entering-into-database)
-  - [3.1 Update existing tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#31-update-existing-tables)
-    - [3.1.1 `tables/articles.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#311-tablesarticlescsv)
-    - [3.1.2 `tables/isolates.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#312-tablesisolatescsv)
-    - [3.1.3 `tables/variants.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#313-tablesvariantscsv)
-    - [3.1.4 `tables/isolate_mutations.csv`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#313-tablesisolate_mutationscsv)
-  - [3.2 Create new tables](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#32-create-new-tables)
-    - [3.2.1 `tables/subject_history/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#321-tablessubject_historyref_name-pthcsv)
-    - [3.2.2 `tables/rx_plasma/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#322-tablesrx_plasmaref_name-plasmacsv)
-    - [3.2.3 `tables/rx_potency/`](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#323-tablesrx_potencyref_name-potcsv)
-    - [3.2.4 `tables/ref_isolate_pairs/` ](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#324-tablesref_isolate_pairsref_name-paircsv)
-4. [Submitting data](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(plasma)#step-4-submitting-data)
-
-
-If you have any issues or questions, please leave your comments on [this issue](/hivdb/covid-drdb-payload/issues/10)
-
-
-## Step 1: Reading and annotating for specific information
 The following section describes the information you should look for when reading a paper.
 
 - basic information of the paper
