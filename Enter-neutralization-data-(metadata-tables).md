@@ -1,7 +1,6 @@
 ## List of metadata tables
 
 - [`articles`](#articles)
-- [`antibodies`](#antibodiescsv)
 - [`isolates`](#isolates)
 - [`variants`](#variants)
 - [`isolate_mutations`](#isolate_mutations)
@@ -19,22 +18,6 @@ About create a new RefID, please read [here](/hivdb/covid-drdb-payload/wiki/Name
 | year         |             | `YYYY`                        |         |                                               |
 | date_added   |             | `YYYY-MM-DD`                  |         |                                               |
 | date_updated |             | `YYYY-MM-DD`                  | NULL    |                                               |
-
-
-### [`antibodies`](/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv)
-
-| Column name       | Description                                                                                                                                               | Format       | Default | Comment |
-|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
-| ab_name           | mAb main name                                                                                                                                             |              |         |         |
-| abbreviation_name |                                                                                                                                                           |              | `NULL`  |         |
-| availability      | Please see  [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority) |              | `NULL`  |         |
-| mature_month      |                                                                                                                                                           |              | `NULL`  |         |
-| institute         |                                                                                                                                                           |              | `NULL`  |         |
-| origin            |                                                                                                                                                           |              | `NULL`  |         |
-| priority          | Please see [Steps for updating an mAb's availability and priority](/hivdb/covid-drdb-payload/wiki/Steps-for-updating-an-mAb's-availability-and-priority)  |              | 5000    |         |
-| visibility        |                                                                                                                                                           |              | `NULL`  |         |
-| date_added        | the date the antibody is entered                                                                                                                          | `YYYY-MM-DD` |         |         |
-
 
 ### [`isolates`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
