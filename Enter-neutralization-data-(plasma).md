@@ -25,25 +25,26 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
 
 ## Read the paper and annotate key information
 
-The following section describes the information you should look for when reading a paper.
+Please pay attention to the information below in `Abstract`, `Methods and materials`, `Result`, or supplementary content:
 
-- basic information of the paper
-    - first author's name
-    - `doi`, the Digital Object Identifier, for publications without DOI, please provide URL
-    - `year` of publication
-- `isolate`s of SARS-CoV-2 variants or `mutation`s that are tested for neutralization susceptibility
-    - please check the control and test `isolate` or `mutation(s)`
-- immunization or infection history of the subject
-    - Vaccine name
-    - Number of shots
-    - Estimated date of immunization, or days between each dose and between immunization and plasma extraction
-    - Infected variants, disease severity, estimated date of infection, or days between infection and plasma extraction
-    - `location` by country
-- Neutralization assay: live virus or pseudovirus; the allowed `assay_name` values are specified in the [`tables/assays.csv`](/hide/covid-drdb-payload/blob/master/tables/assays.csv) table
-    - the lower test threshold and upper test threshold
-- Neutralizing `potency`, most of the time we focus on `50% neutralization titer (NT50)`, we also record NT80, NT90 data if available.
-
-In the publication, you can find the information in the `Abstract` section, `Method` section, `Result` section, or supplementary content.
+- Paper metadata
+  - first author's name
+  - [`DOI`](https://en.wikipedia.org/wiki/Digital_object_identifier), for publications without DOI, please provide the URL
+  - `year` of publication
+- Neutralizing potency
+  - the most important data is `50% neutralization concentration (IC50)`
+  - we also record IC80, IC90... etc if available
+- Neutralization assay
+  - Variants and mutations of SARS-CoV-2 used in the assay
+  - assay type, for example `live virus`, `pseudovirus` 
+- infection metadata
+  - infection date
+  - infection species
+  - infection SARS-CoV-2 variant (PANGOLIN or WHO name)
+- immunization metadata
+  - vaccine name
+  - shot number, 1st shot, 2nd shot, 1st booster shot, 2nd booster shot
+  - vaccination date
 
 ## Extract neutralization data
 
