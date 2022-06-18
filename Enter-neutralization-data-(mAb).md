@@ -166,7 +166,7 @@ The `isolate_mutations` table stores a list of mutations for each `isolate` in t
 | total        |                                                                                                                                                                                                           | `NULL` |         |         |
 
 
-### [Neutralization potency tables]
+### Neutralization potency tables
 
 #### [`rx_potency`](/hivdb/covid-drdb-payload/tree/master/tables/rx_potency)
 
