@@ -114,8 +114,13 @@ Some publications may overlay the paired points data with a [box-plot](https://e
 ### Dose-response curve
 In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
+### Estimate date
 
-What if the paper didn't mention any date or month? For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was on Jan 1st, 2021. The second shot was 1 month later, the third shot was about 6 months after the second shot. For convalescent plasma, if the patient was infected by the original variant or B.1 variant, the estimated date could be before Sep 30th, 2020. For the Alpha variant and Beta variant, it's about Jan 2021. For the Delta variant, it's about July 2021. For the Omicron variant, it's about Jan 2022. The goal is to record the date as accurately as possible if we can find any information from the paper like days between two shots, days after infection, month of vaccination, etc. 
+For infection, if the patient was infected by the original variant or B.1 variant, the estimated date could be before 2020-09-30. For the Alpha variant and Beta variant, it's about between 2020-12-01 and 2021-04-01. For the Delta variant, it's about 2021-07-01. For the Omicron BA.1 variant, it's about between 2021-12-01 and 2022-02-28. For the Omicron BA.2 variant, it's about after 2022-03-01. This rule will be used if the paper didn't report the accurate date, the estimated date, the average date, the date range, or even the month. Because of the overlap of each wave, it's not possible to estimate the date correctly. You can also estimate the variant by infection date reported in the paper, if there's uncertainty please use `Unknown variant`. For animal model studies, the infection date can be close to the publication date.
+
+For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was between 2021-01-01 and 2021-05-01. The second shot was about 1 month later. The first boost shot was about 6 months after the second shot. This rule will be used if the paper didn't report the accurate date, the estimated date, the average date, the date range, or even the month.
+
+For breakthrough infection, some papers report average dates between each exposure, you can use them to estimate the dates of infection and vaccination.
 
 ## Format data
 
