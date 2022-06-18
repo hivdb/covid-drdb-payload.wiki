@@ -1,4 +1,4 @@
-## Metadata tables
+## List of metadata tables
 
 - [`articles`](#articles)
 - [`antibodies`](#antibodiescsv)
