@@ -194,13 +194,26 @@ The concept of `subject_name` represents an individual or a group of people shar
 | ref_name            | RefID                                                                                      |              |         |         |
 | subject_name        | Unique identifier to represent subjects sharing same exposure history                      | Freetext     |         |         |
 | rx_name             | `rx_name` in `rx_potency` table                                                            |              |         |         |
-| collection_date_cmp | If the plasma isolation dates are reported in the paper then use '=', else use '~'         |              | '~'     |         |
+| collection_date_cmp | If the accurate plasma isolation dates are reported in the paper then use '=', else use '~'         |              | '~'     |         |
 | collection_date     |                                                                                            | `YYYY-MM-DD` |         |         |
 | location            | Country name where the plasma was isolated                                                 |              |         |         |
 | cumulative_group    | Same as `subject_name`                                                                     |              |         |         |
 | section             | Figure, table, supplementary content or paragraph number from where the data are extracted |              |         |         |
 
 #### [`subject_infections`](/hivdb/covid-drdb-payload/blob/master/tables/subject_infections)
+
+| Column name        | Description                                                                                | Format       | Default | Comment |
+|--------------------|--------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ref_name           | RefID                                                                                      |              |         |         |
+| subject_name       | `subject_name` from `subject_plasma` table                                                 |              |         |         |
+| infection_date_cmp | If the accurate infection dates are reported in the paper then use '=', else use '~'       |              |         |         |
+| infection_date     |                                                                                            | `YYYY-MM-DD` |         |         |
+| infected_var_name  | `var_name` from `variants` table                                                           |              |         |         |
+| location           | Country name                                                                               |              |         |         |
+| immune_status      |                                                                                            |              | `NULL`  |         |
+| severity           | Mild, Moderate, Hospitalized, Non-Hospitalized                                             |              |         |         |
+| section            | Figure, table, supplementary content or paragraph number from where the data are extracted |              |         |         |
+
 #### [`subject_vaccines`](/hivdb/covid-drdb-payload/blob/master/tables/subject_vaccines)
 #### [`subjects`](/hivdb/covid-drdb-payload/blob/master/tables/subjects)
 
