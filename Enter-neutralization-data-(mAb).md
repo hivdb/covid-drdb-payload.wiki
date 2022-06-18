@@ -205,31 +205,28 @@ The `isolate_mutations` table stores a list of mutations for each `isolate` in t
 | cumulative_count | number of data points share the same value                                                                                        |              |         |         |
 | date_added       |                                                                                                                                   | `YYYY-MM-DD` |         |         |
 
-#### [`rx_fold`](/hivdb/covid-drdb-payload/tree/master/tables/rx_fold)
+#### [`rx_antibodies`](/hivdb/covid-drdb-payload/tree/master/tables/rx_antibodies)
 
-| Column               | Description                      | Required      |
-|----------------------|----------------------------------|---------------|
-| `ref_name`           | The RefID of the study           | Yes           |
-| `rx_name`            | A unique name within the study scope. Should be the mAb name used by the author (synonyms is encouraged to be left as is in `rx_name`). A combination of mAbs should be concatenated using the symbol "+".                        | Yes           |
-| `ab_name`            | Name of the mAb. All valid mAbs can be found out from [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv). **Synonyms should be convert to prime name** following the [`tables/antibody_synonyms.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv) table. Can be multiple rows for a combination of mAbs. | Yes |
-
-If the antibody doesn't exist in [`tables/antibodies.csv`](https://github.com/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv), you can add it. Avoid using Excel to open the `antibodies.csv` file, it may distort some antibody names such as `2-17`.
-
-#### 3.2.3 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
-
-This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
+| Column name | Description                     | Format | Default | Comment                                                                                                                                                                                                                                                                                                                                                          |
+|-------------|---------------------------------|--------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ref_name    | RefID                           |        |         |                                                                                                                                                                                                                                                                                                                                                                  |
+| rx_name     | `rx_name` in `rx_potency` table |        |         |                                                                                                                                                                                                                                                                                                                                                                  |
+| ab_name     | mAb main name                   |        |         | All mAb main names are listed in [`antibodies`](/hivdb/covid-drdb-payload/blob/master/tables/antibodies.csv) table. Synonyms should be converted to main name, please see [`antibody_synonyms`](/hivdb/covid-drdb-payload/blob/master/tables/antibody_synonyms.csv) table. A combination of mAbs should be recorded in multiple rows, one row for one main name. |
 
 
-| Column name        | Description | Format | Default Value |
-| ------------------ | ----------- | ------ | ------------- |
-| **`ref_name`**         | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
+#### [`ref_isolate_pairs`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs)
 
+This table records which isolate is the _control_, and which isolate is the _test_. This table is used with the `rx_potency` table, if all data are in the `rx_fold` table, this table can be ignored.
 
-## Step 4: Submit data
+| Column name      | Description                                | Format | Default | Comment                                                        |
+|------------------|--------------------------------------------|--------|---------|----------------------------------------------------------------|
+| ref_name         | RefID                                      |        |         |                                                                |
+| control_iso_name | control `iso_name` from `rx_potency` table |        |         | Most of time it's wild type virus or virus with D614G mutation |
+| iso_name         | test `iso_name` from `rx_potency` table    |        |         |                                                                |
 
-Please see how to submit the data in [Entering neutralization data (submit data)](https://github.com/hivdb/covid-drdb-payload/wiki/Entering-neutralization-data-(submit-data))
+## Submit data
+
+Please see how to submit the data in [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
 
 
 ***
