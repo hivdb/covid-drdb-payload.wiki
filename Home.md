@@ -16,6 +16,7 @@ Because of the complexity of entering data, we can divide them into two main ste
 Because of the heterogeneity of data, we provide different documents to explain them separately.
 
 - [Enter neutralization data (mAb)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(mAb))
+  - [template file](/hivdb/covid-drdb-payload/files/8931853/mAb_template.xlsx)
 - [Enter neutralization data (plasma)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(plasma))
 - [Enter selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
 
