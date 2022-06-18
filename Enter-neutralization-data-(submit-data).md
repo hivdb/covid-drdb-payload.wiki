@@ -1,4 +1,4 @@
-This instruction describes the steps and methods for entering neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
+This instruction describes the steps and methods for submitting neutralization data into the COVID-DRDB database. A [pull request](https://github.com/hivdb/covid-drdb-payload/pulls) will be reviewed and accepted if it is created following this instruction.
 
 A paper with neutralization tests against SARS-CoV-2 variants of following three types of "treatments" can be added to DRDB:
 
@@ -19,14 +19,16 @@ To be able to edit our repository directly, you need to create a fork from it. B
 git clone git@github.com:[your_username]/covid-drdb-payload.git
 ```
 
-If this is not your first time of submitting pull requests, don't forget to [merge the upstream to your local repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/merging-an-upstream-repository-into-your-fork):
+If this is not your first time submitting pull requests, don't forget to [merge the upstream to your local repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/merging-an-upstream-repository-into-your-fork):
 
 ```bash
 cd covid-drdb-payload
 git pull https://github.com/hivdb/covid-drdb-payload.git master
 ```
 
-## Step 2: Prepare all required data files and save them into the correct folders
+## Step 2: Prepare all required data files and save them in the correct folders
+
+If you're using Excel templates to format data, please save each spreadsheet into individual CSV files. For metadata tables, please append your data to the corresponding files. For neutralization data tables, please save the file to corresponding folders.
 
 ## Step 3: finalizing and create pull request
 
