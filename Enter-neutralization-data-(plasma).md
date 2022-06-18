@@ -157,20 +157,6 @@ Once you have a temporary RefID, you can add the reference item to [`tables/arti
 [References.docx]: https://office365stanford-my.sharepoint.com/:x:/g/personal/philiptz_stanford_edu/EWUA2O46j6dPqByWwTpfqIABcUMKVcqrkYNKwSiOPd6c_g?e=mW064T
 
 
-Sample: [`tables/articles.csv`](/hivdb/covid-drdb-payload/blob/master/tables/articles.csv)
-
-```
-| ref_name   | doi                         | url  | first_author  | year | date_added | date_updated |
-| ---------- | --------------------------- | ---- | ------------- | ---- | ---------- | ------------ |
-| Baum20     | 10.1126/science.abd0831     | NULL | "Baum, A"     | 2020 | 2020-06-23 | 2021-07-14   |
-| Liu20e     | 10.1038/s41586-020-2571-7   | NULL | "Liu, L"      | 2020 | 2020-07-09 | NULL         |
-| Du20       | 10.1016/j.cell.2020.09.035  | NULL | "Du, S"       | 2020 | 2020-09-03 | 2021-07-07   |
-| Weisblum20 | 10.7554/elife.61312         | NULL | "Weisblum, Y" | 2020 | 2020-11-04 | NULL         |
-| ...        | ...                         | ...  | ...           | ...  | ...        | ...          |
-| Haveri21b  | 10.1101/2021.12.22.21268273 | NULL | "Haveri, A"   | 2021 | 2022-01-28 | NULL         |
-```
-
-Entry for `Haveri21b` added to end of `articles.csv` on 2022-01-28, and this article is the second paper collected in 2021.
 
 #### 3.1.2 [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
@@ -196,42 +182,7 @@ If the variants/mutations are not available in the `isolates.csv` table, you sho
 | `expandable`    | _Placeholder, use default value_            |        | `TRUE` |
 
 
-Sample: [`tables/isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv)
 
-```
-|      | iso_name                           | var_name        | site_directed | gisaid_id | genbank_accn | expandable |
-| ---- | ---------------------------------- | --------------- | ------------- | --------- | ------------ | ---------- |
-| 2    | Unknown variant                    | Unknown variant | FALSE         | NULL      | NULL         | FALSE      |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 5    | S:69del+70del+453F+614G+692V+1229I | B.1.1.298       | FALSE         | NULL      | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 7    | B.1.1.7 full genome                | Alpha           | FALSE         | NULL      | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 807  | hCoV-19/Finland/1/2020             | B               | FALSE         | 407079    | MT020781.2   | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 954  | hCoV-19/Finland/THL-202102301/2021 | Alpha           | FALSE         | 2590786   | NULL         | TRUE       |
-| 955  | hCoV-19/Finland/THL-202117309/2021 | Delta           | FALSE         | 2557176   | NULL         | TRUE       |
-| 956  | hCoV-19/Finland/THL-202101018/2021 | Beta            | FALSE         | 3471851   | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-| 1151 | hCoV-19/Finland/THL-202126660/2021 | Omicron/BA.1    | FALSE         | 8768822   | NULL         | TRUE       |
-| ...  | ...                                | ...             | ...           | ...       | ...          | ...        |
-
-(Number column added to emphasize relative locations of each table entry)
-
-```
-
-`Unknown variant` is a special `iso_name` when none of mutation list, variant name is avaialble in the publication.
-
-Some entries have an `iso_name` that is the mutation list itself as shown here with `S:69del+70del+453F+614G+692V+1229I`.
-
-Other entries are the reference mutations of a variant such as `B.1.1.7 full genome`.
-
-For the `Haveri21b` examples detailed below, this paper added the following  `iso_name`s:
-- `hCoV-19/Finland/1/2020` (_B_ variant),
-- `hCoV-19/Finland/THL-202102301/2021` (_Alpha_ variant)
-- `hCoV-19/Finland/THL-202117309/2021` (_Delta_ variant)
-- `hCoV-19/Finland/THL-202101018/2021` (_Beta_ variant)
-- `hCoV-19/Finland/THL-202126660/2021` (_Omicron/BA.1_ variant)
 
 #### 3.1.3 [`tables/variants.csv`](/hivdb/covid-drdb-payload/blob/master/tables/variants.csv)
 
