@@ -166,4 +166,6 @@ This table records which isolate is the _control_, and which isolate is the _tes
 
 ## Submit data
 
+If you're not familiar with programming, please skip this step and save the Excel file to the issue page. Please also mention to the admin the data file is ready to use. We will convert the data file into the database-friendly format, and check the consistency.
+
 Please see how to submit the data in [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
