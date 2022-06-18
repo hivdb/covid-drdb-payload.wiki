@@ -253,4 +253,6 @@ The concept of `subject_name` represents an individual or a group of people shar
 
 ## Submit data
 
+If you're not familiar with programming, please skip this step and save the Excel file to the issue page. Please also mention to the admin the data file is ready to use. We will convert the data file into the database-friendly format, and check the consistency.
+
 Please see how to submit the data in [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
