@@ -1,4 +1,4 @@
-## Intro
+
 For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clinical trials or under Emergency Use Authorization (EUA).
 
 ## Steps
