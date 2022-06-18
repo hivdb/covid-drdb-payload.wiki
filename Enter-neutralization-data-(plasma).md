@@ -161,7 +161,15 @@ Please read [Enter neutralization data (metadata tables)](/hivdb/covid-drdb-payl
 | cumulative_count | number of data points share the same value                                                                                        |              |         |         |
 | date_added       |                                                                                                                                   | `YYYY-MM-DD` |         |         |
 
+#### [`ref_isolate_pairs`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs)
 
+This table records which isolate is the _control_, and which isolate is the _test_. This table is used with the `rx_potency` table, if all data are in the `rx_fold` table, this table can be ignored.
+
+| Column name      | Description                                | Format | Default | Comment                                                        |
+|------------------|--------------------------------------------|--------|---------|----------------------------------------------------------------|
+| ref_name         | RefID                                      |        |         |                                                                |
+| control_iso_name | control `iso_name` from `rx_potency` table |        |         | Most of time it's wild type virus or virus with D614G mutation |
+| iso_name         | test `iso_name` from `rx_potency` table    |        |         |                                                                |
 
 
 - the `subject_name` represents an individual or a group of people share the same infection or immunization history (e.g `CP_WT`, `CP_alpha`, etc.).
@@ -231,23 +239,6 @@ In the case that _individual points_ are available, each `subject_name` correspo
 Notice also that the `WT_BNT` `subject_name` also corresponds to a set of 63 points in the `rx_name` column, all beginning with `WT_BNT_1dose_` and ending with their enumeration (`1`, `2`, ... `63`). This set of `WT_BNT_1dose_` values under `rx_name` differ from their `CP_WT_` counterparts, as noted by their differing `collection_date`s (`2020-09-20` and `2021-04-19`, respectively). These `WT_BNT_1dose_` points correspond with the `1st dose isolation` `event` in the `subject_history` table. In summary, **to represent multiple `isolation` `event`s for a `subject_name` group, use distinct `rx_name` labels.**
 
 In the case that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
-
-
-
-#### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
-
-The isolate pairing CSV file is required for level I to III data. It should be created under folder [`tables/ref_isolate_pairs`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/ref_isolate_pairs). The naming convention is `<refid>-pair.csv` (e.g. `bloom21-pair.csv`), all lowercase. Template CSV [`templates/ref_isolate_pairs.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/ref_isolate_pairs.csv) can be copy & paste to the destination and further edited:
-
-This table records which variants/mutations is the _control_, and which variants/mutations is the _test_. Most of the time the _control_ is wildtype SARS-CoV-2 or with the `B.1` `D614G` mutation.
-
-In general, an `rx_potency` item should either refer to a control isolate or an experimental isolate listed in this table.
-
-
-| Column name        | Description | Format | Default Value |
-| ------------------ | ----------- | ------ | ------------- |
-| **`ref_name`**         | The RefID of the study | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`control_iso_name`** | control isolate name | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| **`iso_name`**         | test isolate name   | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
 
 
 ## Submit data
