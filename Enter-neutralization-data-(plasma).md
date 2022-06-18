@@ -215,6 +215,18 @@ The concept of `subject_name` represents an individual or a group of people shar
 | section            | Figure, table, supplementary content or paragraph number from where the data are extracted |              |         |         |
 
 #### [`subject_vaccines`](/hivdb/covid-drdb-payload/blob/master/tables/subject_vaccines)
+
+| Column name          | Description                                                                                | Format       | Default | Comment |
+|----------------------|--------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ref_name             | RefID                                                                                      |              |         |         |
+| subject_name         | `subject_name` from `subject_plasma` table                                                 |              |         |         |
+| vaccination_date_cmp | If the accurate immunization dates are reported in the paper then use '=', else use '~'    |              |         |         |
+| vaccination_date     |                                                                                            | `YYYY-MM-DD` |         |         |
+| vaccine_name         | `vaccine_name` from `vaccines` table                                                       |              |         |         |
+| dosage               | 1st shot as 1, 2nd shot as 2, booster shot as 3, etc                                       | Integer      |         |         |
+| location             | Country name                                                                               |              |         |         |
+| section              | Figure, table, supplementary content or paragraph number from where the data are extracted |              |         |         |
+
 #### [`subjects`](/hivdb/covid-drdb-payload/blob/master/tables/subjects)
 
 
