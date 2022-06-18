@@ -47,8 +47,8 @@ Different papers are using different methods to represent the neutralization dat
 Here is a list of different representations:
 
 - Table of mAbs, IC50, and variants
-- Figure of mAbs, IC50, and variants for comparing different mAbs
 - Dose-responsive curve of mAb and variants
+- Figure of mAbs, IC50, and variants for comparing different mAbs
 - IC50 value from the body text
 - IC50 fold change between control and test variants
 
@@ -57,7 +57,7 @@ Despite different representations, the key information is the same:
 - mAb or treatment name
 - control and test variants and their mutations
 - neutralization assay type
-- IC50, or IC80, IC90
+- IC50, or IC80, IC90 values
 - ULOQ (upper limit of quantification)
 
 Comment: If the paper reports IC50 data, they should be stored in the `rx_potency` table, the fold change will be calculated by our program. If the paper only provides fold changes, they should be stored in the `rx_fold` table.
