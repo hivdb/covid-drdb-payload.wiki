@@ -129,11 +129,9 @@ For breakthrough infection, some papers report average dates between each exposu
 
 ## Format data
 
-Please use [this Excel template](https://github.com/hivdb/covid-drdb-payload/files/8931853/plasma_template.xlsx) specifically for plasma to format the data.
+Please use [this Excel template](https://github.com/hivdb/covid-drdb-payload/files/8932789/plasma_template.xlsx) specifically for plasma to format the data.
 
 In this section, we describe each table and its columns. The primary key or joint primary keys of a table are highlighted in bold.
-
-
 
 ### Metadata tables
 
