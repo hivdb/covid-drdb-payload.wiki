@@ -4,7 +4,11 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
 
 1. [Read the paper and annotate key information]()
 2. [Extract neutralization data]()
-  - [2.1 Data source]()
+  - [2.1 Heterogeneous data represetation]()
+    - [Data granularity]()
+    - [Source data files]()
+    - [Figurs]()
+    - [Summary tables]()
   - [2.2 A note on figures]()
   - [2.3 Figures with paired points]()
   - [2.4 Dose-response curve]()
@@ -48,17 +52,25 @@ Please pay attention to the information below in `Abstract`, `Methods and materi
 
 ## Extract neutralization data
 
-### Common data sources
+### Heterogeneous data represetation
 
-Neutralization potency data are represented in different ways among papers. Here is a list of different kinds of representations from more accurate (finer granularity) to less accurate.
+Different papers are using different methods to represent the neutralization titers. Some of them are easy for extracting, others need more work. Also, some papers don't provide neutralization titers but fold change only. The neutralization titers are considered finer than fold change data.
 
-1. table with plasma id and variant/mutation names
-2. dose-response curve of each plasma
-3. neutralization titer figure with paired points
-4. neutralization titer figure with unpaired points
-5. neutralization titer figure with only average value(geomean, mean, etc), in this case, we call it `aggregate data`
-6. neutralization titer value from text
-7. neutralization titer fold change value
+- Table of plasma conditions, titer, and variants
+- dose-response curve of each plasma
+- neutralization titer figure with paired points
+- neutralization titer figure with unpaired points
+- neutralization titer figure with average values (geomean, mean, etc), we call it `aggregate data`
+- neutralization titer from the body text
+- neutralization titer fold change between control and test variants
+
+Despite different representations, the key information is the same:
+
+- plasma and the subject exposure metadata
+- control and test variants and their mutations
+- neutralization assay type
+- neutralization titer values
+- LLOQ (lower limit of quantification)
 
 #### Source data files
 
@@ -70,14 +82,6 @@ Most of the papers provide figures plotted with titer/IC50 data points. Those in
 #### Summary tables
 Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
 
-
-The key information you should pay attention to is:
-
-- `isolate`(s) or `mutation`(s): the control and test variants/mutations in the neutralization testing
-- subject and plasma meta-info (dosage, infected variants, collection date or days between immunization, infection, and plasma extraction)
-   - for subjects sharing the same meta-info, the plasmas can share the same `subject_name`, which means the `subject_name` is representing a group of people.
-- assay (virus isolate or pseudovirus)
-- the lower test threshold and upper test threshold
 
 Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
 
