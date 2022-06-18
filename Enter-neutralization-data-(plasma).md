@@ -120,6 +120,11 @@ Below lists all the existing tables that you need to update or new tables you ne
 
 The primary key or joint primary keys of a table are highlighted in a bold font face.
 
+
+##
+
+What if the paper didn't mention any date or month? For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was on Jan 1st, 2021. The second shot was 1 month later, the third shot was about 6 months after the second shot. For convalescent plasma, if the patient was infected by the original variant or B.1 variant, the estimated date could be before Sep 30th, 2020. For the Alpha variant and Beta variant, it's about Jan 2021. For the Delta variant, it's about July 2021. For the Omicron variant, it's about Jan 2022. The goal is to record the date as accurately as possible if we can find any information from the paper like days between two shots, days after infection, month of vaccination, etc. 
+
 ### Metadata tables
 
 ### Common tables
@@ -229,11 +234,13 @@ The concept of `subject_name` represents an individual or a group of people shar
 
 #### [`subjects`](/hivdb/covid-drdb-payload/blob/master/tables/subjects)
 
-
-
-
-What if the paper didn't mention any date or month? For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was on Jan 1st, 2021. The second shot was 1 month later, the third shot was about 6 months after the second shot. For convalescent plasma, if the patient was infected by the original variant or B.1 variant, the estimated date could be before Sep 30th, 2020. For the Alpha variant and Beta variant, it's about Jan 2021. For the Delta variant, it's about July 2021. For the Omicron variant, it's about Jan 2022. The goal is to record the date as accurately as possible if we can find any information from the paper like days between two shots, days after infection, month of vaccination, etc. 
-
+| Column name     | Description                                 | Format | Default | Comment |
+|-----------------|---------------------------------------------|--------|---------|---------|
+| ref_name        | RefID                                       |        |         |         |
+| subject_name    | `subject_name` from `subject_plasma` table  |        |         |         |
+| subject_species |                                             |        | Human   |         |
+| birth_year      | Calculate by `year of plasma isolate - age` |        | `NULL`  |         |
+| num_subjects    | number of subjects                          |        | 1       |         |
 
 
 ## Submit data
