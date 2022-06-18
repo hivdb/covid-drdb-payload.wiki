@@ -15,12 +15,12 @@ For monoclonal antibodies (mAbs), the most important drugs are the mAbs in clini
     - [3.1.3 `isolates`](#isolates)
     - [3.1.4 `variants`](#variants)
     - [3.1.5 `isolate_mutations`](#isolate_mutations)
-  - [3.2 Neutralization potency tables]()
-    - [3.2.1 `rx_potency`]()
-    - [3.2.2 `rx_fold`]()
-    - [3.2.3 `rx_antibodies`]()
-    - [3.2.4 `ref_isolate_pairs` ]()
-4. [Submit data]()
+  - [3.2 Neutralization potency tables](#neutralization-potency-tables)
+    - [3.2.1 `rx_potency`](#rx_potency)
+    - [3.2.2 `rx_fold`](#rx_fold)
+    - [3.2.3 `rx_antibodies`](#rx_antibodies)
+    - [3.2.4 `ref_isolate_pairs`](#ref_isolate_pairs)
+4. [Submit data](#submit-data)
 
 ## Read the paper and annotate key information
 
@@ -227,8 +227,3 @@ This table records which isolate is the _control_, and which isolate is the _tes
 ## Submit data
 
 Please see how to submit the data in [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
-
-
-***
-
-If you have any issues or questions, please [create a new issue](https://github.com/hivdb/covid-drdb-payload/issues/new/choose).
