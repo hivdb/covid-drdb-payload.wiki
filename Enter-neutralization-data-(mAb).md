@@ -183,7 +183,7 @@ The `isolate_mutations` table stores a list of mutations for each `isolate` in t
 | potency_upper_limit | ULOQ (upper limit of quantification)                                                                                              |        |              |         |
 | potency_lower_limit | LLOQ (lower limit of quantification)                                                                                              |        |              |         |
 | potency_unit        |                                                                                                                                   |        | `ng/ml`      |         |
-| date_added          |                                                                                                                                   |        | `YYYY-MM-DD` |         | 
+| date_added          |                                                                                                                                   | `YYYY-MM-DD`  |  |         | 
 
 
 
