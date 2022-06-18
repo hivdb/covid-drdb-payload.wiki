@@ -4,10 +4,11 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
 
 1. [Read the paper and annotate key information]()
 2. [Extract neutralization data]()
-  - [2.1 Data sources]()
+  - [2.1 Data source]()
   - [2.2 A note on figures]()
-  - [2.3 neutralization titer figure with paired points]()
+  - [2.3 Figures with paired points]()
   - [2.4 Dose-response curve]()
+  - [2.5 Estimate date]()
 3. [Format data](#format-data)
   - [3.1 Metadata tables](#metadata-tables)
     - [3.1.1 common tables](#common-tables)
@@ -113,17 +114,16 @@ Some publications may overlay the paired points data with a [box-plot](https://e
 ### Dose-response curve
 In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
 
-## Step 3: Formatting data and entering into database
-In order to contribute the collected information to the database, the data must be organized in a set of `csv format` tables, each with a set of formatting requirements.
-
-Below lists all the existing tables that you need to update or new tables you need to create. We provide you the description and format of each fields and also an example. All examples show the entry for the study `Haveri21b`, so that you may see a complete example as they relate through all the tables.
-
-The primary key or joint primary keys of a table are highlighted in a bold font face.
-
-
-##
 
 What if the paper didn't mention any date or month? For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was on Jan 1st, 2021. The second shot was 1 month later, the third shot was about 6 months after the second shot. For convalescent plasma, if the patient was infected by the original variant or B.1 variant, the estimated date could be before Sep 30th, 2020. For the Alpha variant and Beta variant, it's about Jan 2021. For the Delta variant, it's about July 2021. For the Omicron variant, it's about Jan 2022. The goal is to record the date as accurately as possible if we can find any information from the paper like days between two shots, days after infection, month of vaccination, etc. 
+
+## Format data
+
+Please use [this Excel template](https://github.com/hivdb/covid-drdb-payload/files/8931853/plasma_template.xlsx) specifically for plasma to format the data.
+
+In this section, we describe each table and its columns. The primary key or joint primary keys of a table are highlighted in bold.
+
+
 
 ### Metadata tables
 
