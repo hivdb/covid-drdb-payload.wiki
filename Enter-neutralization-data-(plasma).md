@@ -15,12 +15,15 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
     - [`variants`]()
     - [`isolate_mutations`]()
     - [`vaccines`]()
-  - [3.2 Neutralization potency tables](#32-create-new-tables)
-    - [3.2.1 `tables/subject_history/`](#321-tablessubject_historyref_name-pthcsv)
-    - [3.2.2 `tables/rx_plasma/`](#322-tablesrx_plasmaref_name-plasmacsv)
-    - [3.2.3 `tables/rx_potency/`](#323-tablesrx_potencyref_name-potcsv)
-    - [3.2.4 `tables/ref_isolate_pairs/`](#324-tablesref_isolate_pairsref_name-paircsv)
-4. [Submitting data](#step-4-submitting-data)
+  - [3.2 Neutralization potency tables]()
+    - [3.2.3 `rx_potency`]()
+    - [3.2.3 `rx_fold`]()
+    - [3.2.4 `ref_isolate_pairs`]()
+    - [3.2.2 `subject_plasma`]()
+    - [3.2.1 `subject_infections`]()
+    - [3.2.1 `subject_vaccines`]()
+    - [3.2.1 `subjects`]()
+4. [Submit data]()
 
 ## Read the paper and annotate key information
 
