@@ -125,6 +125,45 @@ Please read [Enter neutralization data (metadata tables)](/hivdb/covid-drdb-payl
 
 ### Neutralization potency tables
 
+#### [`rx_potency`](/hivdb/covid-drdb-payload/tree/master/tables/rx_potency)
+
+| Column name         | Description                                                                                                                       | Format       | Default | Comment |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ref_name            | RefID                                                                                                                             |              |         |         |
+| rx_name             | freetext to describe plasma, you can provide infected variant name, vaccine name, dosages, etc to distinguish different plasmas   |              |         |         |
+| iso_name            | iso_name of tested virus, the name should be in `isolates` table                                                                  |              |         |         |
+| section             | Figure, table, supplementary content or paragraph number from where the data are extracted                                        |              |         |         |
+| assay_name          | Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table |              |         |         |
+| potency_type        |                                                                                                                                   |              | NT50    |         |
+| potency             | Neutralization titer                                                                                                              |              |         |         |
+| cumulative_count    | number of data points share the same value                                                                                        |              |         |         |
+| potency_upper_limit | ULOQ (upper limit of quantification)                                                                                              |              |         |         |
+| potency_lower_limit | LLOQ (lower limit of quantification)                                                                                              |              |         |         |
+| potency_unit        |                                                                                                                                   |              | `NULL`  |         |
+| date_added          |                                                                                                                                   | `YYYY-MM-DD` |         |         |
+
+
+#### [`rx_fold`](/hivdb/covid-drdb-payload/tree/master/tables/rx_fold)
+
+| Column name      | Description                                                                                                                       | Format       | Default | Comment |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------------|---------|---------|
+| ref_name         | RefID                                                                                                                             |              |         |         |
+| rx_name          | freetext to describe plasma, you can provide infected variant name, vaccine name, dosages, etc to distinguish different plasmas   |              |         |         |
+| control_iso_name | iso_name of control virus, the name should be in `isolates` table                                                                 |              |         |         |
+| iso_name         | iso_name of test virus, the name should be in `isolates` table                                                                    |              |         |         |
+| section          | Figure, table, supplementary content or paragraph number from where the data are extracted                                        |              |         |         |
+| assay_name       | Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) table |              |         |         |
+| potency_type     |                                                                                                                                   |              | NT50    |         |
+| fold_cmp         | IF test NT50 < LLOQ then use ">", else use "="                                                                                    |              |         |         |
+| fold             | Fold change (control NT50 / test NT50)                                                                                            |              |         |         |
+| resistance_level |                                                                                                                                   | `NULL`       |         |         |
+| ineffective      |                                                                                                                                   | `NULL`       |         |         |
+| cumulative_count | number of data points share the same value                                                                                        |              |         |         |
+| date_added       |                                                                                                                                   | `YYYY-MM-DD` |         |         |
+
+
+
+
 - the `subject_name` represents an individual or a group of people share the same infection or immunization history (e.g `CP_WT`, `CP_alpha`, etc.).
 - if the `subject_name` represents an individual, then the `rx_name` can be the same as `subject_name`
 - if the `subject_name` represents a group of people, then the `rx_name` should have suffix like `_1`, `_2` to distinguish plasmas from different people in the same group. (e.g `CP_WT_1`, `CP_WT_2`, ..., `CP_alpha_1`, `CP_alpha_2`, ..., etc.).
@@ -193,30 +232,7 @@ Notice also that the `WT_BNT` `subject_name` also corresponds to a set of 63 poi
 
 In the case that data for _aggregates of points_ is collected (i.e a mean or median, etc.), then each _aggregate_ will be treated as a single data point. In this example, the `BNT_Elderly` entry under the `rx_name` column may be a summary of data for a group of patients.
 
-#### 3.2.3 [`tables/rx_potency/`](/hivdb/covid-drdb-payload/blob/master/tables/rx_potency){ref_name}-pot.csv
 
-The potency CSV file is required for level I to III data. It should be created under folder [`tables/rx_potency`](https://github.com/hivdb/covid-drdb-payload/tree/master/tables/rx_potency). The naming convention is `<refid>-pot.csv` (e.g. `bloom21-pot.csv`), all lowercase. Template CSV [`templates/rx_potency.csv`](https://github.com/hivdb/covid-drdb-payload/tree/master/templates/rx_potency.csv) can be copy & paste to the destination and further edited:
-
-
-| Column name           | Description | Format | Default Value |
-| --------------------  | ----------- | ------ | ------------- |
-| **`ref_name`**            | unique identifier for this paper in the database | `<surname><2-digit year of publication><alphabetical letter if surname is the same>` | |
-| **`rx_name`**             | point-level identifier (for paired point data) or group-level identifier (aggregate data) | Please use underscore to seperate words |               |
-| **`iso_name`**            | the isolate that is tested against the plasma of this `rx_name`  | **Must be a value from the `iso_name` column in the [`isolates.csv`](/hivdb/covid-drdb-payload/blob/master/tables/isolates.csv) table** |               |
-| `section`             | Figure, table, supplementary content or paragraph number from which this data is extracted | `Figure {figure number, including 'S' for supplemental data}` or `Table {table number}` |               |
-| **`assay_name`**          |  | **Must be a value from the `assay_name` column in the [`assays.csv`](/hivdb/covid-drdb-payload/blob/master/tables/assays.csv) data table** |               |
-| **`potency_type`**        | NT50, NT80, NT90, A full list of the enum can be found from the [schema](https://github.com/hivdb/covid-drdb/blob/master/schema.dbml).   |        |               |
-| `potency`             | neutralization titer            |        |               |
-| `cumulative_count`    | Number of data points share the same potency result. If this is an individual point, then `1`, otherwise it's the group size |        |               |
-| `potency_upper_limit` | Upper limit of neutralization assay test | `integer` |               |
-| `potency_lower_limit` | Lower limit of neutralization assay test | `integer greater than or equal to 1`; any value lower than this are brought to `1` |               |
-| `potency_unit`        | The unit of the potency value |               | `NULL`
-| `date_added`          | the date when this paper has been submitted to the database | `YYYY-MM-DD` |               |
-
-
-Note that the first rows (represented by `Table 1` under the `section` column) represent _aggregate_ data, whereas all the rows that follow (represented by `Figure 4` under the `section` column) represent _paired point_ data. As such, the `Table 1` rows represent their aggregations of 7 or 8 samples with `7` or `8` under the `cumulative_count`, whereas **all _paired point_ data points will be represented by a `1` under the `cumulative_count` column**.
-
-You may round each potency value to an integer.
 
 #### 3.2.4 [`tables/ref_isolate_pairs/`](/hivdb/covid-drdb-payload/blob/master/tables/ref_isolate_pairs){ref_name}-pair.csv
 
