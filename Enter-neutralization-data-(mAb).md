@@ -82,7 +82,7 @@ Please pay attention to the value at 50% neutralization. If the curve doesn't cr
 
 ## Format data
 
-Please use this Excel template specifically for mAb to format the data.
+Please use [this Excel template](https://github.com/hivdb/covid-drdb-payload/files/8931853/mAb_template.xlsx) specifically for mAb to format the data.
 
 In this section, we describe each table and its columns. The primary key or joint primary keys of a table are highlighted in bold.
 
