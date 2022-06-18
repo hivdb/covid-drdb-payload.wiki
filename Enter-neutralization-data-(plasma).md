@@ -11,16 +11,16 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
 3. [Format data](#format-data)
   - [3.1 Metadata tables](#metadata-tables)
     - [3.1.1 common tables](#common-tables)
-    - [3.1.2 `vaccines`](#vaccines)
-  - [3.2 Neutralization potency tables]()
-    - [3.2.3 `rx_potency`]()
-    - [3.2.3 `rx_fold`]()
-    - [3.2.4 `ref_isolate_pairs`]()
-    - [3.2.2 `subject_plasma`]()
-    - [3.2.1 `subject_infections`]()
-    - [3.2.1 `subject_vaccines`]()
-    - [3.2.1 `subjects`]()
-4. [Submit data]()
+    - [3.1.2 `vaccines`]()#vaccines)
+  - [3.2 Neutralization potency tables](#neutralization-potency-tables)
+    - [3.2.1 `rx_potency`](#rx_potency)
+    - [3.2.2 `rx_fold`](#rx_fold)
+    - [3.2.3 `ref_isolate_pairs`](#ref_isolate_pairs)
+    - [3.2.4 `subject_plasma`](#subject_plasma)
+    - [3.2.5 `subject_infections`](#subject_infections)
+    - [3.2.6 `subject_vaccines`](#subject_vaccines)
+    - [3.2.7 `subjects`](#subjects)
+4. [Submit data](#submit-data)
 
 ## Read the paper and annotate key information
 
@@ -213,7 +213,7 @@ The concept of `subject_name` represents an individual or a group of people shar
 | subject_name       | `subject_name` from `subject_plasma` table                                                 |              |         |         |
 | infection_date_cmp | If the accurate infection dates are reported in the paper then use '=', else use '~'       |              |         |         |
 | infection_date     |                                                                                            | `YYYY-MM-DD` |         |         |
-| infected_var_name  | `var_name` from `variants` table                                                           |              |         |         |
+| infected_var_name  | `var_name` from `variants` table                                                           |              |         | If the infection variant name is not reported, use `Unknown vaccine`  |
 | location           | Country name                                                                               |              |         |         |
 | immune_status      |                                                                                            |              | `NULL`  |         |
 | severity           | Mild, Moderate, Hospitalized, Non-Hospitalized                                             |              |         |         |
@@ -227,7 +227,7 @@ The concept of `subject_name` represents an individual or a group of people shar
 | subject_name         | `subject_name` from `subject_plasma` table                                                 |              |         |         |
 | vaccination_date_cmp | If the accurate immunization dates are reported in the paper then use '=', else use '~'    |              |         |         |
 | vaccination_date     |                                                                                            | `YYYY-MM-DD` |         |         |
-| vaccine_name         | `vaccine_name` from `vaccines` table                                                       |              |         |         |
+| vaccine_name         | `vaccine_name` from `vaccines` table                                                       |              |         | If the vaccine name is not reported, use `Unknown vaccine` |
 | dosage               | 1st shot as 1, 2nd shot as 2, booster shot as 3, etc                                       | Integer      |         |         |
 | location             | Country name                                                                               |              |         |         |
 | section              | Figure, table, supplementary content or paragraph number from where the data are extracted |              |         |         |
