@@ -18,6 +18,7 @@ Because of the heterogeneity of data, we provide different documents to explain 
 - [Enter neutralization data (mAb)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(mAb))
   - [template file](/hivdb/covid-drdb-payload/files/8931853/mAb_template.xlsx)
 - [Enter neutralization data (plasma)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(plasma))
+  - [template file](/hivdb/covid-drdb-payload/files/8932789/plasma_template.xlsx)
 - [Enter selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
 
 ### Database
