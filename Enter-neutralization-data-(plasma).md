@@ -72,52 +72,52 @@ Despite different representations, the key information is the same:
 - neutralization titer values
 - LLOQ (lower limit of quantification)
 
-#### Source data files
-
-Some journals such as _Nature_ also publish the source data of each figure. Authors sometimes also release their source data on GitHub and mentioned that in the paper. Always try to find the source data first. It has the best accuracy and the most detailed data. Even better, it will save you time.
-
-#### Figures
-Most of the papers provide figures plotted with titer/IC50 data points. Those individual data points can be extracted using image processing software and converted back to titer/IC50 data. Adobe Photoshop is recommended for extracting coordinates from bitmap figures. Adobe Illustrator is recommended for extracting coordinates from vectorized figures. Extracting from figures is difficult but usually inevitable. Before you dive into the figures, try to locate other forms of data sources with the same amount of information, such as the source data files (usually in Excel file form) or tables from the same paper.
-
-#### Summary tables
-Summary tables intend to have less information (especially for CP and VP) but are the easiest form for extracting data.
-
-
-Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
-
-Given the variety of data-processing and data-visualization programs available to researchers, the figures in each paper will differ in their style, resulting in the need for data extraction techniques particular to each paper.
-
 #### Granularity
-In general, there are four levels of granularity for potency data. To summarize them:
+
+In general, there are four levels of granularity for neutralization titers:
 
 | Aggregation  \  Pairing  | Yes | No |
 |--------------------------|-----|----|
 | No                       | I   | II |
 | Yes                      | III | IV |
 
-The "aggregation" means if the potency data (in this case, most likely to be titer of CP or VP) is aggregated from multiple tests. A common case of aggregated potency data is the study only provides a geometric mean of neutralization titers of plasmas from a group of vaccinated persons. In this case, we are not able to enter non-aggregated data.
+The "aggregation" means the convalescent plasmas (CP) or vaccinee plasmas (VP) titer value is the average value from subjects sharing the same exposure conditions. An example of aggregated data is the study only reports the geometric mean titer (GMT).
 
-The "pairing" means if there are "lines" connected to the results of the control virus (usually D614G, Wuhan, or WA1) and experimental virus (e.g. Delta, Omicron, E484K, etc) when multiple tests against the same virus pairs are available. If the data is non-aggregated but unpaired, we can still have the distribution of the titer but not the fold.
+The "pairing" means the plasma test on different variants can be linked to the same subject. An example of unpaired data is the study provided a figure with individual points, but the points are not linked by lines, so we can't know if two points tested on different variants are the result of the same plasma sample.
 
-The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred over level III.
+The level I (no aggregation paired data) granularity provides the most detailed data and it is the most preferred data form. If level I is not achievable, level II (no aggregation unpaired data) or level III (aggregated data paired data) is acceptable although level II is still preferred over level III. Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
 
-Level IV is designated for data set where only fold changes are available. Unlike level I, II, and III data, which can be deposited into the `rx_potency` table, the level IV data can be only deposited into the `rx_fold` table.
+Comment: Some papers may repeatedly report the same data using different representations. To reduce the duplication, we require to enter the data with finer granularity.
+
+#### Source data files
+
+Some journals published source data files with the paper, please try to find the source data files first.
+
+#### Figures
+
+Most of the papers provide figures plotted with titer data points. Those individual data points can be extracted using image processing software and converted back to titer data. Extracting from figures is difficult. Before diving into the figures, try to find source data files (usually in Excel file form) or tables.
+
+#### Summary tables
+
+Summary tables regularly report the aggregated data. 
 
 ### A note on figures
-The format in which each figure is rendered will be a rasterized image or a vectorized image.
 
-In the case of vectorized images, you can extract the neutralization data using image editors (Adobe Illustrator, Adobe Photoshop, Inkscape, GIMP, etc.) or programming languages (JavaScript, Python, etc.) to open the PDF or image files, from which you can calculate potency values based on the x-y coordinates of each data point.
+Given the variety of data-processing and data-visualization programs available to researchers, the figures in papers differ in their style. The format of a figure can be rasterized or vectorized, which results in the need for data extraction techniques particular to each paper.
 
-In the case of rasterized images, you can also __use image editors to mark the points and determine the coordination of each data point__.
+For rasterized figures, you can extract data using image editors (Adobe Illustrator, Adobe Photoshop). First, mark the points and measure the x-y coordinates. Second, use a formula to calculate actually IC50 values. You can also use the same method to get ULOQ from the figure if provided.
 
-### neutralization titer figure with paired points
+For vectorized figures, you can use the same method as rasterized figures. You can also find individual pars of each point in the `layers` panel, which will save you time to measure the x-y coordinates. You can also write scripts for image editors to measure and calculate data automatically.
 
-Most commonly, publications use lines to `link/pair` points if the data are from same plasma. You can use numeric suffix like `_1`, `_2` to distinguish different plasmas, or add the section name like `_figure1A_`, `_Fig2B_` to more accurately distinguish plasmas.
+### Figures with paired points
 
-Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval, currently, we don't store it.
+It is common for papers to use lines to `link/pair` data points from the same plasma sample. Please use numeric suffixes like `_1`, `_2` to distinguish different plasmas from the same figure, or add the section name like `_figure1A_`, `_Fig2B_` to distinguish plasmas from different figures.
+
+Some publications may overlay the paired points data with a [box-plot](https://en.wikipedia.org/wiki/Box_plot). We prefer the paired points if you can measure the value, but if it's hard to distinguish points, you can enter the average value (geomean, mean, etc) in the box plot. Please ignore the confidence interval and p-values.
 
 ### Dose-response curve
-In dose-response curve, please pay attention to the titer at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means it's hard to detect the neutralization potency, you may use the lower test threshold as the neutralization titer value.
+
+Please pay attention to the value at 50% neutralization. If the curve doesn't cross the 50% neutralization, that means the neutralization was not detected in the assay, please use ULOQ as the neutralization potency data.
 
 ### Estimate date
 
