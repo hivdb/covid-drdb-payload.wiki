@@ -130,7 +130,7 @@ For breakthrough infection, some papers report average dates between each exposu
 
 ### Surrogate neutralization test
 
-The surrogate neutralization test data are not neutralization titer, but the percentage of neutralization. In this situation, when filling the `rx_potecy` table, the `potency_type` is `NC`, the `potency` is the percentage value, the `potency_unit` is `percent`.
+The surrogate neutralization test (sVNT) data are not neutralization titer but the percentage of neutralization. Normally, it tests on a fixed titer, for example 1:20, and compares the neutralization potency of different plasma samples or compares the difference against different variants. In this situation, when filling the `rx_potecy` table, the `potency_type` is `NC`, if the fixed titer is known it would be `NCxx`, for example `NC20`. The `potency` is the percentage value, the `potency_unit` is `percent`.
 
 ## Format data
 
