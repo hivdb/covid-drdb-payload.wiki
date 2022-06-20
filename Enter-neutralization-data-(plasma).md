@@ -13,8 +13,9 @@ For plasmas or serums, the samples were extracted after SARS-CoV-2 infection or 
   - [2.3 Figures with paired points](#figures-with-paired-points)
   - [2.4 Dose-response curve](#dose-response-curve)
   - [2.5 Estimate date](#estimate-date)
+  - [2.6 Surrogate neutralization test](#surrogate-neutralization-test)
 3. [Format data](#format-data)
-  - [3.1 Metadata tables](#metadata-tables)
+  - [3.1 Metadata tables](#metadata-tables) 
     - [3.1.1 common tables](#common-tables)
     - [3.1.2 `vaccines`](#vaccines)
   - [3.2 Neutralization potency tables](#neutralization-potency-tables)
@@ -126,6 +127,10 @@ For infection, if the patient was infected by the original variant or B.1 varian
 For vaccination, because most of the vaccines were approved for emergency use around Jan 2021, We can assume the first shot was between 2021-01-01 and 2021-05-01. The second shot was about 1 month later. The first boost shot was about 6 months after the second shot. This rule will be used if the paper didn't report the accurate date, the estimated date, the average date, the date range, or even the month.
 
 For breakthrough infection, some papers report average dates between each exposure, you can use them to estimate the dates of infection and vaccination.
+
+### Surrogate neutralization test
+
+The surrogate neutralization test data are not neutralization titer, but the percentage of neutralization. In this situation, when filling the `rx_potecy` table, the `potency_type` is `NC`, the `potency` is the percentage value, the `potency_unit` is `percent`.
 
 ## Format data
 
