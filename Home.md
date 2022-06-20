@@ -25,7 +25,7 @@ Because of the heterogeneity of data, we provide different documents to explain 
 
 - [Enter neutralization data (submit data)](/hivdb/covid-drdb-payload/wiki/Enter-neutralization-data-(submit-data))
 
-### Suggest tools
+### Suggested tools
 
 - Please use PDF readers to view the paper
 - You may use Adobe Illustrator to extract data from figures
