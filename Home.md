@@ -21,7 +21,7 @@ Because of the heterogeneity of data, we provide different documents to explain 
   - [template file](/hivdb/covid-drdb-payload/files/8932789/plasma_template.xlsx)
 - [Enter selection data](/hivdb/covid-drdb-payload/wiki/Entering-selection-data)
 
-Comment: if you find the `iso_name` already exists in the database, you can skip the `isolates` and `isolate_mutations` table. This rule also applies to other tables like `antibodies`, `vaccines`, etc. The goal of the template is to standardize the process, you don't need to fill in duplicated information which already exists in the database.
+Comment: if you find the `iso_name` already exists in the database, you can skip the `isolates` and `isolate_mutations` tables. This also applies to other tables like `antibodies`, `vaccines`, etc. The goal of the template is to standardize the process, you don't need to fill in duplicated information that already exists in the database.
 
 ### Database
 
